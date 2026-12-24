@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafbfe">
+<meta name="description" content="探索 Growing JEPA 如何通过知识、结构和学习能力三个循环持续成长。通过反推生成算法候选，比较 Split-K 动作提案、对照基线和整模降幅。查看 16 条流程下的 46 组实验、8 个人工检查点与 AI 交接包。通过两跳知识复用实验定位断点，在扩容前验证模块共享，比较 RSI 如何选择方案，查看 Res-JEPA 残差预测实验、算子循环优化、公开证据和 LFM2.5-350M 验证方案。">
+<title>JEPA 研究看板</title>
+<link rel="alternate" type="text/plain" title="AI 训练索引 · 先读" href="llms.txt">
+<link rel="alternate" type="application/json" title="AI 训练索引 · 结构化任务" href="ai-index.json">
+<link rel="alternate" type="text/markdown" title="看板编辑技能" href="skills/edit-growing-jepa-board/SKILL.md">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23483dde'/%3E%3Cpath d='M8 10l8-4 8 4-8 4zm0 6 8 4 8-4M8 22l8 4 8-4' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="board.css?v=21r1">
+<script defer src="research.js?v=21r1"></script>
+<script defer src="literature.js?v=21r1"></script>
+<script defer src="growth.js?v=21r1"></script>
+<script defer src="stages.js?v=21r1"></script>
+<script defer src="assistant.js?v=21r1"></script>
+<script defer src="rsi.js?v=21r1"></script>
+<script defer src="operators.js?v=21r1"></script>
+<script defer src="res-plan.js?v=21r1"></script>
+<script defer src="role-plan.js?v=21r1"></script>
+<script defer src="branches.js?v=21r1"></script>
+<script defer src="cycle.js?v=21r1"></script>
+<link rel="stylesheet" href="training.css?v=21r1">
+<link rel="stylesheet" href="operators.css?v=21r1">
+<script defer src="training.js?v=21r1"></script>
+<link rel="stylesheet" href="res-lab.css?v=21r1">
+<script defer src="res-lab.js?v=21r1"></script>
+<link rel="stylesheet" href="reuse.css?v=21r1">
+<script defer src="reuse.js?v=21r1"></script>
+<link rel="stylesheet" href="role.css?v=21r1">
+<script defer src="role-data.js?v=21r1"></script>
+<script defer src="role.js?v=21r1"></script>
+<link rel="stylesheet" href="flows.css?v=21r1">
+<script defer src="flows-data.js?v=21r1"></script>
+<link rel="stylesheet" href="x-tree.css?v=21r1">
+<script defer src="x-data.js?v=21r1"></script>
+<script defer src="flows.js?v=21r1"></script>
+<script defer src="x-tree.js?v=21r1"></script>
+<link rel="stylesheet" href="gaps.css?v=21r1">
+<script defer src="gaps.js?v=21r1"></script>
+<link rel="stylesheet" href="cactus.css?v=21r1">
+<script defer src="cactus-data.js?v=21r1"></script>
+<script defer src="cactus.js?v=21r1"></script>
+<link rel="stylesheet" href="inverse.css?v=21r1">
+<script defer src="inverse-data.js?v=21r1"></script>
+<script defer src="inverse.js?v=21r1"></script>
+<link rel="stylesheet" href="learn.css?v=21r1">
+<script defer src="delta-engine.js?v=21r1"></script>
+<script defer src="delta-data.js?v=21r1"></script>
+<script defer src="learn.js?v=21r1"></script>
+<link rel="stylesheet" href="methods.css?v=21r1">
+<script defer src="method-data.js?v=21r1"></script>
+<script defer src="methods.js?v=21r1"></script>
+<link rel="stylesheet" href="preflight.css?v=21r1">
+<script defer src="preflight-data.js?v=21r1"></script>
+<script defer src="preflight.js?v=21r1"></script>
+<link rel="stylesheet" href="ai.css?v=21r1">
+<script defer src="ai-data.js?v=21r1.1"></script>
+<script defer src="ai.js?v=21r1.1"></script>
+<script defer src="board.js?v=21r1"></script>
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#tree" aria-label="JEPA 研究看板首页"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7167ff"/><stop offset="1" stop-color="#3831c9"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.6 12 9.4-5 9.4 5-9.4 5z" fill="#fff" fill-opacity=".15"/><path d="m8.6 18 9.4 5 9.4-5" opacity=".9"/><path d="m8.6 24 9.4 5 9.4-5" opacity=".7"/></g></svg><strong>JEPA</strong><span>研究看板</span></a>
+  <nav aria-label="主要视图">
+    <a href="#tree" data-tab="tree" aria-label="研究全景"><span data-ico="tree"></span><span class="topWide">研究全景</span><span class="topShort" aria-hidden="true">全景</span></a>
+    <a href="#flow" data-tab="flow" aria-label="实验流程"><span data-ico="boxes"></span><span class="topWide">实验流程</span><span class="topShort" aria-hidden="true">流程</span></a>
+    <a href="#training" data-tab="training" aria-label="训练原理"><span data-ico="layers"></span><span class="topWide">训练原理</span><span class="topShort" aria-hidden="true">训练</span></a>
+    <a href="#ops" data-tab="ops" aria-label="算子循环优化"><span data-ico="tune"></span><span class="topWide">算子优化</span><span class="topShort" aria-hidden="true">算子</span></a>
+    <a href="#loop" data-tab="loop" aria-label="论文协作"><span data-ico="loop"></span><span class="topWide">论文协作</span><span class="topShort" aria-hidden="true">论文</span></a>
+    <a href="#growth" data-tab="growth" aria-label="自主生长"><span data-ico="sprout"></span><span class="topWide">自主生长</span><span class="topShort" aria-hidden="true">生长</span></a>
+    <a href="#lab" data-tab="lab" aria-label="350M 实验"><span data-ico="cpu"></span><span class="topWide">350M 实验</span><span class="topShort" aria-hidden="true">实验</span></a>
+    <a href="#refs" data-tab="refs" aria-label="资料索引"><span data-ico="library"></span><span class="topWide">资料索引</span><span class="topShort" aria-hidden="true">资料</span></a>
+  <a href="R2.html" aria-label="R2 排查补充">R2 排查</a></nav>
+  <div class="tools"><span class="asof"><span data-ico="calendar"></span><span class="dateLabel">截至</span> 2026.12.24</span><i></i><a class="aiTab" href="#ai" data-tab="ai" aria-label="AI 训练索引">AI 索引</a><button class="helpBtn" data-action="help" aria-label="判定标准"><span data-ico="help"></span><span>判定标准</span></button></div>
+</header>
+<main id="tree" class="screen">
+  <div class="mapArea">
+    <section class="bar" aria-label="研究筛选">
+      <div class="filters" id="filters"></div>
+      <div class="barTools">
+        <label class="search"><span data-ico="search"></span><input type="search" id="q" autocomplete="off" placeholder="方向、论文或作者" aria-label="搜索方向、论文或作者"><kbd>/</kbd></label>
+        <button class="square searchIcon" data-action="search" aria-label="搜索" title="搜索"><span data-ico="search"></span></button>
+        <button id="fold" class="square" data-action="fold" title="收起全部分支" aria-label="收起全部分支"></button>
+      </div>
+    </section>
+    <section class="mapModes" aria-label="研究树显示方式">
+      <div class="modeSwitch" role="group" aria-label="节点标签">
+        <button data-lens="evidence" aria-pressed="true">公开证据</button>
+        <button data-lens="adopt" aria-pressed="false">350M 复用</button>
+      </div>
+      <span id="branchSummary"></span>
+      <label class="branchPicker"><span data-ico="tree"></span><select id="branchPick" aria-label="选择主枝"></select><span data-ico="right"></span></label>
+    </section>
+    <div class="graphWrap">
+      <div id="canvas" tabindex="0" role="region" aria-label="JEPA 研究树。选择分支可收起，选择研究方向可查看证据。" >
+        <div id="plot"></div>
+      </div>
+      <div class="zoomBar">
+        <button data-action="minus" aria-label="缩小" title="缩小"><span data-ico="minus"></span></button>
+        <button data-action="fit" id="pct" title="恢复自适应比例">100%</button>
+        <button data-action="plus" aria-label="放大" title="放大"><span data-ico="plus"></span></button>
+        <i></i><button data-action="wide" id="wide" aria-label="只看树状图" title="只看树状图"><span data-ico="focus"></span></button>
+      </div>
+    </div>
+  </div>
+  <aside id="side" aria-label="研究详情"></aside>
+</main>
+<noscript><a href="skill.html">看板编辑技能</a>　<a href="llms.txt">AI 训练索引与使用说明</a>　<a href="ai-index.json">机器可读索引</a>　<a href="jepa-workflows.zip">AI 交接包</a></noscript>
+<main id="ai" class="screen document" hidden></main>
+<main id="flow" class="screen document" hidden></main>
+<main id="training" class="screen document" hidden></main>
+<main id="ops" class="screen document" hidden></main>
+<main id="loop" class="screen document" hidden></main>
+<main id="growth" class="screen document" hidden></main>
+<main id="lab" class="screen document" hidden></main>
+<main id="refs" class="screen document" hidden></main>
+<dialog id="card" aria-label="详情"><div id="sheet"></div></dialog>
+<div id="speak" aria-live="polite" class="sr"></div>
+</body>
+</html>

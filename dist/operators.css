@@ -1,0 +1,73 @@
+/* Seven primary views. Keep the complete labels available to assistive tech. */
+@media(min-width:1120px) and (max-width:1330px){
+ #top nav{gap:10px}
+ #top nav a{padding:0 2px;gap:5px}
+ #top .tools{gap:9px}
+ #top .dateLabel{display:none}
+}
+@media(min-width:721px) and (max-width:1170px){
+ #top nav [data-ico],#top .tools i,#top .asof{display:none}
+ #top nav a{font-size:14px;padding:0 1px}
+ #top nav{gap:clamp(8px,1.3vw,15px)}
+}
+@media(max-width:532px){
+ #top .topShort{display:inline}
+ #top .topWide{display:none}
+ #top nav a{min-width:32px}
+ #top nav{gap:4px}
+}
+@media(min-width:721px){
+ #plot>.group[data-group=ops]{gap:5px;padding:0 6px;font-size:14px;letter-spacing:0}
+ #plot>.group[data-group=ops] .catIcon{width:24px;height:24px}
+ #plot>.group[data-group=ops] .cc{margin-right:4px}
+ #plot.compactMap>.group[data-group=ops]{gap:4px;padding-left:4px}
+ #plot.compactMap>.group[data-group=ops] .catIcon{width:21px}
+ #plot.compactMap>.twig[data-group^='ops-']{gap:3px;font-size:13px}
+ #plot.compactMap>.twig[data-group^='ops-'] b{display:none}
+}
+#ops .tcEdge[aria-pressed=true]{background:#254b73;border-color:#254b73;box-shadow:0 0 0 3px #e4edf8}
+#ops .opTrial{margin:12px 0 0}
+#ops .tcExplanation .badge{vertical-align:middle;font-size:14px}
+#ops .tcExplanation h3{flex-wrap:wrap}
+#ops .opLog{border-top:1px solid var(--border);margin:20px 0 14px;padding-top:18px}
+#ops .opLog p{margin-top:7px;color:#4a5a74}
+.opTraceList{margin-top:15px}
+.opTraceList>div{display:grid;grid-template-columns:1fr .55fr 1.6fr 1.55fr;align-items:center;gap:16px;padding:11px 12px;border-bottom:1px solid #e7ecf4}
+.opTraceList .opTraceHead{background:#f2f5fb;border-radius:8px 8px 0 0;color:#536481;font-size:.875rem}
+.opTraceList button{font-weight:600;line-height:1.5;color:#413eb1;text-align:left;justify-self:start}
+.opTraceList button:hover{text-decoration:underline}
+.opFields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.opFields label{display:flex;flex-direction:column;gap:5px;justify-content:space-between;color:#394a65;font-size:.9375rem}
+.opFields input{min-width:0;max-width:100%;border:1px solid #d1dae8;border-radius:8px;background:#fafbff;padding:9px 10px;font-size:1rem;font-weight:600;color:#20314f}
+.opChecks,.opScore{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:15px 0}
+.opChecks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.opChecks input{margin:0;accent-color:#5045ce;width:18px;height:18px;flex:none}
+.opScore{background:#fff4e7;color:#804317;border-radius:11px;padding:14px 18px}
+.opScore.positive{background:#e9f7f2;color:#115d4d}
+.opScore b{font-size:1.125rem}
+.opScore strong{margin-left:auto}
+@media(max-width:960px){
+ .opFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .opTraceList>div{grid-template-columns:1.1fr .7fr 1.4fr 1.4fr;gap:10px;padding:9px 5px}
+ .opScore strong{margin-left:0}
+}
+@media(max-width:720px){
+ .opTraceList>div{grid-template-columns:1fr auto;gap:5px 8px;padding:12px 0}
+ .opTraceList .opTraceHead{display:none}
+ .opTraceList span{grid-column:1/-1}
+ .opTraceList span:before{content:"先测　";color:#526583;font-size:.875rem}
+ .opTraceList span+span:before{content:"再试　";color:#137562}
+ .opFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .opFields label{font-size:.875rem}
+ .opChecks,.opScore{gap:8px 14px}
+ #ops .tcHeaderLinks{justify-content:space-between}
+ #ops .tcBack{font-size:.8125rem}
+ #ops .tcHint{display:none}
+ #ops .opScore{padding:13px}
+}
+@media(max-width:380px){
+ #ops .tcMode button{padding:5px}
+ #ops .tcShell .tcBack{font-size:.75rem;letter-spacing:-.35px;padding:2px 3px}
+ #ops .tcCaseControls button{padding:5px 7px}
+ #ops .tcExchange{line-height:1.55}
+}

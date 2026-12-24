@@ -1,0 +1,101 @@
+.cx{font-size:15px;line-height:1.7;color:#3a4a62;overflow-wrap:anywhere;max-width:1170px}
+.cx h1,.cx h2,.cx strong,.cx b,.cx summary{color:#17213a}
+.cx h1{font-size:clamp(26px,3vw,36px);line-height:1.25;letter-spacing:-1px;margin:9px 0}
+.cx h2{font-size:20px;letter-spacing:-.45px;line-height:1.4;margin:5px 0 10px}
+.cx p,.cxNote p{margin:6px 0 10px}
+.cx a,.cxNote a{color:#5045c9}
+.cxHead,.cxNote,.cxRow,.cxTabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cxHead,.cxNote,.cxCounts{justify-content:space-between}
+.cxOver,.cx summary span,.cxNote strong,.cxTabs{font-size:14px;font-weight:650}
+.cxOver,.cx summary span{color:#574dcb;font-size:13px}
+.cx .cxLink,.cxNote .cxLink,.cx-entry{font:600 14px/1.45 var(--font);color:#443abb;display:inline-flex;background:#fff;border:1px solid #d6ddee;padding:9px 14px;border-radius:9px;align-items:center;gap:6px;cursor:pointer}
+.cx .cxLink[hidden]{display:none}
+.cx .cxLink:disabled{color:#626f88;background:#f4f6f8;cursor:default}
+.cx .cxPrimary,.cxNote .cxLight,.tcHeaderLinks a.cx-entry{background:#5045c9;color:white;border-color:#5045c9}
+.cx .cxLink:hover,.cxNote .cxLink:hover,.tcHeaderLinks a.cx-entry:hover,.cxRoute a:hover,.cxTabs a:hover{border-color:#726adc;background:#eeeefe;color:#392ba3}
+.cxTabs{gap:4px;margin:17px 0 20px;border-bottom:1px solid #dfe4f0}
+.cxTabs a{padding:10px 18px;color:#50627c;border-bottom:3px solid transparent}
+.cxTabs [aria-current]{border-color:#5045c9;color:#4336bd}
+.cxNote{font-size:14px;line-height:1.6;padding:17px 19px;margin:16px 0;color:#404d67;background:#f0f1ff;border:1px solid #d8dcfa;border-radius:14px}
+.cxNote strong{color:#383497;font-size:16px}
+.cxNote p{margin:3px 0 0}
+.cxGrid,.cxIterations{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.cxBox{background:#fff;border:1px solid #dee4ef;padding:24px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 8px #334c8505}
+.cxTint,.cxAnswer{background:#eef6f5;border-color:#cee5e1}
+.cxTint .cxOver,.cxAnswer b{color:#146b62}
+.cxRow{gap:10px;font-size:14px;margin-top:14px}
+.cxHead .cxRow,.cxNote .cxRow{margin:0}
+.cxFine,.cx small,.cx li{font-size:13px;color:#576982}
+.cxBench{text-align:right;width:100%;font-size:16px;border-spacing:0;margin:16px 0}
+.cxBench th,.cxBench td{padding:12px 9px;border-bottom:1px solid #e4eaf2}
+.cxBench thead th{background:#f5f7fc;color:#51617b;font-size:13px;white-space:nowrap}
+.cxBench th:first-child{text-align:left}
+.cxBench b{color:#147362}
+.cxBench small,.cxRoute small,.cxChecks small{display:block;font-weight:500}
+.cxChain{margin-top:16px}
+.cxChain>div{position:relative;padding:0 0 14px 21px;border-left:2px solid #dddff9}
+.cxChain>div:last-child{border-color:transparent;padding-bottom:0}
+.cxChain>div:before{content:'';position:absolute;left:-7px;top:6px;border-radius:50%;background:#645ad6;width:12px;height:12px;box-shadow:0 0 0 3px #ededfb}
+.cxChain p{margin:1px 0 0;font-size:14px}
+.cx details{border-top:1px solid #e3e8f2;padding:13px 0}
+.cx summary{cursor:pointer;font-weight:600;padding:2px 0}
+.cx summary:hover{color:#4336bd}
+.cxIterations{gap:0 30px}
+.cxRoute,.cxRoute>div{display:flex;align-items:center;gap:20px}
+.cxRoute{margin-top:22px}
+.cxRoute>div{flex:3;position:relative}
+.cxRoute>.cxFork{flex:1;flex-direction:column;gap:10px;position:relative}
+.cxRoute a{display:block;flex:1;position:relative;padding:11px 5px;border:1px solid #d8def0;border-radius:10px;text-align:center;color:#243b5c;background:#f7f9fd;font-weight:650;width:100%;font-size:14px}
+.cxRoute a[aria-current]{background:#5045c9;color:white;border-color:#5045c9}
+.cxRoute a[aria-current] small{color:#eeefff}
+.cxRoute>div:not(.cxFork)>a+a:before{content:'→';position:absolute;left:-18px;top:calc(50% - 12px);color:#8d9aba}
+.cxFork:before,.cxFork:after{content:'';position:absolute;top:24%;bottom:24%;width:9px;border:2px solid #a5afd5}
+.cxFork:before{left:-12px;border-right:0;border-radius:6px 0 0 6px}
+.cxFork:after{right:-12px;border-left:0;border-radius:0 6px 6px 0}
+.cxFocus dl{display:grid;grid-template-columns:50px 1fr;gap:9px;margin:16px auto}
+.cxFocus dt{font-weight:650;color:#5147b4}
+.cxFocus dd{margin:0}
+.cxChecks>a{display:flex;gap:18px;padding:14px 0;border-top:1px solid #e6ebf2;font-size:14px}
+.cxChecks>a:hover strong{text-decoration:underline;color:#5045c9}
+.cxChecks p{margin:3px 0;color:#394862}
+.cxChecks b{color:#9f5019;background:#fff4de;align-self:flex-start;padding:5px 11px;text-align:center;border-radius:10px}
+.cx blockquote{margin:17px 0;background:#f3f4ff;padding:14px 18px;border-left:3px solid #6a63cd}
+.cx code{display:block;color:#32416c;background:#f6f8fc;padding:10px 13px;border-radius:7px;font-size:13px}
+.cxFilters{display:grid;grid-template-columns:1fr 1fr 1.25fr 2fr;gap:12px;padding:18px 0 0}
+.cxFilters label{font-size:13px;color:#495971}
+.cxFilters select,.cxFilters input{display:block;width:100%;margin-top:5px;font:14px var(--font);background:white;color:#283652;border:1px solid #d4ddeb;border-radius:8px;padding:9px;min-height:42px}
+.cxCounts{margin:18px 0 10px}
+.cxCounts strong{margin-right:auto}
+.cxAnswer{padding:12px 16px;border-radius:9px;margin:12px 0}
+.cxAnswer p{margin:2px 0;white-space:pre-line}
+.cxReject{background:#fff5ed}.cxReject b{color:#9d4925}
+.cx ul{padding-left:18px}
+.cx footer{justify-content:center;gap:24px}
+@media(max-width:920px){
+ .cxGrid{grid-template-columns:minmax(0,1fr);gap:0}
+ .cxRoute{flex-direction:column;align-items:stretch;gap:18px}
+ .cxRoute>.cxFork{flex-direction:row;gap:24px;justify-content:center;padding:0 10%}
+ .cxFork:before,.cxFork:after{left:24%;right:24%;width:auto;bottom:auto;height:7px;border:2px solid #a5afd5}
+ .cxFork:before{top:-11px;border-bottom:0;border-radius:6px 6px 0 0}
+ .cxFork:after{top:auto;bottom:-11px;border-top:0;border-radius:0 0 6px 6px}
+ .cxFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:630px){
+ .cxBox{padding:16px;margin-bottom:12px}
+ .cx h2{font-size:18px}
+ .cxTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:12px 0}
+ .cxTabs a{font-size:13px;text-align:center;padding:10px 0}
+ .cxIterations{display:block}
+ .cxBench td,.cxBench th{font-size:14px;padding:10px 3px}
+ .cxBench small{font-size:11px}
+ .cxRoute a{font-size:13px;line-height:1.5}
+ .cxRoute small{font-size:11px}
+ .cxRoute>div{gap:15px}
+ .cxRoute>div:not(.cxFork)>a+a:before{left:-15px;top:calc(50% - 10px)}
+ .cxNote{padding:14px}
+ .cx .cxLink,.cxNote .cxLink{padding:8px 10px;font-size:13px}
+ .cxFilters{gap:9px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .cxFilters label:nth-child(n+3){grid-column:span 2}
+ .cxCounts strong{width:100%}
+ .cx footer{gap:14px}
+}

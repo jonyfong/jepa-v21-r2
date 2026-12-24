@@ -1,0 +1,1001 @@
+{
+  "basis": "V21",
+  "revision": "V21-R1",
+  "issues": [
+    {
+      "id": "S00.4",
+      "stage": "S00",
+      "stage_name": "全程共用",
+      "scope": "全程共用",
+      "location": "S00 全程共用",
+      "source": "",
+      "target": "",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "看到结果才改阈值，单个随机种子决定升降级",
+      "public_status": "已解决",
+      "approach": "先做原版对原版，锁最小有效差、旧题和成本上限，再做配对重采样",
+      "verify": "核对随机源、独立簇和原始分母，区间跨门槛时补测。补查「重复补测直到过线，偶然波动被当成收益」时，预定查看次数、最大样本量和序贯规则，用无差异数据模拟完整停止过程。误报率超预设上限则重设规则，已看结果只作探索",
+      "references": [
+        "rep",
+        "boot"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G03",
+        "G10",
+        "G19"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "优先",
+      "related": [
+        "S00.4"
+      ]
+    },
+    {
+      "id": "S00.6",
+      "stage": "S00",
+      "stage_name": "全程共用",
+      "scope": "全程共用",
+      "location": "S00 全程共用",
+      "source": "",
+      "target": "",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "独立题族太少，测不出有用差异",
+      "public_status": "已解决",
+      "approach": "用开发集簇间波动和预设最小收益模拟检出率",
+      "verify": "预算达不到预设功效时，区间宽的结果保留待定",
+      "references": [
+        "power",
+        "boot"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G03",
+        "G10",
+        "G19"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "常规",
+      "related": [
+        "S00.4"
+      ]
+    },
+    {
+      "id": "S00.3",
+      "stage": "S00",
+      "stage_name": "全程共用",
+      "scope": "全程共用",
+      "location": "S00 全程共用",
+      "source": "",
+      "target": "",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "代码、语料和预算版本漂移，下一轮无法复算",
+      "public_status": "已解决",
+      "approach": "版本化数据和配置，每轮使用新的运行号，关联父版、限额、截止条件与制品",
+      "verify": "抽一条记录还原原始输入，核对运行号、修订与预算。补查「任务重试后同一结果被重复计分」时，同一试次重复提交，再提交同编号不同内容的记录。相同记录只计一次，冲突隔离，实际重试成本全留",
+      "references": [
+        "dvc",
+        "track"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "S00.3"
+      ]
+    },
+    {
+      "id": "S00.5",
+      "stage": "S00",
+      "stage_name": "全程共用",
+      "scope": "全程共用",
+      "location": "S00 全程共用",
+      "source": "",
+      "target": "",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "失败和超时被删掉，成本看似很低",
+      "public_status": "已解决",
+      "approach": "登记全部起点和终止状态，设置 CPU、内存及时间限额，显存另监测",
+      "verify": "模拟一次超时，确认仍计入总尝试数并保留原件。补查「只有容易样本完成配对，速度收益被高估」时，按难度和长度分层列双方完成率、双方独有失败和配对收益。缺失集中在困难层时限定可比范围，补齐后再判全域收益",
+      "references": [
+        "track",
+        "iso",
+        "boot"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "S00.5"
+      ]
+    },
+    {
+      "id": "X04.4",
+      "stage": "S01",
+      "stage_name": "基础接入",
+      "scope": "验证点",
+      "location": "X04 梯度与有效权重更新",
+      "source": "",
+      "target": "X04",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "变长微批的梯度累积按批等权，短答案权重过大",
+      "public_status": "已解决",
+      "approach": "固定有效标签与样本，关闭随机层，比较合批和不等长微批累积一次更新",
+      "verify": "按全批有效标签数归一的目标下，裁剪前梯度和更新差须在预设容限内",
+      "references": [
+        "gradnorm",
+        "ct"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G07"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "优先",
+      "related": [
+        "X04.2",
+        "X09.1"
+      ]
+    },
+    {
+      "id": "X03.2",
+      "stage": "S01",
+      "stage_name": "基础接入",
+      "scope": "验证点",
+      "location": "X03 因果性和缓存一致性",
+      "source": "",
+      "target": "X03",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "只检查 KV，短卷积状态或跨请求残留漏检",
+      "public_status": "已解决",
+      "approach": "同时记录卷积状态与 KV 位置，比较整段、分块和单词元三条路径",
+      "verify": "改变分块边界与上一请求，清空后应与干净进程一致。补查「变长批中卷积状态受填充或批次换位污染」时，对支持的填充方式比较单跑、混批、交换顺序和移除已完成请求。按请求还原后有效位置 logits 与单跑一致，越界则禁用该批处理路径",
+      "references": [
+        "lfs",
+        "cache",
+        "ac"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G04"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "X03.2"
+      ]
+    },
+    {
+      "id": "X04.5",
+      "stage": "S01",
+      "stage_name": "基础接入",
+      "scope": "验证点",
+      "location": "X04 梯度与有效权重更新",
+      "source": "",
+      "target": "X04",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "激活检查点重算时有状态模块被写入两次",
+      "public_status": "已解决",
+      "approach": "相同随机状态下开关检查点重算，比较一次反传后的路由计数、缓存和梯度",
+      "verify": "持久状态仅按逻辑前向推进，梯度超容限先关闭该路径",
+      "references": [
+        "recompute",
+        "ag"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G06",
+        "G12"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X04.1"
+      ]
+    },
+    {
+      "id": "X05.1",
+      "stage": "S01",
+      "stage_name": "基础接入",
+      "scope": "验证点",
+      "location": "X05 异进程恢复与无损拆除",
+      "source": "",
+      "target": "X05",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "恢复模型却跳过或重复读了一批数据",
+      "public_status": "已解决",
+      "approach": "连同优化器、调度器、随机源、缩放器保存批次游标，自定义路由单独注册",
+      "verify": "退出进程后恢复，核对下一批 ID、损失和下一次更新。补查「写入中断后最新快照混合了两个步号」时，在副本上中断分片写入再恢复，检查清单、步号、下一批和更新。拒绝半成品并恢复最近完整版本，下一步与连续运行一致",
+      "references": [
+        "ck",
+        "dl",
+        "rep",
+        "tuts"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H2"
+      ],
+      "gap_topics": [
+        "G07",
+        "G18"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "X05.1"
+      ]
+    },
+    {
+      "id": "X06.4",
+      "stage": "S02",
+      "stage_name": "知识学习",
+      "scope": "验证点",
+      "location": "X06 题目隔离与评分器校准",
+      "source": "",
+      "target": "X06",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "样本拼接后，后一题能读到前题答案",
+      "public_status": "没解决",
+      "approach": "固定后题和位置，仅替换等长前题，分别检查注意力和短卷积跨段状态",
+      "verify": "独立样本模式下后题预测应在容限内一致，否则分开输入",
+      "references": [
+        "lfs",
+        "cache"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H3"
+      ],
+      "gap_topics": [
+        "G08",
+        "G10"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X03.1",
+        "X06.1"
+      ]
+    },
+    {
+      "id": "X10.1",
+      "stage": "S02",
+      "stage_name": "知识学习",
+      "scope": "验证点",
+      "location": "X10 分离 JEPA 预测目标的贡献",
+      "source": "",
+      "target": "X10",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "目标编码器反向收梯度或读取未来答案",
+      "public_status": "已解决",
+      "approach": "目标端停止梯度并隔离输入，若采用 EMA 单独记录更新顺序",
+      "verify": "检查目标参数无梯度，替换不可见目标时预测器的前向输出不变。补查「混合精度跳步时 EMA 教师仍推进」时，若按成功更新计步，制造一次跳步并记录学生、教师、动量调度和恢复后首步。跳步时教师及调度不推进，恢复后与同一成功步序列对齐",
+      "references": [
+        "ij",
+        "stop",
+        "ag",
+        "amp"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G05",
+        "G06"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "X10.1",
+        "X04.2"
+      ]
+    },
+    {
+      "id": "X10.4",
+      "stage": "S02",
+      "stage_name": "知识学习",
+      "scope": "验证点",
+      "location": "X10 分离 JEPA 预测目标的贡献",
+      "source": "",
+      "target": "X10",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "预测器靠目标位置、长度或模板降低损失",
+      "public_status": "没解决",
+      "approach": "同模板同长度同位置内错配不同关系族的语义目标，增加只读元数据的基线。等预算比较原配对、错配和 λ=0 组的闭卷未见关系成绩",
+      "verify": "若置换后收益相当或元数据已能解释收益，暂缓语义迁移归因",
+      "references": [
+        "ij",
+        "chk"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G05"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "优先",
+      "related": [
+        "X10.3",
+        "X11.2"
+      ]
+    },
+    {
+      "id": "X12.1",
+      "stage": "S02",
+      "stage_name": "知识学习",
+      "scope": "验证点",
+      "location": "X12 表征健康与继续学习",
+      "source": "",
+      "target": "X12",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "投影 Z 看起来分散，编码 H 已退化",
+      "public_status": "已解决",
+      "approach": "固定有效位置并中心化，分别看 H 和 Z 的奇异值谱、有效秩与尺度",
+      "verify": "同样本数比较，零谱单列，秩上限为样本数减一与维数的较小值。补查「全局有效秩正常，单个关系族内部已经塌缩」时，按关系和位置等量分层，比较族内中心化谱、同族区分率和新题表现。族内谱与能力同步恶化时查该族，样本不足时单列",
+      "references": [
+        "svd",
+        "sad"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G12"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "X12.1"
+      ]
+    },
+    {
+      "id": "X19.5",
+      "stage": "S03",
+      "stage_name": "自主生长",
+      "scope": "验证点",
+      "location": "X19 增宽和插块的边际价值",
+      "source": "",
+      "target": "X19",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "扩容后新增参数组漏接学习率调度",
+      "public_status": "已解决",
+      "approach": "记录新增组和旧组在预热、衰减边界与恢复后的实际学习率",
+      "verify": "逐步对照预登记曲线，偏离则先修调度再比较扩容",
+      "references": [
+        "lrstep",
+        "fs"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H2"
+      ],
+      "gap_topics": [
+        "G13",
+        "G18",
+        "G07"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X19.2",
+        "X14.1"
+      ]
+    },
+    {
+      "id": "X16.1",
+      "stage": "S03",
+      "stage_name": "自主生长",
+      "scope": "验证点",
+      "location": "X16 参数共享与接口的交叉对照",
+      "source": "",
+      "target": "X16",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "名为共享的块实际复制了参数",
+      "public_status": "已解决",
+      "approach": "多个位置引用同一模块，按参数身份去重，钩子记录调用次数",
+      "verify": "检查优化器只有一份状态，单处更新能从另一处读到。补查「共享块重载后值相等但共享关系丢失」时，新进程恢复后从一个入口更新，检查其余入口和优化器状态数。共享入口同步且状态份数与设计一致",
+      "references": [
+        "hook",
+        "set"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G06"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "X16.1",
+        "X05.2"
+      ]
+    },
+    {
+      "id": "X19.6",
+      "stage": "S03",
+      "stage_name": "自主生长",
+      "scope": "验证点",
+      "location": "X19 增宽和插块的边际价值",
+      "source": "",
+      "target": "X19",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "新增单元只服务少数高频题，低频题从未激活",
+      "public_status": "没解决",
+      "approach": "有稀疏路由时按题族记录命中率、丢弃率和梯度，配对均衡路由",
+      "verify": "若均衡后恢复，先查分配机制再决定是否继续扩容",
+      "references": [
+        "den"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H2"
+      ],
+      "gap_topics": [
+        "G05",
+        "G06",
+        "G13"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X19.4"
+      ]
+    },
+    {
+      "id": "X20.1",
+      "stage": "S03",
+      "stage_name": "自主生长",
+      "scope": "验证点",
+      "location": "X20 误扩、漏扩和撤销",
+      "source": "",
+      "target": "X20",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "撤销只改结构文件，权重或游标仍是新版本",
+      "public_status": "已解决",
+      "approach": "同时回退结构清单、训练快照和数据游标，重启干净进程",
+      "verify": "模拟安全中断，核对父版指纹、下一批和下一次更新。补查「单次可撤销，反复扩撤后显存和钩子累积」时，相同父版反复扩撤，预热后跟踪活跃显存、钩子、参数引用及输出。活跃资源持续增长或输出漂移就停止循环，区分分配器缓存",
+      "references": [
+        "ck",
+        "dvc",
+        "tuts",
+        "cl"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G18"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "X20.1"
+      ]
+    },
+    {
+      "id": "X23.4",
+      "stage": "S04",
+      "stage_name": "持续学习",
+      "scope": "验证点",
+      "location": "X23 遗忘、回放和事实更新",
+      "source": "",
+      "target": "X23",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "直接事实改对，依赖它的多跳答案仍旧",
+      "public_status": "已解决",
+      "approach": "更正 A→B 为 A→C，设 B→D、C→E。分开询问过去和当前的两跳终点，另测无关邻居",
+      "verify": "分别报告直接更正、派生更新、历史保留和误改率，任何必测项超限则退回",
+      "references": [
+        "modelEdit",
+        "temp"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G08",
+        "G14"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "优先",
+      "related": [
+        "X23.2"
+      ]
+    },
+    {
+      "id": "X23.3",
+      "stage": "S04",
+      "stage_name": "持续学习",
+      "scope": "验证点",
+      "location": "X23 遗忘、回放和事实更新",
+      "source": "",
+      "target": "X23",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "有限回放池如何自动兼顾稀有事实和最新纠错",
+      "public_status": "没解决",
+      "approach": "现有采样方法可作基线，未确定对本数据流的通用配额",
+      "verify": "对比均匀、分层与错题优先，按陈旧错误复发和稀有题保持选。补查「回放池把新近纠正的事实反复改回旧值」时，比较保留旧样本、按时间标注、清除失效版本三组，在回放前后复测。当前事实复错单列，历史可答性同步记录，按两项约束选取",
+      "references": [
+        "er",
+        "ava"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G14"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "X23.3"
+      ]
+    },
+    {
+      "id": "X21.4",
+      "stage": "S04",
+      "stage_name": "持续学习",
+      "scope": "验证点",
+      "location": "X21 先修知识的正迁移",
+      "source": "",
+      "target": "X21",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "章节难度与出现顺序混淆",
+      "public_status": "没解决",
+      "approach": "先修图允许时交换同级章节顺序，固定各章词元和复测间隔",
+      "verify": "收益随顺序翻转就限定到对应课程顺序",
+      "references": [
+        "ava"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G14"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "常规",
+      "related": [
+        "X21.3",
+        "X23.1"
+      ]
+    },
+    {
+      "id": "X26.4",
+      "stage": "S04",
+      "stage_name": "持续学习",
+      "scope": "验证点",
+      "location": "X26 学生独立盲测与升级",
+      "source": "",
+      "target": "X26",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "切换学生版本后旧缓存仍参与推理",
+      "public_status": "没解决",
+      "approach": "若跨请求复用前缀，旧版预填充后切新再切回，与各自冷启动对照",
+      "verify": "跨版本缓存应失效或按版本隔离，输出符合对应版本",
+      "references": [
+        "cache"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H5"
+      ],
+      "gap_topics": [
+        "G07",
+        "G10",
+        "G14",
+        "G18",
+        "G19"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X26.2"
+      ]
+    },
+    {
+      "id": "S05.1",
+      "stage": "S05",
+      "stage_name": "RSI 自我改进",
+      "scope": "阶段前",
+      "location": "S05 RSI 自我改进",
+      "source": "",
+      "target": "",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "策略日志只有胜者，没有当时可选动作",
+      "public_status": "已解决",
+      "approach": "在提案前登记状态、候选菜单、保持选项、成本、选择概率或确定性规则",
+      "verify": "从日志还原当时能看到的信息，不能为未试动作补造回报。补查「历史策略几乎从不选某动作，离线排名由少数样本决定」时，若用日志估值，按状态分层查选择概率、权重集中度与有效样本数。零覆盖不外推，低覆盖动作按 X28 同父版实跑",
+      "references": [
+        "arm",
+        "track"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G16",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "S05.1",
+        "X28.2"
+      ]
+    },
+    {
+      "id": "X31.5",
+      "stage": "S05",
+      "stage_name": "RSI 自我改进",
+      "scope": "验证点",
+      "location": "X31 自主诊断和补缺效率",
+      "source": "",
+      "target": "X31",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "策略反复读取汇总反馈，逐轮适配同一确认集",
+      "public_status": "没解决",
+      "approach": "按题族登记反馈次数，冻结策略与学生父版，在旧确认集和新封存同分布题族上分别对比固定策略，保持预算一致",
+      "verify": "只在旧集提升则停止升级，查反馈访问路径",
+      "references": [
+        "held",
+        "leak"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G16"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "优先",
+      "related": [
+        "X31.1",
+        "X32.3"
+      ]
+    },
+    {
+      "id": "X28.4",
+      "stage": "S05",
+      "stage_name": "RSI 自我改进",
+      "scope": "验证点",
+      "location": "X28 选课与拒绝无效更新",
+      "source": "",
+      "target": "X28",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "短期最优动作透支下一轮可学性",
+      "public_status": "没解决",
+      "approach": "同父版比较即时收益和固定后续课程后的累计收益、遗忘与成本",
+      "verify": "排名翻转则限制短期策略适用范围",
+      "references": [
+        "loss",
+        "cur"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G16"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "常规",
+      "related": [
+        "X28.3",
+        "X32.3"
+      ]
+    },
+    {
+      "id": "X27.1",
+      "stage": "S05",
+      "stage_name": "RSI 自我改进",
+      "scope": "验证点",
+      "location": "X27 预测训练动作的后果",
+      "source": "",
+      "target": "X27",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "把动作结果或未来训练曲线当作预测输入",
+      "public_status": "已解决",
+      "approach": "按时间和父轨迹分区，定义行动前特征白名单，执行前归档预测",
+      "verify": "删除后态、得分和文件名线索再推理，提案应不变。补查「不同父版实际共享上游轨迹，同源片段跨分区」时，追溯训练轨迹派生关系，按共同分叉前缀分组重测，公共基座另记。移除重复片段后优势消失则撤回跨轨迹泛化判断",
+      "references": [
+        "st",
+        "leak",
+        "split"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G15"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "常规",
+      "related": [
+        "X27.1"
+      ]
+    },
+    {
+      "id": "X35.5",
+      "stage": "S06",
+      "stage_name": "算子自主研发",
+      "scope": "验证点",
+      "location": "X35 先验算再测速",
+      "source": "",
+      "target": "X35",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "优化算子前向合格，反向梯度或参数更新错误",
+      "public_status": "已解决",
+      "approach": "仅训练用途，固定上游梯度对照参考反向和一步更新，覆盖尾块与低精度",
+      "verify": "输入梯度、参数梯度和更新分别达标才纳入训练",
+      "references": [
+        "gradtest",
+        "gc"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H7"
+      ],
+      "gap_topics": [],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X35.1"
+      ]
+    },
+    {
+      "id": "X35.6",
+      "stage": "S06",
+      "stage_name": "算子自主研发",
+      "scope": "验证点",
+      "location": "X35 先验算再测速",
+      "source": "",
+      "target": "X35",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "量化校准数据偏短，长上下文出现激活饱和",
+      "public_status": "没解决",
+      "approach": "采用校准量化时隔离校准集，按长度和领域统计截断率及任务质量",
+      "verify": "任一上线负载质量超限就限制该配置，重新校准后独立复验",
+      "references": [
+        "q"
+      ],
+      "local_status": "待验证",
+      "reviews": [
+        "H7"
+      ],
+      "gap_topics": [
+        "G17"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X35.2"
+      ]
+    },
+    {
+      "id": "X38.2",
+      "stage": "S06",
+      "stage_name": "算子自主研发",
+      "scope": "验证点",
+      "location": "X38 整模配对复测",
+      "source": "",
+      "target": "X38",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "加速建立在输出变差、词元变少或显存增加上",
+      "public_status": "已解决",
+      "approach": "固定轨迹测速度，独立自由生成测质量，保留峰值和切回耗时",
+      "verify": "数值、质量、资源分别过线，降时率与吞吐增幅分列。补查「动态形状反复触发重编译，预热后收益无法兑现」时，重放真实长度序列，分别测冷缓存、热缓存和交替形状下的编译次数与总时长。按目标调用量核算含编译净收益，达不到回本次数则保留原版",
+      "references": [
+        "harness",
+        "cl",
+        "chk",
+        "compile"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G19"
+      ],
+      "revision": "V21-R1",
+      "change": "补判据",
+      "priority": "条件",
+      "related": [
+        "X38.2",
+        "X39.1"
+      ]
+    },
+    {
+      "id": "X38.4",
+      "stage": "S06",
+      "stage_name": "算子自主研发",
+      "scope": "验证点",
+      "location": "X38 整模配对复测",
+      "source": "",
+      "target": "X38",
+      "cross_stage": false,
+      "edge_type": "",
+      "relation": "",
+      "condition": "",
+      "problem": "并发长短请求时吞吐提高，短请求等待变长",
+      "public_status": "没解决",
+      "approach": "若支持并发服务，固定到达轨迹和负载，按长度统计排队、首词及逐词延迟",
+      "verify": "各服务分组尾延迟均满足事先约定才扩大使用范围",
+      "references": [
+        "trac",
+        "noise"
+      ],
+      "local_status": "待验证",
+      "reviews": [],
+      "gap_topics": [
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "revision": "V21-R1",
+      "change": "新增",
+      "priority": "条件",
+      "related": [
+        "X37.1",
+        "X40.2"
+      ]
+    }
+  ],
+  "sources": {
+    "gradnorm": {
+      "name": "Accelerate · Gradient accumulation",
+      "scope": "按有效标签总数归一变长批次。",
+      "url": "https://huggingface.co/docs/accelerate/en/usage_guides/gradient_accumulation"
+    },
+    "recompute": {
+      "name": "PyTorch · Checkpoint",
+      "scope": "重算与原前向的全局状态差异可能引起梯度错误。",
+      "url": "https://docs.pytorch.org/docs/2.16/utils/checkpoint.html"
+    },
+    "power": {
+      "name": "SciPy · power",
+      "scope": "基于模拟估算检验功效，需自行定义题簇与停止规则。",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.power.html"
+    },
+    "gradtest": {
+      "name": "PyTorch · Custom operators",
+      "scope": "注册反向后另用梯度检查验证数学正确性。",
+      "url": "https://docs.pytorch.org/tutorials/advanced/python_custom_ops.html"
+    },
+    "lrstep": {
+      "name": "PyTorch · StepLR",
+      "scope": "按参数组检查当前学习率。",
+      "url": "https://docs.pytorch.org/docs/2.16/generated/torch.optim.lr_scheduler.StepLR.html"
+    },
+    "held": {
+      "name": "Dwork 等 · Generalization in Adaptive Data Analysis and Holdout Reuse",
+      "scope": "重复反馈造成自适应过拟合。",
+      "url": "https://arxiv.org/abs/1506.02629"
+    },
+    "compile": {
+      "name": "PyTorch · Recompilation",
+      "scope": "输入形状变化可能触发重新编译。",
+      "url": "https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/torch.compiler_troubleshooting.html"
+    },
+    "modelEdit": {
+      "name": "MQuAKE",
+      "scope": "用多跳问题检查事实编辑的连带影响。",
+      "url": "https://aclanthology.org/2023.emnlp-main.971/"
+    }
+  }
+}

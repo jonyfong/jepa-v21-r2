@@ -1,0 +1,46 @@
+.dl .ivTabs{grid-template-columns:repeat(3,1fr)}
+.dl .ivTree a small{font-size:.875rem;color:inherit}
+.dl .ivTree a[aria-current]{background:#4543bb;border-color:#4543bb;color:white}
+.dl .dlTree .ivDuo{margin:.6rem auto}
+.dl .ivTree .ivStage,.dl .ivDuo>div{gap:.18rem}
+.dl .dlTree a{min-height:42px}
+.dl .ivPanel h3{margin:1rem 0 .25rem}
+.dl .dlFlow{align-items:stretch}
+.dl .dlSeparator{border-top:1px solid var(--line);margin:1.2rem 0 .5rem}
+.dlMini,.dlResult,.dlBanner,.dlChart>div{display:flex;gap:.68rem;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.dl .dlMini b{text-align:right}
+.dl .dlBanner{border:1px solid #c4dfdf;background:#eef8f7;padding:.85rem 1.25rem;border-radius:13px;flex-wrap:wrap;margin-bottom:1rem}
+.dl .dlBanner b{color:#146960}
+.dl .dlBanner div div,.dl .dlMini,.dlResult,.dl .dlChart,.dl .ivFinding small{font-size:.92rem}
+.dl .dlBanner .ivRow{margin:0}
+.dl .dlUpload{position:relative;overflow:hidden}
+.dlUpload input{position:absolute;inset:0;cursor:pointer;width:100%;opacity:0}
+.dlUpload:focus-within{outline:3px solid #7874de}
+.dl .ivForm{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+.dl .ivGate b{color:#793a18}
+.dl .dlStatus{background:#f0f1fc;border-radius:10px;color:#3b398f;font-weight:650; padding:.75rem 1rem}
+.dlStatus.good{color:#146558;background:#e5f7f0}
+.dlStatus.stop,.dl #dlError:not(:empty){color:#983c19;background:#fff1e5}
+.dl #dlError:not(:empty){padding:.7rem 1rem;border-radius:9px;margin-bottom:1rem}
+.dl .dlResult{display:grid;grid-template-columns:1fr 1fr;gap:.2rem;margin:.4rem 0 .75rem}
+.dlResult>*:nth-child(even){text-align:right}
+.dl .dlResult b{font-size:1.2rem}
+.dl .ivFinding b{font-size:1.12rem}
+.dl ol{padding-left:1.3rem}
+.dl li+li{margin-top:.5rem}
+.dl .dlChart{margin:1rem auto}
+.dl .dlChart>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(4.5rem,.9fr) minmax(4.4rem,.68fr);font-variant-numeric:tabular-nums}
+.dl .dlChart>div:first-child,.dl .dlTable thead th{color:#52647e;background:#f5f7fc}
+.dlChart>div>*:last-child{text-align:right}
+.dl .dlBar{height:.37rem;border-radius:7px;overflow:hidden;background:#e3e9f5;margin-top:.23rem}
+.dlBar i{display:block;height:100%;background:#29877b}
+.dlBar i.primary{background:#5c58d0}
+.dl .dlTable{overflow:auto}
+.dl .dlTable table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+.dl .dlTable th,.dl .dlTable td{padding:.64rem;text-align:right;border-bottom:1px solid #e3e9f5}
+.dl .dlTable th:first-child{text-align:left}
+.dl .dlTable tbody tr:first-child{background:#efefff;color:#3b398f}
+.dl .dlTable tbody tr:hover{background:#eaf8f4}
+.dl #dlSamples{max-height:23rem;overflow:auto}
+@media(max-width:890px){.dlFocus{scroll-margin-top:.75rem}.dl .dlTree a{padding:.48rem .6rem}}
+@media(max-width:570px){.dl .dlTable th,.dl .dlTable td{padding:.52rem .19rem;white-space:nowrap}.dl .dlTable table{font-size:.875rem}.dl .ivForm{grid-template-columns:minmax(0,1fr)}.dl .dlMini{font-size:.875rem}.dl .ivTree a{font-size:.89rem}.dl .dlBanner{padding:.8rem}.dl .dlTable th:first-child{white-space:normal;min-width:4rem}.dl .ivRow{gap:.47rem}.dl .dlTree small{font-size:.875rem}.dl .dlBanner{padding:.9rem}}

@@ -1,0 +1,101 @@
+.role-page {max-width:1240px;overflow-wrap:anywhere;line-height:1.65;--rp-v:#5044cc;--rp-t:#087669}
+.role-page :is(h1,h2,h3){line-height:1.45}
+.role-page h2,.role-page .role-reader summary{font-size:1.23rem;font-weight:700;color:var(--ink)}
+.role-page h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
+.role-page .pageHead{align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.role-page .intro{margin:4px 0 0}
+.role-page .kicker,.role-label{color:var(--rp-v);font-size:.9rem;font-weight:600}
+.role-actions,.role-inline,.role-strip,.role-nav,.role-switch,.role-warning,.role-measure,.role-station{display:flex;gap:10px;align-items:center}
+.role-actions,.role-inline,.role-measure,.role-switch{flex-wrap:wrap}
+.role-strip,.role-card,.role-nav,.role-inline{background:#fff;border:1px solid var(--border);border-radius:16px;min-width:0}
+.role-inline{padding:14px 18px;color:var(--text);justify-content:space-between;margin:16px 0}
+.role-strip{display:grid;grid-template-columns:1.3fr repeat(3,1fr);margin:16px 0;padding:12px;gap:6px}
+.role-strip a,.role-strip>div{padding:9px 12px}
+.role-strip a{border-radius:10px;display:flex;gap:10px;align-items:center;background:#f6f7ff;color:var(--primary)}
+.role-strip a:hover{background:#eeecff}
+.role-strip span,.role-nav span{display:block;font-size:.88rem;color:#53617b}
+.role-strip b{font-weight:650}
+.role-nav a[aria-current]:after{display:none}.role-nav{margin:0;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;gap:5px;border-radius:14px}
+.role-nav a{display:flex;gap:10px;align-items:center;justify-content:center;border-radius:10px;padding:11px 5px;color:var(--text)}
+.role-nav b{font-size:1rem;font-weight:650}
+.role-nav a:hover{background:#f1f3ff}
+.role-nav a[aria-current]{background:var(--rp-v);color:white}
+.role-nav a[aria-current] span{color:#f5f5ff}
+.role-warning{padding:12px 4px;font-size:.91rem;color:#485978}
+.role-layout{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:18px}
+.role-card{padding:clamp(18px,2vw,28px);margin:0 0 18px;color:var(--text);box-shadow:0 2px 3px #12224b03}
+.role-card p{margin:.6rem 0;font-size:1rem;line-height:1.72}
+.role-card p:last-child{margin-bottom:0}
+.role-card .role-meta{font-size:.9rem;color:#566781}
+.role-card a:not(.action){color:#5147c9}
+.role-switch{gap:7px;margin:18px 0}
+.role-switch button{flex:1 1 auto;background:#f7f9fc;border:1px solid #dce2ef;border-radius:9px;min-height:42px;font-size:.93rem;font-weight:550;padding:6px 10px}
+.role-switch button:hover,.role-switch button[aria-pressed=true]{border-color:#7168df;color:#3c33b9;background:#f0efff}
+.role-measure{justify-content:space-between;gap:6px}
+.role-measure span,.role-scores span{display:block;font-size:.88rem;color:#53617b}
+.role-listNote{font-size:.9rem;color:#576880}.role-measure strong,.role-scores strong{font-size:1.85rem;display:block;line-height:1.33;color:#0a7266;font-weight:690}
+.role-measure small,.role-scores small{font-weight:500;font-size:.94rem}
+.role-bars{margin:14px 0 18px}
+.role-bar{--bar:#574dd6;display:grid;align-items:center;grid-template-columns:auto max-content;gap:6px 9px;font-size:1rem;margin-top:12px}
+.role-bar.base{--bar:#667898}.role-bar.good{--bar:#138273}.role-bar.check{--bar:#9695c8}
+.role-bar strong{color:var(--ink)}
+.role-bar div{grid-column:1/-1;background:#eef1f7;border-radius:9px;height:10px}
+.role-bar i{display:block;background:var(--bar);border-radius:9px;height:100%}
+.role-card .role-note{background:#edf8f5;color:#165a52;border-radius:10px;padding:12px 16px}
+.role-path ol{padding:0;list-style:none;margin:16px 0 0 7px}
+.role-path li{position:relative;padding:0 0 18px 24px;border-left:2px solid #d8d8f5}
+.role-path li:last-child{border-color:transparent;padding-bottom:0}
+.role-path li:before{position:absolute;content:'';width:10px;height:10px;border-radius:50%;background:#645ad4;border:3px solid #eeecff;left:-9px;top:4px;box-sizing:content-box}
+.role-path li h3{margin:0;color:var(--ink)}
+.role-path li p{margin:.28rem 0}
+.role-path a,.role-card .links a{font-size:.92rem;font-weight:550}
+.role-path a:hover{text-decoration:underline}
+.role-station{margin:20px auto 22px;max-width:650px;gap:0}
+.role-station>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}
+.role-station b{background:#f1f0ff;color:#463bc3;padding:8px 14px;border-radius:12px;font-size:1.2rem}
+.role-station>div:nth-child(3) b{background:#4f45c9;color:#fff}
+.role-station span,.role-station i{font-size:.875rem}
+.role-station i{flex:1;font-style:normal;text-align:center;border-bottom:3px solid currentColor;margin-bottom:48px;color:#b74053}
+.role-station i:nth-of-type(2){color:#097668}
+.role-table{overflow-x:auto;max-width:100%;margin:15px 0 10px}
+.role-table table{width:100%;font-size:.95rem;white-space:nowrap;border-collapse:collapse}
+.role-table :is(td,th){padding:10px 12px;border-bottom:1px solid #e4e7f1;text-align:right}
+.role-table th{font-weight:600}
+.role-table thead th{font-size:.9rem;color:#455573;background:#f3f5fa}
+.role-table tr :first-child{text-align:left}
+.role-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:22px 0 14px}
+.role-scores>div:last-child{color:var(--rp-t)}
+.role-scores>div:not(:last-child) strong{color:#344362}
+.role-page summary{font-size:.95rem;font-weight:600;color:var(--rp-v)}
+.role-page details:not(.role-card){border-top:1px solid var(--border);margin:14px 0 0;padding-top:14px}
+.role-reader textarea{font:inherit;background:#f8f9fe;margin:7px 0 10px;color:var(--ink);padding:10px;width:100%;border:1px solid #b8c1d9;border-radius:8px;resize:vertical}
+#roleInterpret:not(:empty){margin:12px 0 0;padding:12px;border-radius:10px;background:#f3f4ff}
+.role-split{margin:12px 0 0}.role-split>div{display:flex;gap:16px;margin-top:8px}
+.role-split dt{min-width:112px;color:#373495;font-weight:600}
+.role-split dd{margin:0}
+.role-bottom{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.role-card pre{overflow:auto;background:#f2f4fb;color:#26334f;border-radius:8px;font-size:.875rem;padding:10px}
+@media(max-width:935px){
+ .role-layout{display:block}.role-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role-nav span{display:none}.role-measure strong{font-size:1.6rem}
+}
+@media(max-width:600px){
+ .role-page .pageHead{margin-bottom:15px}
+ .role-nav{gap:2px;padding:4px}.role-nav a{padding:10px 2px;gap:4px}
+ .role-nav b{font-size:.94rem}.role-nav svg{display:none}
+ .role-warning{align-items:flex-start;gap:6px}.role-warning svg{margin-top:3px}
+ .role-card{border-radius:13px;padding:16px 14px;margin-bottom:13px}
+ .role-card h2,.role-card.role-reader summary{font-size:1.1rem}
+ .role-switch button{font-size:.875rem;padding:6px 7px}
+ .role-switch{gap:4px;margin:14px 0}.role-bar{font-size:.94rem}
+ .role-measure{align-items:flex-end}.role-measure>span{font-size:.81rem}
+ .role-strip a,.role-strip>div{padding:6px 8px;gap:6px}.role-strip a svg{display:none}
+ .role-strip span,.role-scores span{font-size:.85rem}
+ .role-scores strong{font-size:1.5rem}
+ .role-card .role-note{padding:12px}.role-card .role-meta{font-size:.9rem}
+ .role-table :is(td,th){padding:9px 6px}
+ .role-table table,.role-table thead th{font-size:.875rem}
+ .role-split>div{display:block}.role-split dt{margin-bottom:2px}
+ .role-path li{padding-left:18px}
+ .role-card .links{flex-wrap:wrap}
+}
