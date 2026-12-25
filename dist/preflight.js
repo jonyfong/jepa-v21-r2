@@ -84,7 +84,7 @@ function pfView(root,sub){
  <div class="wf-tools">${wfZip()}<a href="preflight.md?v=21" download="Growing_JEPA_V21_开工排查.md" data-pf-md>完整清单 MD</a></div></div>
  <div class="wf-tabs"><div>${[['map','流程树'],['path','实验树'],['preflight','开工排查'],['methods','检测手册'],['gaps','补全树'],['review','人工检查'],['kit','AI 交接']].map(([id,v])=>`<a href="#flow${id==='map'?'':'/'+id}" ${id==='preflight'?'aria-current="page"':''}>${v}</a>`).join('')}</div><span>公开方案按问题标记 · 本地全部待验证</span></div>
  <div class="pf-overview">${[['all',n.total,'全部问题','按验证点和交接查找'],['yes',n.solved,'已解决','已有做法可复用'],['no',n.open,'没解决','需试验或补证据'],['cross',n.cross,'跨阶段交接','含分支与回流']].map(([k,v,t,c])=>`<button type="button" data-pf-preset="${k}"><strong>${v}</strong><span>${t}<small>${c}</small></span></button>`).join('')}</div>
- <div class="pf-key"><p><b><a href="R2.html">R2 的 34 项检查与处理方法</a></b>　·　R1 历史记录　${pfDoc('changes','查看全部 28 项')}　·　${pfDoc('added','新增 15 项')}　·　${pfDoc('extended','补判据 13 项')}　·　${pfDoc('','全部问题')}</p><p>原条目公开状态仅指原问题，补充判据均待验证。<b>已解决</b> 有公开做法可复用，仍需本地验收。　<b>没解决</b> 暂未找到覆盖全部条件的公开证据。</p>
+ <div class="pf-key"><p><b><a href="R2.html">R2 的 45 项检查与处理方法</a></b>　·　R1 历史记录　${pfDoc('changes','查看全部 28 项')}　·　${pfDoc('added','新增 15 项')}　·　${pfDoc('extended','补判据 13 项')}　·　${pfDoc('','全部问题')}</p><p>原条目公开状态仅指原问题，补充判据均待验证。<b>已解决</b> 有公开做法可复用，仍需本地验收。　<b>没解决</b> 暂未找到覆盖全部条件的公开证据。</p>
  <details><summary>判定范围与优先顺序</summary>${pfPlan.rules.map(s=>`<p>${mtEsc(s)}</p>`).join('')}
  <p>截至 ${pfPlan.as_of}，收录官方文档、开源仓库、原始论文、预印本及项目演示。讨论仅用于反例，Cactus 按原提交复核档案引用。资料持续更新，查到的范围有限。源页面若有变化，使用前请核对版本和许可。</p>
  <ol>${pfPlan.priorities.map(([x,t,how])=>`<li>${pfDoc(x,x+' '+t)}　${mtEsc(how)}</li>`).join('')}</ol></details></div>
