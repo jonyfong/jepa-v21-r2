@@ -4,7 +4,7 @@ V21　·　JEPA-WF-3.6　·　LFM2.5-350M-Base　·　2026-12-24
 
 供执行者制定检测和提交证据。全部实验状态为待执行。应用原交接包的范围、权限和前置条件。此文件不执行训练或批准升级。 研究阶段按验证目标归类，流程按工作分工归类。编号用于查找，执行时按前置条件走。
 
-[在线检测](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods)　·　[实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path)　·　[复核清单](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/review)
+[在线检测](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods)　·　[实验树](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path)　·　[复核清单](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/review)
 
 ## 开始前
 
@@ -89,7 +89,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/01/base_probe.json`　·　结果 `experiments/X01.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X01)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X01)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X01)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X01)
 
 ### X02　空模块等价性
 
@@ -102,7 +102,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/02/injection_checks.json`　·　结果 `experiments/X02.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X02)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X02)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X02)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X02)
 
 ### X03　因果性和缓存一致性
 
@@ -115,7 +115,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/02/injection_checks.json`　·　结果 `experiments/X03.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X03)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X03)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X03)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X03)
 
 ### X04　梯度与有效权重更新
 
@@ -128,7 +128,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/02/injection_checks.json`　·　结果 `experiments/X04.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X04)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X04)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X04)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X04)
 
 ### X05　异进程恢复与无损拆除
 
@@ -141,7 +141,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/02/restore_test.json`　·　结果 `experiments/X05.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X05)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X05)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X05)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X05)
 
 ## 02　知识学习
 
@@ -158,7 +158,7 @@ X01 是共同起点。知识主线先做 X01–X12，按需选择诊断与扩容
 
 原始证据 `artifacts/03/split_manifest.json`　·　结果 `experiments/X06.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X06)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X06)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X06)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X06)
 
 ### X07　自主发现知识缺口
 
@@ -171,7 +171,7 @@ AI 能自己找到真缺口吗？　·　流程 03 知识缺口　·　前置 X0
 
 原始证据 `artifacts/03/diagnoses.jsonl`　·　结果 `experiments/X07.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X07)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X07)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X07)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X07)
 
 ### X08　两步知识调用前测
 
@@ -184,7 +184,7 @@ AI 能自己找到真缺口吗？　·　流程 03 知识缺口　·　前置 X0
 
 原始证据 `artifacts/07/access_pre.json`　·　结果 `experiments/X08.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X08)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X08)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X08)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X08)
 
 ### X09　比较补课方法
 
@@ -197,7 +197,7 @@ AI 能自己找到真缺口吗？　·　流程 03 知识缺口　·　前置 X0
 
 原始证据 `artifacts/04/training_arms.json`　·　结果 `experiments/X09.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X09)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X09)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X09)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X09)
 
 ### X10　分离 JEPA 预测目标的贡献
 
@@ -210,7 +210,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/04/student_candidates.json`　·　结果 `experiments/X10.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X10)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X10)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X10)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X10)
 
 ### X11　写回内容的因果检验
 
@@ -223,7 +223,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/07/access_post.json`　·　结果 `experiments/X11.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X11)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X11)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X11)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X11)
 
 ### X12　表征健康与继续学习
 
@@ -236,7 +236,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/05/stability_report.json`　·　结果 `experiments/X12.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X12)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X12)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X12)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X12)
 
 ## 03　自主生长
 
@@ -253,7 +253,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/07/intervention_log.csv`　·　结果 `experiments/X13.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X13)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X13)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X13)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X13)
 
 ### X14　前后模块更新归因
 
@@ -266,7 +266,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/04/learning_curves.csv`　·　结果 `experiments/X14.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X14)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X14)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X14)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X14)
 
 ### X15　表征退化预防与恢复
 
@@ -279,7 +279,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/05/probe_stats.csv`　·　结果 `experiments/X15.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X15)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X15)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X15)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X15)
 
 ### X16　参数共享与接口的交叉对照
 
@@ -292,7 +292,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/08/sharing_matrix.csv`　·　结果 `experiments/X16.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X16)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X16)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X16)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X16)
 
 ### X17　固定容量平台期判定
 
@@ -305,7 +305,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/08/best_fixed.json`　·　结果 `experiments/X17.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X17)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X17)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X17)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X17)
 
 ### X18　容量误诊压力测试
 
@@ -320,7 +320,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 核实字段　fixed_plateau_verified
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X18)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X18)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X18)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X18)
 
 ### X19　增宽和插块的边际价值
 
@@ -333,7 +333,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/09/growth_comparison.csv`　·　结果 `experiments/X19.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X19)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X19)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X19)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X19)
 
 ### X20　误扩、漏扩和撤销
 
@@ -346,7 +346,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/09/rollback_test.json`　·　结果 `experiments/X20.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X20)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X20)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X20)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X20)
 
 ## 04　持续学习
 
@@ -363,7 +363,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/10/transfer_report.json`　·　结果 `experiments/X21.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X21)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X21)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X21)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X21)
 
 ### X22　短距离与跨章预测
 
@@ -376,7 +376,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/10/transfer_report.json`　·　结果 `experiments/X22.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X22)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X22)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X22)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X22)
 
 ### X23　遗忘、回放和事实更新
 
@@ -389,7 +389,7 @@ JEPA 的预测训练本身有增益吗？　·　流程 04 预测训练　·　�
 
 原始证据 `artifacts/10/retention_matrix.csv`　·　结果 `experiments/X23.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X23)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X23)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X23)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X23)
 
 ### X24　JEPA 与回放的独立贡献
 
@@ -402,7 +402,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/11/ablation_matrix.csv`　·　结果 `experiments/X24.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X24)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X24)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X24)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X24)
 
 ### X25　等额重调复验
 
@@ -415,7 +415,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/11/ablation_matrix.csv`　·　结果 `experiments/X25.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X25)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X25)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X25)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X25)
 
 ### X26　学生独立盲测与升级
 
@@ -428,7 +428,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/11/independent_report.md`　·　结果 `experiments/X26.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X26)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X26)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X26)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X26)
 
 ## 05　RSI 自我改进
 
@@ -445,7 +445,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/06/forecasts.jsonl`　·　结果 `experiments/X27.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X27)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X27)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X27)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X27)
 
 ### X28　选课与拒绝无效更新
 
@@ -458,7 +458,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/06/ranking_audit.csv`　·　结果 `experiments/X28.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X28)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X28)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X28)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X28)
 
 ### X29　早停漏判检查
 
@@ -471,7 +471,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/12/policy_rounds.csv`　·　结果 `experiments/X29.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X29)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X29)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X29)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X29)
 
 ### X30　小测能否选出真赢家
 
@@ -484,7 +484,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/12/sealed_choices.jsonl`　·　结果 `experiments/X30.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X30)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X30)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X30)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X30)
 
 ### X31　自主诊断和补缺效率
 
@@ -497,7 +497,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/12/policy_rounds.csv`　·　结果 `experiments/X31.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X31)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X31)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X31)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X31)
 
 ### X32　多轮 RSI 独立复验
 
@@ -512,7 +512,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　effective_rounds
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X32)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X32)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X32)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X32)
 
 ## 06　算子自主研发
 
@@ -529,7 +529,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/13/baseline_times.csv`　·　结果 `experiments/X33.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X33)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X33)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X33)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X33)
 
 ### X34　定位关键路径
 
@@ -542,7 +542,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/13/bottlenecks.json`　·　结果 `experiments/X34.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X34)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X34)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X34)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X34)
 
 ### X35　先验算再测速
 
@@ -555,7 +555,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/14/correctness.csv`　·　结果 `experiments/X35.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X35)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X35)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X35)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X35)
 
 ### X36　单因素内核优化
 
@@ -568,7 +568,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/14/timing_pairs.csv`　·　结果 `experiments/X36.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X36)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X36)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X36)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X36)
 
 ### X37　执行顺序和并行时机
 
@@ -581,7 +581,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/14/timing_pairs.csv`　·　结果 `experiments/X37.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X37)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X37)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X37)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X37)
 
 ### X38　整模配对复测
 
@@ -594,7 +594,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/14/fallback_test.json`　·　结果 `experiments/X38.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X38)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X38)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X38)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X38)
 
 ### X39　选择策略的搜索效率
 
@@ -607,7 +607,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/15/selection_log.jsonl`　·　结果 `experiments/X39.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X39)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X39)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X39)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X39)
 
 ### X41　仿真到真机的迁移
 
@@ -622,7 +622,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X41)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X41)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X41)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X41)
 
 ### X42　从同一改写学习三个方向
 
@@ -637,7 +637,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence、family_split_checked、proposal_inputs_clean、direction_coverage_checked
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X42)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X42)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X42)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X42)
 
 ### X43　按目标提出新实现
 
@@ -652,7 +652,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence、proposal_inputs_clean、proposal_frozen_before_test
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X43)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X43)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X43)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X43)
 
 ### X44　闭环逐步修改
 
@@ -667,7 +667,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence、all_failures_counted、equal_budget_checked、simple_control_checked、paired_starts、goal_hits、kept_parent、fallbacks
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X44)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X44)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X44)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X44)
 
 ### X45　区分回退、修复与学习
 
@@ -682,7 +682,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence、initial_failures、verified_recoveries
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X45)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X45)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X45)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X45)
 
 ### X46　跨算子共享与状态交互
 
@@ -697,7 +697,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 核实字段　target_evidence
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X46)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X46)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X46)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X46)
 
 ### X40　独立盲测与跨模型准入
 
@@ -710,7 +710,7 @@ JEPA 和回放合用有额外价值吗？　·　流程 11 协同验收　·　�
 
 原始证据 `artifacts/15/transfer_matrix.csv`　·　结果 `experiments/X40.json`
 
-[检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X40)　·　[原任务书](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X40)
+[检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X40)　·　[原任务书](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X40)
 
 ## 四项补充检测
 

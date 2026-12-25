@@ -7,7 +7,7 @@ description: 编辑和发布已有 LFM2.5-350M + Growing JEPA 研究看板。用
 
 ## 先锁定正在使用的版本
 
-目标站点 https://jepa-research-350m.workspace-725597.chatgpt.site/ ，项目 appgprj_6b28de9ef96081919f820e91ead697fc。按当前 Sites 工作流取得最新源码。核对项目、编辑权、访问范围、源版本、未发布变更及工作区差异。区分托管版本号、看板版本与 JEPA-WF 协议版本。保留已有改动和历史链接。仅有公开网页或 ZIP 时可分析并给出补丁，不能声称已在线修改。
+目标站点 https://jonyfong.github.io/jepa-v21-r2/ ，项目 appgprj_6b28de9ef96081919f820e91ead697fc。按当前 Sites 工作流取得最新源码。核对项目、编辑权、访问范围、源版本、未发布变更及工作区差异。区分托管版本号、看板版本与 JEPA-WF 协议版本。保留已有改动和历史链接。仅有公开网页或 ZIP 时可分析并给出补丁，不能声称已在线修改。
 
 先读 dist/llms.txt 与 dist/ai-index.json。用 routes、items 定位涉及的现象 D、阶段 S、流程、实验 X、准备 G、复核 H 和交接 B。读对应 dist/ai/X编号.json 与 handoff/build.py，沿上下游查受影响项。用当前源码核实下表，文件结构可能随版本变化。
 
