@@ -1,6 +1,6 @@
 # Growing JEPA · 开工前排查与交接
 
-V21 · JEPA-WF-3.6 · 2026-12-24 · [在线筛选](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight)
+V21 · JEPA-WF-3.6 · 2026-12-24 · [在线筛选](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight)
 
 覆盖 46 组实验。共 257 项排查，公开做法可用 188 项，没解决 69 项。71 条交接中有 20 条跨阶段。项目实测通过 0 项。
 
@@ -16,17 +16,17 @@ V21 · JEPA-WF-3.6 · 2026-12-24 · [在线筛选](https://jepa-research-350m.wo
 
 ## 先做哪几件事
 
-- [X01 先锁定基座与设备](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X01)　盘点本机配置和已有快照。H1 后先得出可复放对照，再分出知识与算子线。
+- [X01 先锁定基座与设备](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X01)　盘点本机配置和已有快照。H1 后先得出可复放对照，再分出知识与算子线。
 
-- [X06 在出题前切分事实族](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X06)　把概念、共享第二跳与同源改写放在同一区。H3 复核，发现污染就先重建题集。
+- [X06 在出题前切分事实族](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X06)　把概念、共享第二跳与同源改写放在同一区。H3 复核，发现污染就先重建题集。
 
-- [X07 先证明能找到真缺口](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X07)　比较随机、错题扩展和先修搜索。抽查未报警题，用 X08 追踪错因，X11 做干预。
+- [X07 先证明能找到真缺口](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X07)　比较随机、错题扩展和先修搜索。抽查未报警题，用 X08 追踪错因，X11 做干预。
 
-- [X18 扩容先排除误诊](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X18)　X12 若合格可直接到 X21。只有固定版仍失败，才走 X17–X20，H4 后仅在副本试扩。
+- [X18 扩容先排除误诊](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X18)　X12 若合格可直接到 X21。只有固定版仍失败，才走 X17–X20，H4 后仅在副本试扩。
 
-- [X31 把选课能力与学生能力分开](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X31)　冻结学生，比较策略在同批起点上的修复成本和复发。纳入旧规则，H6 前不升级。
+- [X31 把选课能力与学生能力分开](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X31)　冻结学生，比较策略在同批起点上的修复成本和复发。纳入旧规则，H6 前不升级。
 
-- [X35 算子先验数学再测速](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X35)　X01 后从 X33 独立取基准。H7 复核后再编译。单项走 X36 或 X37，组合需另走 X38。
+- [X35 算子先验数学再测速](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X35)　X01 后从 X33 独立取基准。H7 复核后再编译。单项走 X36 或 X37，组合需另走 X38。
 
 ## 执行方法
 
@@ -42,15 +42,15 @@ V21-R1 编辑副本 · 15 项新增，13 项补判据。补充检查均待验证
 
 | 阶段 | 准备 | 验证点 | 交接 | 已解决 | 没解决 |
 |---|---:|---:|---:|---:|---:|
-| [全程共用](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S00) | 6 | 0 | 0 | 6 | 0 |
-| [基础接入](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S01) | 4 | 17 | 4 | 21 | 4 |
-| [知识学习](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S02) | 4 | 25 | 12 | 30 | 11 |
-| [自主生长](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S03) | 3 | 29 | 11 | 30 | 13 |
-| [持续学习](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S04) | 3 | 20 | 9 | 24 | 8 |
-| [RSI 自我改进](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S05) | 3 | 21 | 10 | 22 | 12 |
-| [算子自主研发](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/S06) | 4 | 47 | 25 | 55 | 21 |
+| [全程共用](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S00) | 6 | 0 | 0 | 6 | 0 |
+| [基础接入](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S01) | 4 | 17 | 4 | 21 | 4 |
+| [知识学习](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S02) | 4 | 25 | 12 | 30 | 11 |
+| [自主生长](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S03) | 3 | 29 | 11 | 30 | 13 |
+| [持续学习](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S04) | 3 | 20 | 9 | 24 | 8 |
+| [RSI 自我改进](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S05) | 3 | 21 | 10 | 22 | 12 |
+| [算子自主研发](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/S06) | 4 | 47 | 25 | 55 | 21 |
 
-[阶段准备](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/before)　·　[跨阶段](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/cross)　·　[查看没解决项](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/open)
+[阶段准备](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/before)　·　[跨阶段](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/cross)　·　[查看没解决项](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/open)
 
 ## S00 · 全程共用
 
@@ -1894,7 +1894,7 @@ S06 算子自主研发　·　已解决　·　本地待验证
 
 **检查**　写清 N 与 K 在两阶段的含义，拿独立浮点参考逐项核对。
 
-[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[LiquidAI · config.json](https://huggingface.co/LiquidAI/LFM2.5-350M-Base/raw/main/config.json)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
+[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[LiquidAI · config.json](https://huggingface.co/LiquidAI/LFM2.5-350M-Base/raw/main/config.json)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
 
 ### S06.3　生成代码未经审查直接接入主进程
 
@@ -1914,7 +1914,7 @@ S06 算子自主研发　·　没解决　·　本地待验证
 
 **检查**　分离尺度、分块、融合、调度四项，过 X35 再到 X38。外部报告不得填为本机实测。
 
-[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[TorchAO](https://github.com/pytorch/ao)
+[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[TorchAO](https://github.com/pytorch/ao)
 
 ### X33.1　CUDA 异步提交被当成实际完成时间
 
@@ -2024,7 +2024,7 @@ X35 先验算再测速　·　已解决　·　本地待验证
 
 **检查**　覆盖符号边界、全零组、组尾、跨组归约及不同尺度，区分量化误差和实现误差。
 
-H7　[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
+H7　[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
 
 ### X35.3　生成实现只对已知形状正确或出现越界
 
@@ -2104,7 +2104,7 @@ X36 单因素内核优化　·　已解决　·　本地待验证
 
 **检查**　分别测 1、2、4 分片，固定 epilogue 并复验尾块。
 
-[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)
+[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)
 
 ### X36.2　局部融合后用局部最大值替代整行量化尺度
 
@@ -2114,7 +2114,7 @@ X36 单因素内核优化　·　已解决　·　本地待验证
 
 **检查**　构造极值落在另一片的输入，核对尺度与参考结果。
 
-[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)
+[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)
 
 ### X36.3　更换算法、分块和融合后不知收益来自哪项
 
@@ -2134,7 +2134,7 @@ X36 单因素内核优化　·　没解决　·　本地待验证
 
 **检查**　按形状与设备缓存实测赢家，未覆盖形状回库默认。
 
-[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Triton · autotune](https://triton-lang.org/main/python-api/generated/triton.autotune.html)
+[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Triton · autotune](https://triton-lang.org/main/python-api/generated/triton.autotune.html)
 
 ### B35-36　验算一版，调优又偷偷换了代码或编译参数
 
@@ -2214,7 +2214,7 @@ X38 整模配对复测　·　没解决　·　本地待验证
 
 **检查**　原版、单项、组合重新测整模，未验证组合保持禁用。
 
-[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[PyTorch Benchmark](https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html)　[NVIDIA · Nsight Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
+[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[PyTorch Benchmark](https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html)　[NVIDIA · Nsight Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
 
 ### X38.4　并发长短请求时吞吐提高，短请求等待变长
 
@@ -2858,7 +2858,7 @@ H8　[Multi-Scenario CUDA Kernels](https://arxiv.org/abs/2603.07169)　[NVIDIA �
 
 - [NVIDIA · Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html)　核对目标架构指令特性，仍要看编译器和实际运行。
 
-- [Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　本看板已有源码差异和作者测试记录。M4 Pro 上的 Gemma 不代表本机。
+- [Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　本看板已有源码差异和作者测试记录。M4 Pro 上的 Gemma 不代表本机。
 
 - [Google · LangExtract](https://github.com/google/langextract)　把抽取字段定位到原文。仍需审核正确性。
 
@@ -3021,13 +3021,13 @@ X16.3 · 架构研究 · 待验证
 
 [DreamCoder 共享抽象](https://arxiv.org/abs/2006.08381)　[SCAN 组合泛化评测](https://arxiv.org/abs/1711.00350)
 
-### A11　350M 基座是否未跨过组合与自省的容量相变阈值
+### A11　350M 基座是否存在组合迁移与自检能力的容量限制
 
 X19.3 · 架构研究 · 待验证
 
-**建议做法**　在投入多轮结构生长前，于封闭题族与开放自然语言两跳题上对照 350M 基座、同架构更大基座（如 1B–1.5B）和同预算全参微调。先确认 350M 在无扩容时是否具备可测的组合迁移与自检信号，而非仅靠窄分布记忆。
+**建议做法**　在投入多轮结构生长前，于封闭题族与开放自然语言两跳题上对照 350M 基座、同模型族更大基座（如 1B–1.5B）和同预算全参微调。固定题族、训练目标和评分器，记录预训练差异；分别按等训练词元、等总计算量比较，至少三个种子。先确认 350M 是否存在可测的组合迁移与自检信号。
 
-**检查与处置**　若 350M 在开放自然语言留出题上无论写回或补训均无显著高于随机的组合迁移，而更大基座稳定出现，则判定 350M 受限于容量相变门槛，暂停在 350M 上继续堆叠复杂自主生长模块。
+**检查与处置**　若 350M 在开放自然语言留出题上经写回或补训仍未稳定高于预设的无知识/无写回对照，而较大基座稳定出现净增益，仅说明实测条件下可能存在容量或训练差异，不能据此证明容量相变。暂停在 350M 上堆叠复杂自主生长模块，核查预训练、数据、优化策略和计算预算。若要检验相变，至少增加多个容量点、重复种子及预注册的平滑趋势对照。
 
 [语言模型扩展规律](https://arxiv.org/abs/2001.08361)　[Lessons from Two-Hop Latent Reasoning](https://arxiv.org/abs/2411.16353)
 
@@ -3035,9 +3035,9 @@ X19.3 · 架构研究 · 待验证
 
 X10.3 · 架构研究 · 待验证
 
-**建议做法**　将文本域 JEPA 设为核心止损门：在相同总计算量（FLOPs）、相同词元预算和相同数据下，严格对照纯下一词预测（NTP）、显式文字草稿（CoT）与 JEPA 隐空间预测写回三组，覆盖逻辑反转、否定词与实体替换样本。
+**建议做法**　将文本域 JEPA 设为核心止损门：对照纯下一词预测（NTP）、显式文字草稿（CoT）与 JEPA 隐空间预测写回三组。分开做两套比较：等训练词元（固定来源、题族、数据顺序，报告实际 FLOPs 和时间）；等总计算量（固定数据分布、训练及推理预算，允许实际词元数不同，计入预测头、目标编码、文字草稿和写回开销）。覆盖逻辑反转、否定词与实体替换样本。
 
-**检查与处置**　分开报告闭卷未见题准确率、关键条件反转敏感度与单位算力收益。若 JEPA 隐空间预测在同预算下连续两轮未显著超越 NTP+CoT 基线，直接触发路线止损，不继续围绕 JEPA 扩张下游模块。
+**检查与处置**　分别报告等词元和等算力下的闭卷未见题准确率、关键条件反转敏感度、旧题保持、实际词元数、总计算量和墙钟时间。预注册最小有用净增益与置信区间，分别比较 NTP 和 CoT（以较强者为参照）。若两轮独立确认均有充分精度排除最小有用净增益，暂停 JEPA 扩张下游模块；置信区间仍覆盖有用增益或预算未匹配时记待定，不能视作已证伪。
 
 [LLM-JEPA](https://arxiv.org/abs/2509.14252)　[Coconut 连续隐空间推理](https://arxiv.org/abs/2412.06769)
 
@@ -3347,7 +3347,7 @@ X19.3 · 风险缓解 · 待验证
 
 S00.4 · 风险缓解 · 待验证
 
-**建议做法**　按影响权重设立「核心假说最小证伪路径（MVP）」：在补齐全部外围探针和长尾排查前，优先用最小闭环在 350M 真机上跑通最关键的三道生死门（E0 真机加载 → P1/A12 同预算 NTP+CoT 对照 → P2 写回因果检验）。
+**建议做法**　按影响权重设立「核心假说最小证伪路径（MVP）」：在补齐全部外围探针和长尾排查前，优先用最小闭环在 350M 真机上跑通最关键的三道生死门（E0 真机加载 → P1/A12 NTP 与 CoT 的等词元、等总计算量独立对照 → P2 写回因果检验）。
 
 **检查与处置**　限制外围工程与看板维护时间占比，设定明确里程碑截止点。若核心假说 MVP 未在预算内拿出正向真机证据，停止继续扩写外围检查项，先重构或切换研究假设。
 

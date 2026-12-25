@@ -1,6 +1,6 @@
 # Growing JEPA 补全树
 
-JEPA-WF-3.6　[看板补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps)　[人工检查](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/review)
+JEPA-WF-3.6　[看板补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps)　[人工检查](https://jonyfong.github.io/jepa-v21-r2/#flow/review)
 
 G 编号保持清单原序。一个缺口可以在多组实验中使用，按本组需要分段交付。
 
@@ -65,77 +65,77 @@ flowchart TD
 
 | 任务书 | 可复用或要补的部分 | 依赖 | 相关人工节点 | 覆盖实验 |
 |---|---|---|---|---|
-| [G01 设备与算力](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G01)　算力与训练设备 | 核实后复用 | 可先准备 | H1 | X01、X33 |
-| [G02 基座权重](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G02)　LFM2.5-350M 基座权重 | 核实后复用 | 可先准备 | H1 | X01 |
-| [G03 运行环境](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G03)　Python、CUDA、PyTorch 环境 | 核实后复用 | G01 设备与算力 | H1 | X01 |
-| [G04 基座与探针](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G04)　基座加载与内部状态读取 | 需要开发 | G01 设备与算力、G02 基座权重、G03 运行环境、G19 预算与判据 | H1 | X01、X02、X03、X33 |
-| [G05 JEPA 模块](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G05)　JEPA 模块架构代码 | 需要开发 | G04 基座与探针 | H2 | X02、X05、X10、X15、X16、X19、X22 |
-| [G06 冻结层连接](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G06)　JEPA 与冻结权重直接连接 | 需要开发 | G04 基座与探针、G05 JEPA 模块 | H2 | X02、X03、X04、X05、X10、X11、X13、X16、X19 |
-| [G07 训练器](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G07)　训练框架与优化器 | 需要开发 | G06 冻结层连接、G18 调度与恢复、G19 预算与判据 | H2、H5 | X04、X05、X09、X10、X12、X14、X15、X17、X24、X25、X26、X27、X42、X46 |
-| [G08 知识材料](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G08)　真实知识训练数据集 | 补数据 | 可先准备 | H3、H5 | X01、X04、X06、X07、X09、X21、X23、X26、X30 |
-| [G09 教师与出题](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G09)　LLM 教师与自动出题系统 | 需要开发 | G08 知识材料 | H3 | X06、X07 |
-| [G10 评分与盲测](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G10)　独立评分与盲测系统 | 直接复用、需要开发 | G08 知识材料、G20 分派与复核 | H3、H5、H6 | X06、X07、X08、X12、X21、X26、X28、X30、X32 |
-| [G11 缺口诊断](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G11)　自主知识缺口发现系统 | 需要开发 | G10 评分与盲测 | H3、H6 | X06、X07、X08、X09、X11、X13、X18、X31、X32 |
-| [G12 表征与梯度](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G12)　表征健康与梯度监测 | 直接复用、需要开发 | G06 冻结层连接 | H2、H5 | X04、X05、X10、X11、X12、X13、X14、X15、X16、X17、X18、X25、X26、X27 |
-| [G13 GNB 试扩](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G13)　GNB 动态扩容机制 | 需要开发 | G07 训练器、G11 缺口诊断、G12 表征与梯度、G18 调度与恢复 | H4、X19 按需复查 H2 | X18、X19、X20 |
-| [G14 持续学习](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G14)　持续学习与记忆回放 | 需要开发 | G07 训练器、G08 知识材料、G10 评分与盲测、G12 表征与梯度。按需采用 G13 GNB 试扩 | H5 | X21、X22、X23、X24、X25、X26 |
-| [G15 残差预测](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G15)　Res-JEPA 训练效果预测器 | 需要开发 | G07 训练器、G12 表征与梯度 | 无新增 | X27、X28、X42 |
-| [G16 RSI 选优](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G16)　RSI 自主循环优化系统 | 需要开发 | 知识线 G11 缺口诊断、G14 持续学习、G18 调度与恢复、G20 分派与复核。按需采用 G15 残差预测。算子线 G17 算子工具链、G19 预算与判据 | H6、H8 | X29、X30、X31、X32、X39、X40、X43、X44、X45、X46 |
-| [G17 算子工具链](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G17)　算子分析、生成、编译及验算 | 需要开发 | G04 基座与探针、G19 预算与判据 | H7、H8 | X33、X34、X35、X36、X37、X38、X39、X40、X41、X42、X43、X44、X45、X46 |
-| [G18 调度与恢复](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G18)　实验调度、异常恢复与自动回滚 | 直接复用、需要开发 | G20 分派与复核 | H2、H4、H5、H6、H8 | X01、X05、X18、X19、X20、X26、X29、X32、X38、X40、X41、X44、X45 |
-| [G19 预算与判据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G19)　实验验收标准与资源预算 | 直接复用、定参数 | 可先准备 | H1、H2、H3、H4、H5、H6、H7、H8 | X01、X05、X06、X09、X10、X12、X17、X18、X25、X26、X32、X33、X35、X38、X40、X41、X42、X43、X44、X45、X46 |
-| [G20 分派与复核](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G20)　AI 任务分派与人工检查机制 | 直接复用、需要开发 | 可先准备 | H1、H2、H3、H4、H5、H6、H7、H8 | X01、X05、X06、X18、X26、X32、X35、X40、X43、X45、X46 |
+| [G01 设备与算力](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G01)　算力与训练设备 | 核实后复用 | 可先准备 | H1 | X01、X33 |
+| [G02 基座权重](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G02)　LFM2.5-350M 基座权重 | 核实后复用 | 可先准备 | H1 | X01 |
+| [G03 运行环境](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G03)　Python、CUDA、PyTorch 环境 | 核实后复用 | G01 设备与算力 | H1 | X01 |
+| [G04 基座与探针](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G04)　基座加载与内部状态读取 | 需要开发 | G01 设备与算力、G02 基座权重、G03 运行环境、G19 预算与判据 | H1 | X01、X02、X03、X33 |
+| [G05 JEPA 模块](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G05)　JEPA 模块架构代码 | 需要开发 | G04 基座与探针 | H2 | X02、X05、X10、X15、X16、X19、X22 |
+| [G06 冻结层连接](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G06)　JEPA 与冻结权重直接连接 | 需要开发 | G04 基座与探针、G05 JEPA 模块 | H2 | X02、X03、X04、X05、X10、X11、X13、X16、X19 |
+| [G07 训练器](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G07)　训练框架与优化器 | 需要开发 | G06 冻结层连接、G18 调度与恢复、G19 预算与判据 | H2、H5 | X04、X05、X09、X10、X12、X14、X15、X17、X24、X25、X26、X27、X42、X46 |
+| [G08 知识材料](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G08)　真实知识训练数据集 | 补数据 | 可先准备 | H3、H5 | X01、X04、X06、X07、X09、X21、X23、X26、X30 |
+| [G09 教师与出题](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G09)　LLM 教师与自动出题系统 | 需要开发 | G08 知识材料 | H3 | X06、X07 |
+| [G10 评分与盲测](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G10)　独立评分与盲测系统 | 直接复用、需要开发 | G08 知识材料、G20 分派与复核 | H3、H5、H6 | X06、X07、X08、X12、X21、X26、X28、X30、X32 |
+| [G11 缺口诊断](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G11)　自主知识缺口发现系统 | 需要开发 | G10 评分与盲测 | H3、H6 | X06、X07、X08、X09、X11、X13、X18、X31、X32 |
+| [G12 表征与梯度](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G12)　表征健康与梯度监测 | 直接复用、需要开发 | G06 冻结层连接 | H2、H5 | X04、X05、X10、X11、X12、X13、X14、X15、X16、X17、X18、X25、X26、X27 |
+| [G13 GNB 试扩](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G13)　GNB 动态扩容机制 | 需要开发 | G07 训练器、G11 缺口诊断、G12 表征与梯度、G18 调度与恢复 | H4、X19 按需复查 H2 | X18、X19、X20 |
+| [G14 持续学习](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G14)　持续学习与记忆回放 | 需要开发 | G07 训练器、G08 知识材料、G10 评分与盲测、G12 表征与梯度。按需采用 G13 GNB 试扩 | H5 | X21、X22、X23、X24、X25、X26 |
+| [G15 残差预测](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G15)　Res-JEPA 训练效果预测器 | 需要开发 | G07 训练器、G12 表征与梯度 | 无新增 | X27、X28、X42 |
+| [G16 RSI 选优](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G16)　RSI 自主循环优化系统 | 需要开发 | 知识线 G11 缺口诊断、G14 持续学习、G18 调度与恢复、G20 分派与复核。按需采用 G15 残差预测。算子线 G17 算子工具链、G19 预算与判据 | H6、H8 | X29、X30、X31、X32、X39、X40、X43、X44、X45、X46 |
+| [G17 算子工具链](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G17)　算子分析、生成、编译及验算 | 需要开发 | G04 基座与探针、G19 预算与判据 | H7、H8 | X33、X34、X35、X36、X37、X38、X39、X40、X41、X42、X43、X44、X45、X46 |
+| [G18 调度与恢复](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G18)　实验调度、异常恢复与自动回滚 | 直接复用、需要开发 | G20 分派与复核 | H2、H4、H5、H6、H8 | X01、X05、X18、X19、X20、X26、X29、X32、X38、X40、X41、X44、X45 |
+| [G19 预算与判据](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G19)　实验验收标准与资源预算 | 直接复用、定参数 | 可先准备 | H1、H2、H3、H4、H5、H6、H7、H8 | X01、X05、X06、X09、X10、X12、X17、X18、X25、X26、X32、X33、X35、X38、X40、X41、X42、X43、X44、X45、X46 |
+| [G20 分派与复核](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G20)　AI 任务分派与人工检查机制 | 直接复用、需要开发 | 可先准备 | H1、H2、H3、H4、H5、H6、H7、H8 | X01、X05、X06、X18、X26、X32、X35、X40、X43、X45、X46 |
 
 ## 46 组实验各自需要什么
 
 | 组别 | 流程 | 关联缺口 | 准备范围 | 证据要求 | 人工 |
 |---|---|---|---|---|---|
-| [X01 基座复现](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01) | 01 | G20、G19、G18、G01、G02、G03、G04、G08 | 目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。 | H1 后短前向可复现。卸载探针后对齐，保存耗时和峰值。 | H1 加载前 |
-| [X02 零值接入](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X02) | 02 | G04、G05、G06 | 按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。 | 逐层对齐激活与输出。记录首个偏离层和冻结权重指纹。 | 无新增 |
-| [X03 因果缓存](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X03) | 02 | G04、G06 | 成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。 | 换未来答案不得影响前缀。全序列与缓存对齐到每个位置。 | 无新增 |
-| [X04 有效更新](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04) | 02 | G06、G07、G08、G12 | 先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。 | 先看输出，再看内部更新。若持续为零，排查双零初始化。冻结参数不可变。 | 无新增 |
-| [X05 恢复验证](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05) | 02 | G05、G06、G12、G18、G07、G19、G20 | 把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。 | 不中断和重开进程后的下一步对齐。卸载分支复原父版后交 H2。 | H2 恢复后 |
-| [X06 题单隔离](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06) | 03 | G08、G09、G10、G11、G19、G20 | 确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。 | 已知对错判定正确。按概念与第二跳事实查污染，H3 前封存。 | H3 放题前 |
-| [X07 发现缺口](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07) | 03 | G08、G09、G10、G11 | 统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。 | 按独立复核真值报告命中与漏报。真值不足只报确认数。 | 无新增 |
-| [X08 分步调用](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X08) | 07 | G10、G11 | 替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。 | 保存答对两个单步的分母及条件正确率。保留干预日志，07 记 pre_only。 | 无新增 |
-| [X09 课程筛选](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09) | 04 | G07、G08、G11、G19 | 准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。 | 开发集选课。记录样本顺序、失败成本与动作前后状态，供 X27 使用。 | 无新增 |
-| [X10 预测收益](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10) | 04 | G05、G06、G07、G12、G19 | 明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。 | 同时比较普通 LoRA 和同构 λ 为零。无闭卷增益时不认定知识提升。 | 无新增 |
-| [X11 写回对照](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X11) | 07 | G06、G11、G12 | 从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。 | 按题号配对 X08。记录 precheck_ref，补齐 07 后测。错配同样有效时查旁路。 | 无新增 |
-| [X12 表征健康](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12) | 05 | G07、G10、G12、G19 | 准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。 | 逐种子核对表征、可塑性、旧题与成本。只提名继续验证的候选。 | 无新增 |
-| [X13 接口转换](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X13) | 07 | G06、G11、G12 | 准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。 | 原型真实对齐且错配失效才支持接口贡献。无法对齐就跳过映射。 | 无新增 |
-| [X14 两侧调参](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X14) | 04 | G07、G12 | 保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。 | 前、后、同时调与不调等预算对比。恢复后重测 X10–X12。 | 无新增 |
-| [X15 退化修复](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X15) | 05 | G05、G07、G12 | 准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。 | 预防和恢复分开统计。只在表征与任务都改善时保留。完全冻结时只监测。 | 无新增 |
-| [X16 共享对照](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X16) | 08 | G05、G06、G12 | 为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。 | 分别做同宽和同参数量比较。无合法转换时仅做共享对照。 | 无新增 |
-| [X17 固定调优](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X17) | 08 | G07、G12、G19 | 补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。 | 边界最优需扩搜或标未知。固定版恢复时可直达 X21。 | 无新增 |
-| [X18 容量诊断](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18) | 09 | G11、G12、G13、G18、G19、G20 | 建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。 | 先封存诊断再揭晓。H4 未确认，保持固定容量。 | H4 试扩前 |
-| [X19 增宽插块](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19) | 09 | G05、G06、G13、G18 | 实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。 | H4 范围内先重做 X02–X05，复查 H2，再比较净增益与代价。 | 改变位置或冻结范围，重做 X02–X05 并复核 H2。 |
-| [X20 试扩回滚](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X20) | 09 | G13、G18 | 抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。 | 恢复失败撤销候选。未抽查未提名案例时，漏扩率未知。 | 无新增 |
-| [X21 跨章迁移](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X21) | 10 | G08、G10、G14 | 锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。 | 比较迁移并计入先修成本。位置互换后仍有收益才支持复用。 | 无新增 |
-| [X22 预测跨度](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X22) | 10 | G05、G14 | 有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。 | 按距离报告贡献。无多跨度实现可从 X21 直接转 X23。 | 无新增 |
-| [X23 遗忘回放](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X23) | 10 | G08、G14 | 按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。 | 无回放和回放总词元一致。逐章记录最坏退步，已纠正事实单列。 | 无新增 |
-| [X24 协同增益](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X24) | 11 | G07、G14 | 准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。 | 四组均有终点。分别报告交互效应和相对最强单项的净收益。 | 无新增 |
-| [X25 重调复验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25) | 11 | G07、G12、G14、G19 | 给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。 | 如果重调消除优势，不将收益归因于结构。区间过宽则结论待定。 | 无新增 |
-| [X26 学生验收](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26) | 11 | G07、G10、G12、G14、G18、G08、G19、G20 | 封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。 | 未见关系、旧能力、成本和恢复都达标才提交 H5，保留回退清单。 | H5 升级前 |
-| [X27 残差预测](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X27) | 06 | G07、G12、G15 | 跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。 | 直接与残差预测分别开关变化监督，补不变预测和回归。无独立留出则用固定规则。 | 无新增 |
-| [X28 选课收益](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X28) | 06 | G10、G15 | 准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。 | 只对已完整测量的池算选错损失。预测误差下降本身不够。 | 无新增 |
-| [X29 早停回放](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X29) | 12 | G16、G18 | 收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。 | 估计误杀好方案的代价。未完成的记录不能填终点，仅在探索分支考虑启用。 | 无新增 |
-| [X30 测题选优](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X30) | 12 | G08、G10、G16 | 把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。 | 固定选择也全中时，不能据此证明策略进步。 | 无新增 |
-| [X31 自主补缺](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X31) | 12 | G11、G16 | 建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。 | 计入诊断、提案、失败和复测。未胜过固定及旧策略则不换。 | 无新增 |
-| [X32 多轮验收](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32) | 12 | G10、G11、G16、G18、G19、G20 | 提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。 | 至少五个有效轮次后再判断趋势。H6 前不得扩大自主范围。 | H6 换策略前 |
-| [X33 推理基准](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33) | 13 | G01、G04、G17、G19 | 锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。 | 关闭分析器后交替计时，记录预热、噪声、时延分位数和设备状态。 | 无新增 |
-| [X34 关键路径](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X34) | 13 | G17 | 接分析器及依赖图，映射真实算子、访存、复制、等待和重叠。保存有无分析器的对照。 | 能反复定位到整图关键路径。局部调用次数无法代替整图收益。 | 无新增 |
-| [X35 生成校验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X35) | 14 | G17、G19、G20 | 锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。 | H7 后编译新实现。任何必测项错误即淘汰，失败成本保留。 | H7 编译前 |
-| [X36 内核改写](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X36) | 14 | G17 | 固定调度，准备可单独切换的切片、归约或融合候选及交替计时程序。 | 仅对数值合格者排序。局部加速需到 X38 复测。 | 无新增 |
-| [X37 并行时机](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X37) | 14 | G17 | 固定内核，准备依赖检查、执行顺序、Gate 与 Up 启动时差、同步和竞争测试。 | 分别识别顺序、并行与合用效果。越过原批准范围需复核 H7。 | 并发或依赖超出原范围时先复核 H7。 |
-| [X38 整模复测](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X38) | 14 | G17、G18、G19 | 接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。 | 组合路径需复验。整模收益过噪声且 P95、数值和资源合格才提名。 | 无新增 |
-| [X39 方案排序](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X39) | 15 | G16、G17 | 按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。 | 与标准库、搜索、旧策略及未训练 350M 等成本比较，纳入失败编译和调优。 | 无新增 |
-| [X40 跨模型复用](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40) | 15 | G16、G17、G18、G19、G20 | 保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。 | 仅有一个模型只报形状迁移。每个目标重新验算与计时，H8 前不改默认。 | H8 默认启用前 |
-| [X41 仿真迁移](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X41) | 14 | G17、G18、G19 | 仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。 | 核对来源、轨迹族和种子。合成样本不能成为真机速度标签。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
-| [X42 三向监督](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42) | 14 | G07、G15、G17、G19 | 准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。 | 同源改写不得跨集。反推可看后态，部署输入禁止后态、最终得分、候选编号和答案。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
-| [X43 目标提案](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43) | 15 | G16、G17、G19、G20 | 锁定数学参考、可用库、候选数与总时间、编译范围及目标。 | 每个候选有基线、父实现、规范化公式、形状约束、变换记录和验证凭据。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
-| [X44 逐步复测](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44) | 15 | G16、G17、G18、G19 | 准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。 | 同一起点比较，执行前封存各步计划。复测时间必须计入。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
-| [X45 失败恢复](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45) | 15 | G16、G17、G18、G19、G20 | 可逆故障样例、原版快照、恢复预算和未见故障族。 | 失败与修复成对留档，人工注入和自然失败分开计数。数值失败禁止测速。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
-| [X46 共享策略](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46) | 15 | G07、G16、G17、G19、G20 | 族级切分、参数与预算对齐记录、各任务参考和回退表。 | 先留出整个算子族，再做衍生。冻结后才能在未见形状和模型上检查。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X01 基座复现](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01) | 01 | G20、G19、G18、G01、G02、G03、G04、G08 | 目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。 | H1 后短前向可复现。卸载探针后对齐，保存耗时和峰值。 | H1 加载前 |
+| [X02 零值接入](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X02) | 02 | G04、G05、G06 | 按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。 | 逐层对齐激活与输出。记录首个偏离层和冻结权重指纹。 | 无新增 |
+| [X03 因果缓存](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X03) | 02 | G04、G06 | 成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。 | 换未来答案不得影响前缀。全序列与缓存对齐到每个位置。 | 无新增 |
+| [X04 有效更新](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04) | 02 | G06、G07、G08、G12 | 先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。 | 先看输出，再看内部更新。若持续为零，排查双零初始化。冻结参数不可变。 | 无新增 |
+| [X05 恢复验证](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05) | 02 | G05、G06、G12、G18、G07、G19、G20 | 把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。 | 不中断和重开进程后的下一步对齐。卸载分支复原父版后交 H2。 | H2 恢复后 |
+| [X06 题单隔离](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06) | 03 | G08、G09、G10、G11、G19、G20 | 确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。 | 已知对错判定正确。按概念与第二跳事实查污染，H3 前封存。 | H3 放题前 |
+| [X07 发现缺口](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07) | 03 | G08、G09、G10、G11 | 统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。 | 按独立复核真值报告命中与漏报。真值不足只报确认数。 | 无新增 |
+| [X08 分步调用](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X08) | 07 | G10、G11 | 替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。 | 保存答对两个单步的分母及条件正确率。保留干预日志，07 记 pre_only。 | 无新增 |
+| [X09 课程筛选](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09) | 04 | G07、G08、G11、G19 | 准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。 | 开发集选课。记录样本顺序、失败成本与动作前后状态，供 X27 使用。 | 无新增 |
+| [X10 预测收益](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10) | 04 | G05、G06、G07、G12、G19 | 明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。 | 同时比较普通 LoRA 和同构 λ 为零。无闭卷增益时不认定知识提升。 | 无新增 |
+| [X11 写回对照](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X11) | 07 | G06、G11、G12 | 从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。 | 按题号配对 X08。记录 precheck_ref，补齐 07 后测。错配同样有效时查旁路。 | 无新增 |
+| [X12 表征健康](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12) | 05 | G07、G10、G12、G19 | 准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。 | 逐种子核对表征、可塑性、旧题与成本。只提名继续验证的候选。 | 无新增 |
+| [X13 接口转换](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X13) | 07 | G06、G11、G12 | 准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。 | 原型真实对齐且错配失效才支持接口贡献。无法对齐就跳过映射。 | 无新增 |
+| [X14 两侧调参](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X14) | 04 | G07、G12 | 保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。 | 前、后、同时调与不调等预算对比。恢复后重测 X10–X12。 | 无新增 |
+| [X15 退化修复](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X15) | 05 | G05、G07、G12 | 准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。 | 预防和恢复分开统计。只在表征与任务都改善时保留。完全冻结时只监测。 | 无新增 |
+| [X16 共享对照](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X16) | 08 | G05、G06、G12 | 为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。 | 分别做同宽和同参数量比较。无合法转换时仅做共享对照。 | 无新增 |
+| [X17 固定调优](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X17) | 08 | G07、G12、G19 | 补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。 | 边界最优需扩搜或标未知。固定版恢复时可直达 X21。 | 无新增 |
+| [X18 容量诊断](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18) | 09 | G11、G12、G13、G18、G19、G20 | 建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。 | 先封存诊断再揭晓。H4 未确认，保持固定容量。 | H4 试扩前 |
+| [X19 增宽插块](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19) | 09 | G05、G06、G13、G18 | 实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。 | H4 范围内先重做 X02–X05，复查 H2，再比较净增益与代价。 | 改变位置或冻结范围，重做 X02–X05 并复核 H2。 |
+| [X20 试扩回滚](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X20) | 09 | G13、G18 | 抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。 | 恢复失败撤销候选。未抽查未提名案例时，漏扩率未知。 | 无新增 |
+| [X21 跨章迁移](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X21) | 10 | G08、G10、G14 | 锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。 | 比较迁移并计入先修成本。位置互换后仍有收益才支持复用。 | 无新增 |
+| [X22 预测跨度](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X22) | 10 | G05、G14 | 有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。 | 按距离报告贡献。无多跨度实现可从 X21 直接转 X23。 | 无新增 |
+| [X23 遗忘回放](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X23) | 10 | G08、G14 | 按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。 | 无回放和回放总词元一致。逐章记录最坏退步，已纠正事实单列。 | 无新增 |
+| [X24 协同增益](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X24) | 11 | G07、G14 | 准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。 | 四组均有终点。分别报告交互效应和相对最强单项的净收益。 | 无新增 |
+| [X25 重调复验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25) | 11 | G07、G12、G14、G19 | 给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。 | 如果重调消除优势，不将收益归因于结构。区间过宽则结论待定。 | 无新增 |
+| [X26 学生验收](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26) | 11 | G07、G10、G12、G14、G18、G08、G19、G20 | 封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。 | 未见关系、旧能力、成本和恢复都达标才提交 H5，保留回退清单。 | H5 升级前 |
+| [X27 残差预测](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X27) | 06 | G07、G12、G15 | 跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。 | 直接与残差预测分别开关变化监督，补不变预测和回归。无独立留出则用固定规则。 | 无新增 |
+| [X28 选课收益](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X28) | 06 | G10、G15 | 准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。 | 只对已完整测量的池算选错损失。预测误差下降本身不够。 | 无新增 |
+| [X29 早停回放](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X29) | 12 | G16、G18 | 收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。 | 估计误杀好方案的代价。未完成的记录不能填终点，仅在探索分支考虑启用。 | 无新增 |
+| [X30 测题选优](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X30) | 12 | G08、G10、G16 | 把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。 | 固定选择也全中时，不能据此证明策略进步。 | 无新增 |
+| [X31 自主补缺](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X31) | 12 | G11、G16 | 建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。 | 计入诊断、提案、失败和复测。未胜过固定及旧策略则不换。 | 无新增 |
+| [X32 多轮验收](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32) | 12 | G10、G11、G16、G18、G19、G20 | 提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。 | 至少五个有效轮次后再判断趋势。H6 前不得扩大自主范围。 | H6 换策略前 |
+| [X33 推理基准](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33) | 13 | G01、G04、G17、G19 | 锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。 | 关闭分析器后交替计时，记录预热、噪声、时延分位数和设备状态。 | 无新增 |
+| [X34 关键路径](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X34) | 13 | G17 | 接分析器及依赖图，映射真实算子、访存、复制、等待和重叠。保存有无分析器的对照。 | 能反复定位到整图关键路径。局部调用次数无法代替整图收益。 | 无新增 |
+| [X35 生成校验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X35) | 14 | G17、G19、G20 | 锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。 | H7 后编译新实现。任何必测项错误即淘汰，失败成本保留。 | H7 编译前 |
+| [X36 内核改写](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X36) | 14 | G17 | 固定调度，准备可单独切换的切片、归约或融合候选及交替计时程序。 | 仅对数值合格者排序。局部加速需到 X38 复测。 | 无新增 |
+| [X37 并行时机](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X37) | 14 | G17 | 固定内核，准备依赖检查、执行顺序、Gate 与 Up 启动时差、同步和竞争测试。 | 分别识别顺序、并行与合用效果。越过原批准范围需复核 H7。 | 并发或依赖超出原范围时先复核 H7。 |
+| [X38 整模复测](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X38) | 14 | G17、G18、G19 | 接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。 | 组合路径需复验。整模收益过噪声且 P95、数值和资源合格才提名。 | 无新增 |
+| [X39 方案排序](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X39) | 15 | G16、G17 | 按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。 | 与标准库、搜索、旧策略及未训练 350M 等成本比较，纳入失败编译和调优。 | 无新增 |
+| [X40 跨模型复用](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40) | 15 | G16、G17、G18、G19、G20 | 保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。 | 仅有一个模型只报形状迁移。每个目标重新验算与计时，H8 前不改默认。 | H8 默认启用前 |
+| [X41 仿真迁移](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X41) | 14 | G17、G18、G19 | 仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。 | 核对来源、轨迹族和种子。合成样本不能成为真机速度标签。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X42 三向监督](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42) | 14 | G07、G15、G17、G19 | 准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。 | 同源改写不得跨集。反推可看后态，部署输入禁止后态、最终得分、候选编号和答案。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X43 目标提案](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43) | 15 | G16、G17、G19、G20 | 锁定数学参考、可用库、候选数与总时间、编译范围及目标。 | 每个候选有基线、父实现、规范化公式、形状约束、变换记录和验证凭据。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X44 逐步复测](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44) | 15 | G16、G17、G18、G19 | 准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。 | 同一起点比较，执行前封存各步计划。复测时间必须计入。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X45 失败恢复](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45) | 15 | G16、G17、G18、G19、G20 | 可逆故障样例、原版快照、恢复预算和未见故障族。 | 失败与修复成对留档，人工注入和自然失败分开计数。数值失败禁止测速。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
+| [X46 共享策略](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46) | 15 | G07、G16、G17、G19、G20 | 族级切分、参数与预算对齐记录、各任务参考和回退表。 | 先留出整个算子族，再做衍生。冻结后才能在未见形状和模型上检查。 | 超出原范围先重审 H7。改变默认实现或适用范围须经 X40 的 H8。 |
 
 ## 运行参数
 
@@ -178,7 +178,7 @@ flowchart TD
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G01)。在交接包中运行 `python -B preflight.py G01`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G01)。在交接包中运行 `python -B preflight.py G01`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -202,14 +202,14 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G01.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G01，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G01)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G01)
 
 
 ### G02　LFM2.5-350M 基座权重
@@ -220,7 +220,7 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G02)。在交接包中运行 `python -B preflight.py G02`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G02)。在交接包中运行 `python -B preflight.py G02`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -244,13 +244,13 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G02.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G02，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G02)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G02)
 
 
 ### G03　Python、CUDA、PyTorch 环境
@@ -261,7 +261,7 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G03)。在交接包中运行 `python -B preflight.py G03`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G03)。在交接包中运行 `python -B preflight.py G03`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -285,13 +285,13 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G03.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G03，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G03)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G03)
 
 
 ### G04　基座加载与内部状态读取
@@ -302,7 +302,7 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G04)。在交接包中运行 `python -B preflight.py G04`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G04)。在交接包中运行 `python -B preflight.py G04`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -326,16 +326,16 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X02)
-- X03 排除偷看答案和缓存错误　成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X03)
-- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X02)
+- X03 排除偷看答案和缓存错误　成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X03)
+- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G04.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G04，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G04)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G04)
 
 
 ### G05　JEPA 模块架构代码
@@ -346,7 +346,7 @@ H1 X01 加载前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G05)。在交接包中运行 `python -B preflight.py G05`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G05)。在交接包中运行 `python -B preflight.py G05`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -370,19 +370,19 @@ H2 X05 恢复后。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X02)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)
-- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X15)
-- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X16)
-- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19)
-- X22 远距离预测是否有用　有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X22)
+- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X02)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)
+- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X15)
+- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X16)
+- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19)
+- X22 远距离预测是否有用　有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X22)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G05.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G05，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G05)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G05)
 
 
 ### G06　JEPA 与冻结权重直接连接
@@ -393,7 +393,7 @@ H2 X05 恢复后。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G06)。在交接包中运行 `python -B preflight.py G06`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G06)。在交接包中运行 `python -B preflight.py G06`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -417,21 +417,21 @@ H2 X05 恢复后。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X02)
-- X03 排除偷看答案和缓存错误　成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X03)
-- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)
-- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X11)
-- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X13)
-- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X16)
-- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19)
+- X02 空模块能否无损接入　按真实层名挂载可卸载分支。分开实现关分支、输出投影置零、门控置零和裸模型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X02)
+- X03 排除偷看答案和缓存错误　成对构造同前缀异后缀样本。分别检查卷积状态、注意力缓存、重置、整段与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X03)
+- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)
+- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X11)
+- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X13)
+- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X16)
+- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G06.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G06，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G06)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G06)
 
 
 ### G07　训练框架与优化器
@@ -442,7 +442,7 @@ H2 X05 恢复后。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G07)。在交接包中运行 `python -B preflight.py G07`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G07)。在交接包中运行 `python -B preflight.py G07`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -466,26 +466,26 @@ H2 X05 恢复后、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 关联实验
 
-- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09)
-- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)
-- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12)
-- X14 是哪一侧没学动　保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X14)
-- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X15)
-- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X17)
-- X24 JEPA 和回放能否互补　准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X24)
-- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X27)
-- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42)
-- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)
+- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09)
+- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)
+- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12)
+- X14 是哪一侧没学动　保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X14)
+- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X15)
+- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X17)
+- X24 JEPA 和回放能否互补　准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X24)
+- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X27)
+- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42)
+- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G07.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G07，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G07)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G07)
 
 
 ### G08　真实知识训练数据集
@@ -496,7 +496,7 @@ H2 X05 恢复后、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G08)。在交接包中运行 `python -B preflight.py G08`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G08)。在交接包中运行 `python -B preflight.py G08`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -520,21 +520,21 @@ H3 X06 放题前、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04)
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07)
-- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09)
-- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X21)
-- X23 学新知识会忘掉哪一章　按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X23)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X30)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07)
+- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09)
+- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X21)
+- X23 学新知识会忘掉哪一章　按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X23)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X30)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G08.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G08，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G08)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G08)
 
 
 ### G09　LLM 教师与自动出题系统
@@ -545,7 +545,7 @@ H3 X06 放题前、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G09)。在交接包中运行 `python -B preflight.py G09`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G09)。在交接包中运行 `python -B preflight.py G09`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -569,14 +569,14 @@ H3 X06 放题前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G09.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G09，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G09)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G09)
 
 
 ### G10　独立评分与盲测系统
@@ -587,7 +587,7 @@ H3 X06 放题前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G10)。在交接包中运行 `python -B preflight.py G10`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G10)。在交接包中运行 `python -B preflight.py G10`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -611,21 +611,21 @@ H3 X06 放题前、H5 X26 升级前、H6 X32 换策略前。按实际 X 任务�
 
 #### 关联实验
 
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07)
-- X08 分清不会、取不出和传不过去　替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X08)
-- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12)
-- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X21)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X28 预测更准能否选得更好　准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X28)
-- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X30)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07)
+- X08 分清不会、取不出和传不过去　替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X08)
+- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12)
+- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X21)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X28 预测更准能否选得更好　准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X28)
+- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X30)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G10.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G10，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G10)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G10)
 
 
 ### G11　自主知识缺口发现系统
@@ -636,7 +636,7 @@ H3 X06 放题前、H5 X26 升级前、H6 X32 换策略前。按实际 X 任务�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G11)。在交接包中运行 `python -B preflight.py G11`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G11)。在交接包中运行 `python -B preflight.py G11`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -660,21 +660,21 @@ H3 X06 放题前、H6 X32 换策略前。按实际 X 任务的时点提交范围
 
 #### 关联实验
 
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07)
-- X08 分清不会、取不出和传不过去　替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X08)
-- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09)
-- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X11)
-- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X13)
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X31 自主补缺是否胜过固定课程　建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X31)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X07 模型能否主动找出真缺口　统一抽查题数。补随机、错题、沿先修三种抽样，准备隐蔽错标、缺先修及漏报抽检样本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07)
+- X08 分清不会、取不出和传不过去　替换站点题为真实两跳材料，接入 350M 作答。单步、自答传递、等词元、给对、给错分开跑。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X08)
+- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09)
+- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X11)
+- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X13)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X31 自主补缺是否胜过固定课程　建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X31)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G11.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G11，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G11)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G11)
 
 
 ### G12　表征健康与梯度监测
@@ -685,7 +685,7 @@ H3 X06 放题前、H6 X32 换策略前。按实际 X 任务的时点提交范围
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G12)。在交接包中运行 `python -B preflight.py G12`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G12)。在交接包中运行 `python -B preflight.py G12`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -709,26 +709,26 @@ H2 X05 恢复后、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 关联实验
 
-- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)
-- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X11)
-- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12)
-- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X13)
-- X14 是哪一侧没学动　保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X14)
-- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X15)
-- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X16)
-- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X17)
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X27)
+- X04 确认梯度变成实际更新　先准备不含正式开发题的工程小样。导出 LoRA 因子及缩放值、门控后写回、前后参数和梯度。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)
+- X11 模型是否真的使用预测写回　从同一候选关教师、关检索，切换关写回、真写回、乱序、幅度变化、等范数错配。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X11)
+- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12)
+- X13 换一种表达能否恢复传递　准备已对齐词典或仅用训练材料制作的原型、窄读出器和等幅错配原型。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X13)
+- X14 是哪一侧没学动　保存两侧更新日志与同尺度调参器。X04 故障先在接入阶段排除，X10 有候选后再做四组归因。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X14)
+- X15 如何预防或修复表征退化　准备正常与退化检查点、可训练编码路径，以及原目标、加 SIGReg、再加 SADL 的对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X15)
+- X16 共享模块和转换接口谁起作用　为两处接入提供共享及独立路径，核对转换是否对齐。记录参数、调用次数和激活成本。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X16)
+- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X17)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X27)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G12.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G12，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G12)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G12)
 
 
 ### G13　GNB 动态扩容机制
@@ -739,7 +739,7 @@ H2 X05 恢复后、H5 X26 升级前。按实际 X 任务的时点提交范围与
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G13)。在交接包中运行 `python -B preflight.py G13`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G13)。在交接包中运行 `python -B preflight.py G13`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -763,15 +763,15 @@ H4 X18 试扩前、X19 改接入时复查 H2。按实际 X 任务的时点提交
 
 #### 关联实验
 
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19)
-- X20 扩错能否回退，漏扩能否发现　抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X20)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19)
+- X20 扩错能否回退，漏扩能否发现　抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X20)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G13.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G13，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G13)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G13)
 
 
 ### G14　持续学习与记忆回放
@@ -782,7 +782,7 @@ H4 X18 试扩前、X19 改接入时复查 H2。按实际 X 任务的时点提交
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G14)。在交接包中运行 `python -B preflight.py G14`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G14)。在交接包中运行 `python -B preflight.py G14`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -806,18 +806,18 @@ H5 X26 升级前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X21)
-- X22 远距离预测是否有用　有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X22)
-- X23 学新知识会忘掉哪一章　按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X23)
-- X24 JEPA 和回放能否互补　准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X24)
-- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
+- X21 先修学习是否促进跨章迁移　锁定 X12 固定候选或合格的重调、试扩版本。准备相关先修、等量无关、跳过先修及同一目标章。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X21)
+- X22 远距离预测是否有用　有多跨度预测器时配置短距和分层跨度，给每个预测块加单独禁用开关。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X22)
+- X23 学新知识会忘掉哪一章　按顺序准备三章、事实修订时间、旧题锚点、回放池和延迟复测时间表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X23)
+- X24 JEPA 和回放能否互补　准备相同初始化下的纯 LoRA、加 JEPA、加回放、两者合用，回放占用原预算。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X24)
+- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G14.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G14，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G14)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G14)
 
 
 ### G15　Res-JEPA 训练效果预测器
@@ -828,7 +828,7 @@ H5 X26 升级前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G15)。在交接包中运行 `python -B preflight.py G15`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G15)。在交接包中运行 `python -B preflight.py G15`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -852,15 +852,15 @@ H5 X26 升级前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 关联实验
 
-- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X27)
-- X28 预测更准能否选得更好　准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X28)
-- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42)
+- X27 残差预测能否更准　跨父版本收集动作前状态、动作、后状态、测得收益和完整成本。按父轨迹与概念留出。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X27)
+- X28 预测更准能否选得更好　准备能全部跑完的候选池和不更新选项。封存各方法排序，再实测同一批动作。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X28)
+- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G15.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G15，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G15)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G15)
 
 
 ### G16　RSI 自主循环优化系统
@@ -871,7 +871,7 @@ H5 X26 升级前。按实际 X 任务的时点提交范围与依据，不代签�
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G16)。在交接包中运行 `python -B preflight.py G16`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G16)。在交接包中运行 `python -B preflight.py G16`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -896,22 +896,22 @@ H6 X32 换策略前、H8 X40 默认启用前。按实际 X 任务的时点提交
 
 #### 关联实验
 
-- X29 提前停训会漏掉多少好方案　收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X29)
-- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X30)
-- X31 自主补缺是否胜过固定课程　建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X31)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
-- X39 350M 能否学会挑选优化方案　按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X39)
-- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)
-- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43)
-- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44)
-- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)
-- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)
+- X29 提前停训会漏掉多少好方案　收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X29)
+- X30 怎样的测试题更能选对方案　把普通与角色专测选题接入未见概念族，给策略留独立题。封存选项后再取评测汇总。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X30)
+- X31 自主补缺是否胜过固定课程　建立固定课程、旧规则、只加历史、只改一项规则四组。共享任务流与学生，允许不更新。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X31)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
+- X39 350M 能否学会挑选优化方案　按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X39)
+- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)
+- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43)
+- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44)
+- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)
+- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G16.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G16，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G16)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G16)
 
 
 ### G17　算子分析、生成、编译及验算
@@ -922,7 +922,7 @@ H6 X32 换策略前、H8 X40 默认启用前。按实际 X 任务的时点提交
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G17)。在交接包中运行 `python -B preflight.py G17`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G17)。在交接包中运行 `python -B preflight.py G17`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -946,26 +946,26 @@ H7 X35 编译前、H8 X40 默认启用前。按实际 X 任务的时点提交范
 
 #### 关联实验
 
-- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33)
-- X34 哪些算子真正拖慢整图　接分析器及依赖图，映射真实算子、访存、复制、等待和重叠。保存有无分析器的对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X34)
-- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X35)
-- X36 改写算子本身能省多少时间　固定调度，准备可单独切换的切片、归约或融合候选及交替计时程序。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X36)
-- X37 执行顺序与并行时机各有多少收益　固定内核，准备依赖检查、执行顺序、Gate 与 Up 启动时差、同步和竞争测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X37)
-- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X38)
-- X39 350M 能否学会挑选优化方案　按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X39)
-- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)
-- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X41)
-- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42)
-- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43)
-- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44)
-- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)
-- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)
+- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33)
+- X34 哪些算子真正拖慢整图　接分析器及依赖图，映射真实算子、访存、复制、等待和重叠。保存有无分析器的对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X34)
+- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X35)
+- X36 改写算子本身能省多少时间　固定调度，准备可单独切换的切片、归约或融合候选及交替计时程序。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X36)
+- X37 执行顺序与并行时机各有多少收益　固定内核，准备依赖检查、执行顺序、Gate 与 Up 启动时差、同步和竞争测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X37)
+- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X38)
+- X39 350M 能否学会挑选优化方案　按设备、形状、布局、内核、正确性、代价和失败落库，训练排序器，按算子族及形状留出。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X39)
+- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)
+- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X41)
+- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42)
+- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43)
+- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44)
+- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)
+- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G17.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G17，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G17)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G17)
 
 
 ### G18　实验调度、异常恢复与自动回滚
@@ -976,7 +976,7 @@ H7 X35 编译前、H8 X40 默认启用前。按实际 X 任务的时点提交范
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G18)。在交接包中运行 `python -B preflight.py G18`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G18)。在交接包中运行 `python -B preflight.py G18`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -1000,25 +1000,25 @@ H2 X05 恢复后、H4 X18 试扩前、H5 X26 升级前、H6 X32 换策略前、H
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19)
-- X20 扩错能否回退，漏扩能否发现　抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X20)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X29 提前停训会漏掉多少好方案　收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X29)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
-- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X38)
-- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)
-- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X41)
-- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44)
-- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X19 增宽或插块是否值得　实现兼容增宽、插块与状态迁移。准备隔离副本、固定位置、随机位置和固定续训对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19)
+- X20 扩错能否回退，漏扩能否发现　抽取已提名和未提名案例做受控试扩。在副本上中断，记录路由、优化器、随机状态与游标恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X20)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X29 提前停训会漏掉多少好方案　收集完整学习曲线。对拟早停组抽样跑到终点并记录抽取概率，保存取消原因。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X29)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
+- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X38)
+- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)
+- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X41)
+- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44)
+- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G18.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G18，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G18)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G18)
 
 
 ### G19　实验验收标准与资源预算
@@ -1029,7 +1029,7 @@ H2 X05 恢复后、H4 X18 试扩前、H5 X26 升级前、H6 X32 换策略前、H
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G19)。在交接包中运行 `python -B preflight.py G19`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G19)。在交接包中运行 `python -B preflight.py G19`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -1053,33 +1053,33 @@ H1 X01 加载前、H2 X05 恢复后、H3 X06 放题前、H4 X18 试扩前、H5 X
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09)
-- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)
-- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12)
-- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X17)
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
-- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33)
-- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X35)
-- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X38)
-- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)
-- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X41)
-- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42)
-- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43)
-- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44)
-- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)
-- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X09 哪类练习最值得短训　准备均匀、补先修、改写、组合反例四套采样。统一训练词元、父快照和重置逻辑，加不更新参照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09)
+- X10 预测训练是否胜过普通微调　明确读写层、预测目标、编码器更新方式、掩码、梯度截断、LoRA 秩和 λ。实现可重置的四组对照。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)
+- X12 增益能否复现且表征健康　准备固定掩码、独立复测概念、旧题和新学习批次。锁定噪声、有效增益、旧题上限和配对种子。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12)
+- X17 固定容量是否还有余地　补固定版对称调参、延长训练对照、独立开发分区与预先声明的平台期判据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X17)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X25 删项重调后优势还在吗　给四组预留同次数、同总成本重调。记录实际展开的超参和未见概念。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
+- X33 真实推理有多慢　锁定设备、推理后端、精度、缓存、批量、短长输入和参考输出。分开计预填充与逐词解码。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33)
+- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X35)
+- X38 局部提速能否转化为整模提速　接入 X36 或 X37 合格候选，建立参考切回开关、长上下文、旧形状、缓存和质量回归。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X38)
+- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)
+- X41 仿真练习能否减少真机试错　仿真器或参考函数、可追溯的原始计时与预先封存的形状划分。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X41)
+- X42 同一条轨迹能否学会预测、反推和按目标提案　准备操作差异、目标登记时间、两臂凭据、合法动作表、轨迹组键和切分清单。按 LEARN.md 核实 learn/plan.json。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42)
+- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43)
+- X44 每次改动后重新观察是否值得　准备最强简单基线、决策时间戳、噪声上限、单步动作、检查点、预算和停止条件。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44)
+- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)
+- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G19.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G19，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G19)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G19)
 
 
 ### G20　AI 任务分派与人工检查机制
@@ -1090,7 +1090,7 @@ H1 X01 加载前、H2 X05 恢复后、H3 X06 放题前、H4 X18 试扩前、H5 X
 
 #### 排查关联问题
 
-[查公开方案与证据](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/preflight/G20)。在交接包中运行 `python -B preflight.py G20`。关联主题只做索引，依赖以下表为准。
+[查公开方案与证据](https://jonyfong.github.io/jepa-v21-r2/#flow/preflight/G20)。在交接包中运行 `python -B preflight.py G20`。关联主题只做索引，依赖以下表为准。
 
 #### 补全顺序
 
@@ -1114,20 +1114,20 @@ H1 X01 加载前、H2 X05 恢复后、H3 X06 放题前、H4 X18 试扩前、H5 X
 
 #### 关联实验
 
-- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)
-- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)
-- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)
-- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)
-- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)
-- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)
-- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X35)
-- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)
-- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43)
-- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)
-- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)
+- X01 基座能否稳定复现　目标机清单、只读模型快照和 tokenizer、精度、固定前缀、独立旧题小样、限额及三种探针状态。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)
+- X05 能否恢复并继续同一步　把模型分支、路由、优化器、随机状态、数据游标和配置一起保存，写独立进程恢复测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)
+- X06 验证题单和评分器　确定一章有出处的材料，标注事实、先修、答案、反例和歧义。提供独立切分脚本、评分器及保管者。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)
+- X18 扩容判断会不会误报　建立七类隐藏故障和独立标签。补固定版停滞、基础故障排除、复用不足等六项判断证据。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)
+- X26 是否可以升级学生模型　封存学生候选、父版、最强固定版和一次性盲题。安排独立揭晓与异进程恢复。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)
+- X32 能否跨轮持续变好　提供跨轮索引、不同父快照及新概念族，保留每轮选择时点、延迟复测与回退演练。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)
+- X35 自动生成的算子能否正确运行　锁定参考实现和容限，准备隔离编译、超时停止、非整除形状、步长、异常值与同步测试。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X35)
+- X40 换形状和换模型还能复用吗　保留未见形状和算子族。跨模型需另一完整模型、可比负载、参考实现、目标白名单和回退入口。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)
+- X43 反推的改写能否生成更多可用实现　锁定数学参考、可用库、候选数与总时间、编译范围及目标。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43)
+- X45 算子失效后能否自主定位并修复　可逆故障样例、原版快照、恢复预算和未见故障族。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)
+- X46 共享策略能否跨算子族复用　族级切分、参数与预算对齐记录、各任务参考和回退表。　[查看实验](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)
 
 #### 交回
 
 把每组的准备记录分别填入本轮 gaps/G20.json 的 uses 下。复用、开发、核实、准备数据或确定参数均需写清证据位置与适用范围。缺件记录 blocked 和原因。运行 python handoff.py prep runs/first G20，按需替换运行目录。该命令只检查准备记录。
 
-[查看补全树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/gaps/G20)
+[查看补全树](https://jonyfong.github.io/jepa-v21-r2/#flow/gaps/G20)

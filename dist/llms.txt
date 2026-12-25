@@ -1,10 +1,10 @@
 # Growing JEPA · AI 训练索引
 > LFM2.5-350M-Base · V21 · JEPA-WF-3.6 · 2026-12-24。先找现象，再读一份 X 任务。公开资料和计划均不代表目标机验证通过。
 
-- [机器索引](https://jepa-research-350m.workspace-725597.chatgpt.site/ai-index.json)  按 routes 的别名匹配，或直接查 items。实验的 task_url 可直接读取，无需执行网页脚本。
-- [网页入口](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#ai)  [下载 AI 交接包](https://jepa-research-350m.workspace-725597.chatgpt.site/jepa-workflows.zip?v=21)  [回传摘要空表](https://jepa-research-350m.workspace-725597.chatgpt.site/ai-report.json)
-- [问题、方案与来源](https://jepa-research-350m.workspace-725597.chatgpt.site/preflight.json)  [检测清单](https://jepa-research-350m.workspace-725597.chatgpt.site/detection.json)
-- [看板编辑技能](https://jepa-research-350m.workspace-725597.chatgpt.site/skill.html) · [完整 SKILL.md](https://jepa-research-350m.workspace-725597.chatgpt.site/skills/edit-growing-jepa-board/SKILL.md) · 离线路径 skills/edit-growing-jepa-board/SKILL.md。仅在需要编辑看板时读取；不授权训练或人工签核。
+- [机器索引](https://jonyfong.github.io/jepa-v21-r2/ai-index.json)  按 routes 的别名匹配，或直接查 items。实验的 task_url 可直接读取，无需执行网页脚本。
+- [网页入口](https://jonyfong.github.io/jepa-v21-r2/?v=21#ai)  [下载 AI 交接包](https://jonyfong.github.io/jepa-v21-r2/jepa-workflows.zip?v=21)  [回传摘要空表](https://jonyfong.github.io/jepa-v21-r2/ai-report.json)
+- [问题、方案与来源](https://jonyfong.github.io/jepa-v21-r2/preflight.json)  [检测清单](https://jonyfong.github.io/jepa-v21-r2/detection.json)
+- [看板编辑技能](https://jonyfong.github.io/jepa-v21-r2/skill.html) · [完整 SKILL.md](https://jonyfong.github.io/jepa-v21-r2/skills/edit-growing-jepa-board/SKILL.md) · 离线路径 skills/edit-growing-jepa-board/SKILL.md。仅在需要编辑看板时读取；不授权训练或人工签核。
 
 ## 使用顺序
 
@@ -30,75 +30,75 @@ D 是问题导航。先核已有证据，选择需要的分支。诊断顺序不
 
 ## 按现象进入
 
-- D01 [刚接手项目，从哪里开始](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X01.json)　首查 X01　关联 X02、X03、X04、X05
-- D02 [显存不足或训练中断](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X01.json)　首查 X01　关联 X04、X05
-- D03 [接上模块输出就变，长序列出错](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X02.json)　首查 X02　关联 X03、X05
-- D04 [Loss 不降、梯度为零或出现 NaN](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X04.json)　首查 X04　关联 X05、X14
-- D05 [闭卷没有提升，Loss 却在下降](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X10.json)　首查 X10　关联 X06、X08、X09、X11、X12、X14
-- D06 [真缺知识，还是出题或评分有误](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X07.json)　首查 X07　关联 X06、X08
-- D07 [单步会做，两跳合问却错](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X08.json)　首查 X08　关联 X11、X13
-- D08 [补课只会原题，跨章不迁移](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X09.json)　首查 X09　关联 X21、X22、X23
-- D09 [表征坍塌，学不进新内容](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X12.json)　首查 X12　关联 X15、X14
-- D10 [固定容量停滞，要不要长新块](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X16.json)　首查 X16　关联 X17、X18、X19、X20
-- D11 [学新忘旧，事实更新互相冲突](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X23.json)　首查 X23　关联 X24、X25、X26
-- D12 [能否替换学生模型](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X26.json)　首查 X26　关联 X24、X25
-- D13 [预测更准，选课却没有变好](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X27.json)　首查 X27　关联 X28、X30
-- D14 [RSI 越改越差，早停错杀好方案](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X31.json)　首查 X31　关联 X29、X30、X32
-- D15 [整模慢，先找哪个算子](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X33.json)　首查 X33　关联 X34、X35
-- D16 [INT4 数值错，融合后变慢](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X35.json)　首查 X35　关联 X36、X37、X38
-- D17 [单核快了，整模收益消失](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X38.json)　首查 X38　关联 X39、X40
-- D18 [从已有实现反推，生成更多算子](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X42.json)　首查 X42　关联 X41、X43、X44、X45、X46
+- D01 [刚接手项目，从哪里开始](https://jonyfong.github.io/jepa-v21-r2/ai/X01.json)　首查 X01　关联 X02、X03、X04、X05
+- D02 [显存不足或训练中断](https://jonyfong.github.io/jepa-v21-r2/ai/X01.json)　首查 X01　关联 X04、X05
+- D03 [接上模块输出就变，长序列出错](https://jonyfong.github.io/jepa-v21-r2/ai/X02.json)　首查 X02　关联 X03、X05
+- D04 [Loss 不降、梯度为零或出现 NaN](https://jonyfong.github.io/jepa-v21-r2/ai/X04.json)　首查 X04　关联 X05、X14
+- D05 [闭卷没有提升，Loss 却在下降](https://jonyfong.github.io/jepa-v21-r2/ai/X10.json)　首查 X10　关联 X06、X08、X09、X11、X12、X14
+- D06 [真缺知识，还是出题或评分有误](https://jonyfong.github.io/jepa-v21-r2/ai/X07.json)　首查 X07　关联 X06、X08
+- D07 [单步会做，两跳合问却错](https://jonyfong.github.io/jepa-v21-r2/ai/X08.json)　首查 X08　关联 X11、X13
+- D08 [补课只会原题，跨章不迁移](https://jonyfong.github.io/jepa-v21-r2/ai/X09.json)　首查 X09　关联 X21、X22、X23
+- D09 [表征坍塌，学不进新内容](https://jonyfong.github.io/jepa-v21-r2/ai/X12.json)　首查 X12　关联 X15、X14
+- D10 [固定容量停滞，要不要长新块](https://jonyfong.github.io/jepa-v21-r2/ai/X16.json)　首查 X16　关联 X17、X18、X19、X20
+- D11 [学新忘旧，事实更新互相冲突](https://jonyfong.github.io/jepa-v21-r2/ai/X23.json)　首查 X23　关联 X24、X25、X26
+- D12 [能否替换学生模型](https://jonyfong.github.io/jepa-v21-r2/ai/X26.json)　首查 X26　关联 X24、X25
+- D13 [预测更准，选课却没有变好](https://jonyfong.github.io/jepa-v21-r2/ai/X27.json)　首查 X27　关联 X28、X30
+- D14 [RSI 越改越差，早停错杀好方案](https://jonyfong.github.io/jepa-v21-r2/ai/X31.json)　首查 X31　关联 X29、X30、X32
+- D15 [整模慢，先找哪个算子](https://jonyfong.github.io/jepa-v21-r2/ai/X33.json)　首查 X33　关联 X34、X35
+- D16 [INT4 数值错，融合后变慢](https://jonyfong.github.io/jepa-v21-r2/ai/X35.json)　首查 X35　关联 X36、X37、X38
+- D17 [单核快了，整模收益消失](https://jonyfong.github.io/jepa-v21-r2/ai/X38.json)　首查 X38　关联 X39、X40
+- D18 [从已有实现反推，生成更多算子](https://jonyfong.github.io/jepa-v21-r2/ai/X42.json)　首查 X42　关联 X41、X43、X44、X45、X46
 
 ## 按实验直读
 
 每组包含启动条件、必需与任选前置、准备项、问题来源、对照、检测、人工节点、证据位置和去向。
 
-- [X01 复现基座与读取状态](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X01.json)　S01 · 流程 01 · H1
-- [X02 空模块等价性](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X02.json)　S01 · 流程 02
-- [X03 因果性和缓存一致性](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X03.json)　S01 · 流程 02
-- [X04 梯度与有效权重更新](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X04.json)　S01 · 流程 02
-- [X05 异进程恢复与无损拆除](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X05.json)　S01 · 流程 02 · H2
-- [X06 题目隔离与评分器校准](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X06.json)　S02 · 流程 03 · H3
-- [X07 自主发现知识缺口](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X07.json)　S02 · 流程 03
-- [X08 两步知识调用前测](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X08.json)　S02 · 流程 07
-- [X09 比较补课方法](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X09.json)　S02 · 流程 04
-- [X10 分离 JEPA 预测目标的贡献](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X10.json)　S02 · 流程 04
-- [X11 写回内容的因果检验](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X11.json)　S02 · 流程 07
-- [X12 表征健康与继续学习](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X12.json)　S02 · 流程 05
-- [X13 中间表示转换](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X13.json)　S03 · 流程 07
-- [X14 前后模块更新归因](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X14.json)　S03 · 流程 04
-- [X15 表征退化预防与恢复](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X15.json)　S03 · 流程 05
-- [X16 参数共享与接口的交叉对照](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X16.json)　S03 · 流程 08
-- [X17 固定容量平台期判定](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X17.json)　S03 · 流程 08
-- [X18 容量误诊压力测试](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X18.json)　S03 · 流程 09 · H4
-- [X19 增宽和插块的边际价值](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X19.json)　S03 · 流程 09
-- [X20 误扩、漏扩和撤销](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X20.json)　S03 · 流程 09
-- [X21 先修知识的正迁移](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X21.json)　S04 · 流程 10
-- [X22 短距离与跨章预测](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X22.json)　S04 · 流程 10
-- [X23 遗忘、回放和事实更新](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X23.json)　S04 · 流程 10
-- [X24 JEPA 与回放的独立贡献](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X24.json)　S04 · 流程 11
-- [X25 等额重调复验](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X25.json)　S04 · 流程 11
-- [X26 学生独立盲测与升级](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X26.json)　S04 · 流程 11 · H5
-- [X27 预测训练动作的后果](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X27.json)　S05 · 流程 06
-- [X28 选课与拒绝无效更新](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X28.json)　S05 · 流程 06
-- [X29 早停漏判检查](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X29.json)　S05 · 流程 12
-- [X30 小测能否选出真赢家](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X30.json)　S05 · 流程 12
-- [X31 自主诊断和补缺效率](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X31.json)　S05 · 流程 12
-- [X32 多轮 RSI 独立复验](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X32.json)　S05 · 流程 12 · H6
-- [X33 真机推理基线和噪声](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X33.json)　S06 · 流程 13
-- [X34 定位关键路径](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X34.json)　S06 · 流程 13
-- [X35 先验算再测速](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X35.json)　S06 · 流程 14 · H7
-- [X36 单因素内核优化](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X36.json)　S06 · 流程 14
-- [X37 执行顺序和并行时机](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X37.json)　S06 · 流程 14
-- [X38 整模配对复测](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X38.json)　S06 · 流程 14
-- [X39 选择策略的搜索效率](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X39.json)　S06 · 流程 15
-- [X41 仿真到真机的迁移](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X41.json)　S06 · 流程 14
-- [X42 从同一改写学习三个方向](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X42.json)　S06 · 流程 14
-- [X43 按目标提出新实现](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X43.json)　S06 · 流程 15
-- [X44 闭环逐步修改](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X44.json)　S06 · 流程 15
-- [X45 区分回退、修复与学习](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X45.json)　S06 · 流程 15
-- [X46 跨算子共享与状态交互](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X46.json)　S06 · 流程 15
-- [X40 独立盲测与跨模型准入](https://jepa-research-350m.workspace-725597.chatgpt.site/ai/X40.json)　S06 · 流程 15 · H8
+- [X01 复现基座与读取状态](https://jonyfong.github.io/jepa-v21-r2/ai/X01.json)　S01 · 流程 01 · H1
+- [X02 空模块等价性](https://jonyfong.github.io/jepa-v21-r2/ai/X02.json)　S01 · 流程 02
+- [X03 因果性和缓存一致性](https://jonyfong.github.io/jepa-v21-r2/ai/X03.json)　S01 · 流程 02
+- [X04 梯度与有效权重更新](https://jonyfong.github.io/jepa-v21-r2/ai/X04.json)　S01 · 流程 02
+- [X05 异进程恢复与无损拆除](https://jonyfong.github.io/jepa-v21-r2/ai/X05.json)　S01 · 流程 02 · H2
+- [X06 题目隔离与评分器校准](https://jonyfong.github.io/jepa-v21-r2/ai/X06.json)　S02 · 流程 03 · H3
+- [X07 自主发现知识缺口](https://jonyfong.github.io/jepa-v21-r2/ai/X07.json)　S02 · 流程 03
+- [X08 两步知识调用前测](https://jonyfong.github.io/jepa-v21-r2/ai/X08.json)　S02 · 流程 07
+- [X09 比较补课方法](https://jonyfong.github.io/jepa-v21-r2/ai/X09.json)　S02 · 流程 04
+- [X10 分离 JEPA 预测目标的贡献](https://jonyfong.github.io/jepa-v21-r2/ai/X10.json)　S02 · 流程 04
+- [X11 写回内容的因果检验](https://jonyfong.github.io/jepa-v21-r2/ai/X11.json)　S02 · 流程 07
+- [X12 表征健康与继续学习](https://jonyfong.github.io/jepa-v21-r2/ai/X12.json)　S02 · 流程 05
+- [X13 中间表示转换](https://jonyfong.github.io/jepa-v21-r2/ai/X13.json)　S03 · 流程 07
+- [X14 前后模块更新归因](https://jonyfong.github.io/jepa-v21-r2/ai/X14.json)　S03 · 流程 04
+- [X15 表征退化预防与恢复](https://jonyfong.github.io/jepa-v21-r2/ai/X15.json)　S03 · 流程 05
+- [X16 参数共享与接口的交叉对照](https://jonyfong.github.io/jepa-v21-r2/ai/X16.json)　S03 · 流程 08
+- [X17 固定容量平台期判定](https://jonyfong.github.io/jepa-v21-r2/ai/X17.json)　S03 · 流程 08
+- [X18 容量误诊压力测试](https://jonyfong.github.io/jepa-v21-r2/ai/X18.json)　S03 · 流程 09 · H4
+- [X19 增宽和插块的边际价值](https://jonyfong.github.io/jepa-v21-r2/ai/X19.json)　S03 · 流程 09
+- [X20 误扩、漏扩和撤销](https://jonyfong.github.io/jepa-v21-r2/ai/X20.json)　S03 · 流程 09
+- [X21 先修知识的正迁移](https://jonyfong.github.io/jepa-v21-r2/ai/X21.json)　S04 · 流程 10
+- [X22 短距离与跨章预测](https://jonyfong.github.io/jepa-v21-r2/ai/X22.json)　S04 · 流程 10
+- [X23 遗忘、回放和事实更新](https://jonyfong.github.io/jepa-v21-r2/ai/X23.json)　S04 · 流程 10
+- [X24 JEPA 与回放的独立贡献](https://jonyfong.github.io/jepa-v21-r2/ai/X24.json)　S04 · 流程 11
+- [X25 等额重调复验](https://jonyfong.github.io/jepa-v21-r2/ai/X25.json)　S04 · 流程 11
+- [X26 学生独立盲测与升级](https://jonyfong.github.io/jepa-v21-r2/ai/X26.json)　S04 · 流程 11 · H5
+- [X27 预测训练动作的后果](https://jonyfong.github.io/jepa-v21-r2/ai/X27.json)　S05 · 流程 06
+- [X28 选课与拒绝无效更新](https://jonyfong.github.io/jepa-v21-r2/ai/X28.json)　S05 · 流程 06
+- [X29 早停漏判检查](https://jonyfong.github.io/jepa-v21-r2/ai/X29.json)　S05 · 流程 12
+- [X30 小测能否选出真赢家](https://jonyfong.github.io/jepa-v21-r2/ai/X30.json)　S05 · 流程 12
+- [X31 自主诊断和补缺效率](https://jonyfong.github.io/jepa-v21-r2/ai/X31.json)　S05 · 流程 12
+- [X32 多轮 RSI 独立复验](https://jonyfong.github.io/jepa-v21-r2/ai/X32.json)　S05 · 流程 12 · H6
+- [X33 真机推理基线和噪声](https://jonyfong.github.io/jepa-v21-r2/ai/X33.json)　S06 · 流程 13
+- [X34 定位关键路径](https://jonyfong.github.io/jepa-v21-r2/ai/X34.json)　S06 · 流程 13
+- [X35 先验算再测速](https://jonyfong.github.io/jepa-v21-r2/ai/X35.json)　S06 · 流程 14 · H7
+- [X36 单因素内核优化](https://jonyfong.github.io/jepa-v21-r2/ai/X36.json)　S06 · 流程 14
+- [X37 执行顺序和并行时机](https://jonyfong.github.io/jepa-v21-r2/ai/X37.json)　S06 · 流程 14
+- [X38 整模配对复测](https://jonyfong.github.io/jepa-v21-r2/ai/X38.json)　S06 · 流程 14
+- [X39 选择策略的搜索效率](https://jonyfong.github.io/jepa-v21-r2/ai/X39.json)　S06 · 流程 15
+- [X41 仿真到真机的迁移](https://jonyfong.github.io/jepa-v21-r2/ai/X41.json)　S06 · 流程 14
+- [X42 从同一改写学习三个方向](https://jonyfong.github.io/jepa-v21-r2/ai/X42.json)　S06 · 流程 14
+- [X43 按目标提出新实现](https://jonyfong.github.io/jepa-v21-r2/ai/X43.json)　S06 · 流程 15
+- [X44 闭环逐步修改](https://jonyfong.github.io/jepa-v21-r2/ai/X44.json)　S06 · 流程 15
+- [X45 区分回退、修复与学习](https://jonyfong.github.io/jepa-v21-r2/ai/X45.json)　S06 · 流程 15
+- [X46 跨算子共享与状态交互](https://jonyfong.github.io/jepa-v21-r2/ai/X46.json)　S06 · 流程 15
+- [X40 独立盲测与跨模型准入](https://jonyfong.github.io/jepa-v21-r2/ai/X40.json)　S06 · 流程 15 · H8
 
 ## 离线接手
 

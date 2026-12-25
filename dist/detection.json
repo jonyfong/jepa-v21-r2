@@ -6,11 +6,11 @@
   "model": "LFM2.5-350M-Base",
   "note": "供执行者制定检测和提交证据。全部实验状态为待执行。应用原交接包的范围、权限和前置条件。此文件不执行训练或批准升级。",
   "links": {
-    "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow",
-    "review": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/review",
-    "lab": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#ops/learn/lab",
-    "package": "https://jepa-research-350m.workspace-725597.chatgpt.site/jepa-workflows.zip?v=21",
-    "methods": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods"
+    "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow",
+    "review": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/review",
+    "lab": "https://jonyfong.github.io/jepa-v21-r2/?v=21#ops/learn/lab",
+    "package": "https://jonyfong.github.io/jepa-v21-r2/jepa-workflows.zip?v=21",
+    "methods": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods"
   },
   "stages": [
     {
@@ -540,9 +540,9 @@
       "record": "experiments/X01.json",
       "primary_evidence": "artifacts/01/base_probe.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X01",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X01",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X01",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X01",
       "recheck": null
     },
     {
@@ -572,9 +572,9 @@
       "record": "experiments/X02.json",
       "primary_evidence": "artifacts/02/injection_checks.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X02",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X02",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X02",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X02",
       "recheck": null
     },
     {
@@ -603,9 +603,9 @@
       "record": "experiments/X03.json",
       "primary_evidence": "artifacts/02/injection_checks.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X03",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X03",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X03",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X03",
       "recheck": null
     },
     {
@@ -636,9 +636,9 @@
       "record": "experiments/X04.json",
       "primary_evidence": "artifacts/02/injection_checks.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X04",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X04",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X04",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X04",
       "recheck": null
     },
     {
@@ -672,9 +672,9 @@
       "record": "experiments/X05.json",
       "primary_evidence": "artifacts/02/restore_test.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X05",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X05",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X05",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X05",
       "recheck": null
     },
     {
@@ -707,9 +707,9 @@
       "record": "experiments/X06.json",
       "primary_evidence": "artifacts/03/split_manifest.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X06",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X06",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X06",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X06",
       "recheck": null
     },
     {
@@ -740,9 +740,9 @@
       "record": "experiments/X07.json",
       "primary_evidence": "artifacts/03/diagnoses.jsonl",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X07",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X07",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X07",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X07",
       "recheck": null
     },
     {
@@ -771,9 +771,9 @@
       "record": "experiments/X08.json",
       "primary_evidence": "artifacts/07/access_pre.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X08",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X08",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X08",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X08",
       "recheck": null
     },
     {
@@ -804,9 +804,9 @@
       "record": "experiments/X09.json",
       "primary_evidence": "artifacts/04/training_arms.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X09",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X09",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X09",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X09",
       "recheck": null
     },
     {
@@ -838,9 +838,9 @@
       "record": "experiments/X10.json",
       "primary_evidence": "artifacts/04/student_candidates.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X10",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X10",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X10",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X10",
       "recheck": null
     },
     {
@@ -870,9 +870,9 @@
       "record": "experiments/X11.json",
       "primary_evidence": "artifacts/07/access_post.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X11",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X11",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X11",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X11",
       "recheck": null
     },
     {
@@ -904,9 +904,9 @@
       "record": "experiments/X12.json",
       "primary_evidence": "artifacts/05/stability_report.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X12",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X12",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X12",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X12",
       "recheck": null
     },
     {
@@ -937,9 +937,9 @@
       "record": "experiments/X13.json",
       "primary_evidence": "artifacts/07/intervention_log.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X13",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X13",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X13",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X13",
       "recheck": null
     },
     {
@@ -968,9 +968,9 @@
       "record": "experiments/X14.json",
       "primary_evidence": "artifacts/04/learning_curves.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X14",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X14",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X14",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X14",
       "recheck": null
     },
     {
@@ -1000,9 +1000,9 @@
       "record": "experiments/X15.json",
       "primary_evidence": "artifacts/05/probe_stats.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X15",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X15",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X15",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X15",
       "recheck": null
     },
     {
@@ -1032,9 +1032,9 @@
       "record": "experiments/X16.json",
       "primary_evidence": "artifacts/08/sharing_matrix.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X16",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X16",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X16",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X16",
       "recheck": null
     },
     {
@@ -1064,9 +1064,9 @@
       "record": "experiments/X17.json",
       "primary_evidence": "artifacts/08/best_fixed.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X17",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X17",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X17",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X17",
       "recheck": null
     },
     {
@@ -1101,9 +1101,9 @@
       "special_metrics": [
         "fixed_plateau_verified"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X18",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X18",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X18",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X18",
       "recheck": null
     },
     {
@@ -1134,9 +1134,9 @@
       "record": "experiments/X19.json",
       "primary_evidence": "artifacts/09/growth_comparison.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X19",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X19",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X19",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X19",
       "recheck": "H2 · 接入变更后重查"
     },
     {
@@ -1165,9 +1165,9 @@
       "record": "experiments/X20.json",
       "primary_evidence": "artifacts/09/rollback_test.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X20",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X20",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X20",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X20",
       "recheck": null
     },
     {
@@ -1197,9 +1197,9 @@
       "record": "experiments/X21.json",
       "primary_evidence": "artifacts/10/transfer_report.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X21",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X21",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X21",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X21",
       "recheck": null
     },
     {
@@ -1228,9 +1228,9 @@
       "record": "experiments/X22.json",
       "primary_evidence": "artifacts/10/transfer_report.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X22",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X22",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X22",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X22",
       "recheck": null
     },
     {
@@ -1259,9 +1259,9 @@
       "record": "experiments/X23.json",
       "primary_evidence": "artifacts/10/retention_matrix.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X23",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X23",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X23",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X23",
       "recheck": null
     },
     {
@@ -1290,9 +1290,9 @@
       "record": "experiments/X24.json",
       "primary_evidence": "artifacts/11/ablation_matrix.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X24",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X24",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X24",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X24",
       "recheck": null
     },
     {
@@ -1323,9 +1323,9 @@
       "record": "experiments/X25.json",
       "primary_evidence": "artifacts/11/ablation_matrix.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X25",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X25",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X25",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X25",
       "recheck": null
     },
     {
@@ -1360,9 +1360,9 @@
       "record": "experiments/X26.json",
       "primary_evidence": "artifacts/11/independent_report.md",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X26",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X26",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X26",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X26",
       "recheck": null
     },
     {
@@ -1393,9 +1393,9 @@
       "record": "experiments/X27.json",
       "primary_evidence": "artifacts/06/forecasts.jsonl",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X27",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X27",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X27",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X27",
       "recheck": null
     },
     {
@@ -1424,9 +1424,9 @@
       "record": "experiments/X28.json",
       "primary_evidence": "artifacts/06/ranking_audit.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X28",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X28",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X28",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X28",
       "recheck": null
     },
     {
@@ -1455,9 +1455,9 @@
       "record": "experiments/X29.json",
       "primary_evidence": "artifacts/12/policy_rounds.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X29",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X29",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X29",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X29",
       "recheck": null
     },
     {
@@ -1487,9 +1487,9 @@
       "record": "experiments/X30.json",
       "primary_evidence": "artifacts/12/sealed_choices.jsonl",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X30",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X30",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X30",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X30",
       "recheck": null
     },
     {
@@ -1519,9 +1519,9 @@
       "record": "experiments/X31.json",
       "primary_evidence": "artifacts/12/policy_rounds.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X31",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X31",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X31",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X31",
       "recheck": null
     },
     {
@@ -1556,9 +1556,9 @@
       "special_metrics": [
         "effective_rounds"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X32",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X32",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X32",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X32",
       "recheck": null
     },
     {
@@ -1589,9 +1589,9 @@
       "record": "experiments/X33.json",
       "primary_evidence": "artifacts/13/baseline_times.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X33",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X33",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X33",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X33",
       "recheck": null
     },
     {
@@ -1619,9 +1619,9 @@
       "record": "experiments/X34.json",
       "primary_evidence": "artifacts/13/bottlenecks.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X34",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X34",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X34",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X34",
       "recheck": null
     },
     {
@@ -1651,9 +1651,9 @@
       "record": "experiments/X35.json",
       "primary_evidence": "artifacts/14/correctness.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X35",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X35",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X35",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X35",
       "recheck": null
     },
     {
@@ -1681,9 +1681,9 @@
       "record": "experiments/X36.json",
       "primary_evidence": "artifacts/14/timing_pairs.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X36",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X36",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X36",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X36",
       "recheck": null
     },
     {
@@ -1711,9 +1711,9 @@
       "record": "experiments/X37.json",
       "primary_evidence": "artifacts/14/timing_pairs.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X37",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X37",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X37",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X37",
       "recheck": "H7 · 并发范围变化前重查"
     },
     {
@@ -1744,9 +1744,9 @@
       "record": "experiments/X38.json",
       "primary_evidence": "artifacts/14/fallback_test.json",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X38",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X38",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X38",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X38",
       "recheck": null
     },
     {
@@ -1775,9 +1775,9 @@
       "record": "experiments/X39.json",
       "primary_evidence": "artifacts/15/selection_log.jsonl",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X39",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X39",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X39",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X39",
       "recheck": null
     },
     {
@@ -1809,9 +1809,9 @@
       "special_metrics": [
         "target_evidence"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X41",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X41",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X41",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X41",
       "recheck": null
     },
     {
@@ -1847,9 +1847,9 @@
         "proposal_inputs_clean",
         "direction_coverage_checked"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X42",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X42",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X42",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X42",
       "recheck": null
     },
     {
@@ -1885,9 +1885,9 @@
         "proposal_inputs_clean",
         "proposal_frozen_before_test"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X43",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X43",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X43",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X43",
       "recheck": "H7 · 新实现核对编译范围"
     },
     {
@@ -1927,9 +1927,9 @@
         "kept_parent",
         "fallbacks"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X44",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X44",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X44",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X44",
       "recheck": "H7 · 新实现核对编译范围"
     },
     {
@@ -1965,9 +1965,9 @@
         "initial_failures",
         "verified_recoveries"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X45",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X45",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X45",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X45",
       "recheck": "H7 · 新实现核对编译范围"
     },
     {
@@ -2001,9 +2001,9 @@
       "special_metrics": [
         "target_evidence"
       ],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X46",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X46",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X46",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X46",
       "recheck": "H7 · 新实现核对编译范围"
     },
     {
@@ -2035,9 +2035,9 @@
       "record": "experiments/X40.json",
       "primary_evidence": "artifacts/15/transfer_matrix.csv",
       "special_metrics": [],
-      "board": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/path/X40",
+      "board": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/path/X40",
       "status": "pending",
-      "method_url": "https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X40",
+      "method_url": "https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X40",
       "recheck": null
     }
   ],

@@ -77,7 +77,7 @@
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X01)　·　`python -B preflight.py X01`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X01)　·　`python -B preflight.py X01`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X01.1　已解决 · 同名权重每次生成不同
 
@@ -151,7 +151,7 @@ X01 → X33　跨阶段 · 硬前置，设备可用，算子线独立启动。
 - 计量方法　比较有限值、逐位置 logits 最大绝对差、贪心 token 一致率、首个偏离位置、峰值 MiB 和耗时。另记探针本身的时间开销。
 - 判定与处置　复跑及卸载后的偏差都在锁定容限内，未超资源上限，参考输出可重放。缺权重、未获复核或设备不符就止于盘点，差异先查精度和状态清空。
 - H1　真实加载前。复查使用范围、权重和分词器版本、设备和预计峰值。抽查只读原件能否定位，明确时间和停止上限。 未通过则按以下方式处理。继续只读盘点。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X01)　·　离线查看用 `python -B handoff.py method X01`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X01)　·　离线查看用 `python -B handoff.py method X01`。
 
 ## 记录指标
 
@@ -186,7 +186,7 @@ X01 → X33　跨阶段 · 硬前置，设备可用，算子线独立启动。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X01)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/01)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X01)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/01)
 
 
 ---
@@ -207,7 +207,7 @@ X01
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X02)　·　`python -B preflight.py X02`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X02)　·　`python -B preflight.py X02`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X02.1　已解决 · 新增模块随机输出导致基线漂移
 
@@ -275,7 +275,7 @@ X02 → X03　硬前置，空模块与基座等价。
 - 检测步骤　分别运行裸模型、关闭分支、只把输出投影置零、只把门控置零。每次重置副本，逐层捕获残差写回前后和最终 logits。
 - 计量方法　按有效位置计算逐元素容差超限数、最大差、首个偏离层、非有限值数。比对主干参数指纹与可训练参数白名单。
 - 判定与处置　各路径零超限且冻结权重不变才通过。沿首个偏离点检查归一化、残差相加、原地修改或随机层，修复后从裸版重跑。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X02)　·　离线查看用 `python -B handoff.py method X02`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X02)　·　离线查看用 `python -B handoff.py method X02`。
 
 ## 记录指标
 
@@ -307,7 +307,7 @@ X02 → X03　硬前置，空模块与基座等价。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X02)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/02)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X02)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/02)
 
 
 ---
@@ -328,7 +328,7 @@ X02
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X03)　·　`python -B preflight.py X03`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X03)　·　`python -B preflight.py X03`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X03.1　已解决 · 分支从后缀、标签或掩码读到了答案
 
@@ -395,7 +395,7 @@ X03 → X04　硬前置，通过因果与缓存检查。
 - 检测步骤　替换后缀或标签，逐位置对齐前缀 logits。再用同一真实 token 序列比较整段前向、分块预填充和逐词解码。先跑另一请求再清缓存重放。
 - 计量方法　记共同前缀最大差、整段和增量首次偏移、不同请求间残留。分别检查注意力 KV 缓存、卷积历史、位置与掩码。
 - 判定与处置　共同前缀不受未来内容影响，重置后与冷启动一致，缓存差在容限内才过。失败先隔离注意力和卷积路径，冻结训练直到查明。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X03)　·　离线查看用 `python -B handoff.py method X03`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X03)　·　离线查看用 `python -B handoff.py method X03`。
 
 ## 记录指标
 
@@ -427,7 +427,7 @@ X03 → X04　硬前置，通过因果与缓存检查。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X03)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/02)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X03)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/02)
 
 
 ---
@@ -448,7 +448,7 @@ X03
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X04)　·　`python -B preflight.py X04`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X04)　·　`python -B preflight.py X04`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X04.1　已解决 · 冻结基座时误断了通往新块的梯度
 
@@ -533,7 +533,7 @@ X04 → X05　硬前置，确认可训练分支有效更新。
 - 检测步骤　对同一批次连续做数步前向、反传和更新。分别在首步、输出路径打开后及后续步抓取梯度、写回向量和权重。对照副本只做同样前向。
 - 计量方法　记录非有限梯度数、各层梯度范数、有效增量 ‖s₁B₁A₁−s₀B₀A₀‖、有效位置写回与主干范数比、冻结权重差。
 - 判定与处置　输出路径打开后内部参数确有更新，写回能影响正确位置，主干无变化。首步为零继续查后续步，持续为零检查双零初始化、梯度截断和优化器参数组。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X04)　·　离线查看用 `python -B handoff.py method X04`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X04)　·　离线查看用 `python -B handoff.py method X04`。
 
 ## 记录指标
 
@@ -565,7 +565,7 @@ X04 → X05　硬前置，确认可训练分支有效更新。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X04)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/02)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X04)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/02)
 
 
 ---
@@ -594,7 +594,7 @@ X04
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X05)　·　`python -B preflight.py X05`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X05)　·　`python -B preflight.py X05`。先查全程 S00 与阶段 S01。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X05.1　已解决 · 恢复模型却跳过或重复读了一批数据
 
@@ -667,7 +667,7 @@ X05 → X06　跨阶段 · 硬前置，H2 通过后准备独立题单。
 - 计量方法　比对下一批样本 ID、t 步输出、t+1 步后的参数和损失、拆除后的父版输出。逐项列出丢失的状态键。
 - 判定与处置　样本与状态对应，数值在容限内且能恢复父版。失败先恢复缺失状态，退回 X02–X04 复查。H2 完成前不进入正式训练。
 - H2　恢复后、正式训练前。用父版指纹和独立进程重放一例，追踪首个发生偏离的模型层、掩码、缓存、梯度、下一批及下一步。更改接入后重查。 未通过则按以下方式处理。撤下新模块，回 X02。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X05)　·　离线查看用 `python -B handoff.py method X05`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X05)　·　离线查看用 `python -B handoff.py method X05`。
 
 ## 记录指标
 
@@ -699,7 +699,7 @@ X05 → X06　跨阶段 · 硬前置，H2 通过后准备独立题单。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X05)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/02)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X05)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/02)
 
 
 ---
@@ -729,7 +729,7 @@ X05，H2 通过
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X06)　·　`python -B preflight.py X06`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X06)　·　`python -B preflight.py X06`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X06.1　已解决 · 同源改写和共享第二跳泄漏到盲题
 
@@ -813,7 +813,7 @@ X06 → X07　硬前置，H3 放行开发题集。
 - 计量方法　统计禁用交叉数、泄漏数、各区独立事实簇数、人工与评分器分歧表。已见单步和未见组合分开报。
 - 判定与处置　禁用交叉与答案泄漏为零，评分分歧有可复核处理规则。污染组整体隔离，重新切分并复核 H3，受污染盲题退出本轮。
 - H3　题单放行前。独立复查事实、歧义、近似改写和同源分区。用已知错误抽查评分器，核实最终题的保管者与访问权限。 未通过则按以下方式处理。污染题退出确认，重建分组。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X06)　·　离线查看用 `python -B handoff.py method X06`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X06)　·　离线查看用 `python -B handoff.py method X06`。
 
 ## 记录指标
 
@@ -845,7 +845,7 @@ X06 → X07　硬前置，H3 放行开发题集。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X06)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/03)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X06)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/03)
 
 
 ---
@@ -867,7 +867,7 @@ X06，H3 通过
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X07)　·　`python -B preflight.py X07`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X07)　·　`python -B preflight.py X07`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X07.1　已解决 · 模型口头说不知道却经常答对
 
@@ -954,7 +954,7 @@ X07 → X08　硬前置，已有可复现缺口。
 - 检测步骤　比较随机抽题、追历史错题、沿先修逐层追问。模型先报缺口、证据和置信度。由另一人换问法、给证据复测，同时抽查未报警题。
 - 计量方法　以去重概念计每百题确认缺口、每小时确认数、误报占报警比例及未报警抽检漏报比例。已知故障集另报召回率和混淆矩阵。
 - 判定与处置　在同预算下找到更多经确认的真实缺口，误报与漏报不过线才优先用该方法。无真值只报确认数量，材料问题先退 X06，无法归因保留未知。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X07)　·　离线查看用 `python -B handoff.py method X07`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X07)　·　离线查看用 `python -B handoff.py method X07`。
 
 ## 记录指标
 
@@ -986,7 +986,7 @@ X07 → X08　硬前置，已有可复现缺口。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X07)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/03)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X07)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/03)
 
 
 ---
@@ -1007,7 +1007,7 @@ X07 已整理开发缺口
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X08)　·　`python -B preflight.py X08`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X08)　·　`python -B preflight.py X08`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X08.1　已解决 · 合问失败却不知哪一步先错
 
@@ -1084,7 +1084,7 @@ X08 → X13　跨阶段 · 硬前置，前测表明单步可用。
 - 检测步骤　在同一清单比较直接合问、传入模型自己的 B、等词元草稿、给正确 B、给错误 B 和开卷。重排问法，隔离会话，不把给出的 B 写入训练。
 - 计量方法　报双单步正确数、该集合合问正确率、自答传递相对等长草稿的增益、给对与给错之差。另报全部题得分。分母为零记不可判。
 - 判定与处置　单步弱就补事实，自答传递显著改善就查传递接口，给对仍错就查第二跳和任务表述。完成前测后保留快照，流程 07 暂记 pre_only，供 X11 复核。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X08)　·　离线查看用 `python -B handoff.py method X08`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X08)　·　离线查看用 `python -B handoff.py method X08`。
 
 ## 记录指标
 
@@ -1119,7 +1119,7 @@ X08 → X13　跨阶段 · 硬前置，前测表明单步可用。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X08)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/07)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X08)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/07)
 
 
 ---
@@ -1140,7 +1140,7 @@ X08 前测完成
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X09)　·　`python -B preflight.py X09`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X09)　·　`python -B preflight.py X09`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X09.1　已解决 · 补课损失主要来自题干和填充
 
@@ -1227,7 +1227,7 @@ X09 → X27　跨阶段 · 硬前置，留下多次课程动作记录。
 - 检测步骤　每组重置优化器、随机状态，用相同可训练参数、词元和时间上限。按相同进度测未见关系、改写题与固定旧题，记录出题选样耗时。
 - 计量方法　计算相对不更新和均匀训练的配对正确率差、旧题最差下降及总分钟。按缺口类型检查哪类补课有效。
 - 判定与处置　开发集收益超过波动且旧题、成本合格才选择该课程。无优势保留均匀组，复查 X04 更新、X07 分类及 X08 前测。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X09)　·　离线查看用 `python -B handoff.py method X09`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X09)　·　离线查看用 `python -B handoff.py method X09`。
 
 ## 记录指标
 
@@ -1260,7 +1260,7 @@ X09 → X27　跨阶段 · 硬前置，留下多次课程动作记录。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X09)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/04)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X09)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/04)
 
 
 ---
@@ -1282,7 +1282,7 @@ X09 锁定课程
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X10)　·　`python -B preflight.py X10`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X10)　·　`python -B preflight.py X10`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X10.1　已解决 · 目标编码器反向收梯度或读取未来答案
 
@@ -1400,7 +1400,7 @@ X10 → X27　跨阶段 · 硬前置，有多个父版本及可留出的真实�
 - 检测步骤　相同父版与预算训练，核对目标端停止梯度、预测端看不到目标答案。评测关闭教师、检索和额外提示，独立测未见关系与旧题。
 - 计量方法　分别计算 λ>0 相对 λ=0 和最强普通训练的闭卷配对增益，记录预测损失、训练时长、显存和最坏旧题下降。
 - 判定与处置　两项能力对照均过线且约束满足，才支持预测目标有贡献。仅损失下降保留为训练现象。查 X14 两侧更新后再复测。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X10)　·　离线查看用 `python -B handoff.py method X10`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X10)　·　离线查看用 `python -B handoff.py method X10`。
 
 ## 记录指标
 
@@ -1435,7 +1435,7 @@ X10 → X27　跨阶段 · 硬前置，有多个父版本及可留出的真实�
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X10)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/04)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X10)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/04)
 
 
 ---
@@ -1458,7 +1458,7 @@ X10 已有候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X11)　·　`python -B preflight.py X11`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X11)　·　`python -B preflight.py X11`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X11.1　已解决 · 看到相关性就认为模型用到了写回
 
@@ -1556,7 +1556,7 @@ X11 → X13　跨阶段 · 硬前置，后测显示传递受阻。
 - 检测步骤　逐题切换关闭写回、真实写回、跨样本打乱、等范数错误向量、只改幅度。保持额外计算接近，错配来自不同关系且与正解无关。
 - 计量方法　比较真实写回相对关闭、错配和打乱的条件合问率差，另报全题差、延迟和写回范数。原前测分母与当前分母分别保留。
 - 判定与处置　正常内容稳定胜过关闭与匹配对照才支持内容被利用。错配也涨就查强度、额外计算和旁路。写入后测并关联前测快照，流程 07 才算完成。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X11)　·　离线查看用 `python -B handoff.py method X11`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X11)　·　离线查看用 `python -B handoff.py method X11`。
 
 ## 记录指标
 
@@ -1591,7 +1591,7 @@ X11 → X13　跨阶段 · 硬前置，后测显示传递受阻。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X11)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/07)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X11)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/07)
 
 
 ---
@@ -1613,7 +1613,7 @@ X10、X11
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X12)　·　`python -B preflight.py X12`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X12)　·　`python -B preflight.py X12`。先查全程 S00 与阶段 S02。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X12.1　已解决 · 投影 Z 看起来分散，编码 H 已退化
 
@@ -1722,7 +1722,7 @@ X12 → X21　跨阶段 · 硬前置，固定候选已合格时可直达持续�
 - 检测步骤　沿训练进度记录表征，中心化后做奇异值分解。用新开发题复测，再让相同候选和对照短学相同新批次并复测新旧题。
 - 计量方法　按归一化奇异值 p 计算有效秩 exp(−Σp·ln p)，忽略零项。总和为零单记退化。并报逐维方差、相似度、新批次增益及最坏旧题下降。
 - 判定与处置　固定版获得稳定净收益且仍能学习、旧题合格，可直达 X21。投影健康但编码器退化查 X15，写回异常查 X13，不能只靠有效秩批准升级。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X12)　·　离线查看用 `python -B handoff.py method X12`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X12)　·　离线查看用 `python -B handoff.py method X12`。
 
 ## 记录指标
 
@@ -1759,7 +1759,7 @@ X12 → X21　跨阶段 · 硬前置，固定候选已合格时可直达持续�
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X12)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/05)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X12)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/05)
 
 
 ---
@@ -1781,7 +1781,7 @@ X08 单步已会，X11 传递弱
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X13)　·　`python -B preflight.py X13`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X13)　·　`python -B preflight.py X13`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B13-11　已解决 · 更换接口却继续引用旧写回因果结论
 
@@ -1869,7 +1869,7 @@ X13 → X16　按需采用，使用验证过的对齐接口。
 - 检测步骤　让模型产出自己的中间预测，分别传原向量、对应原型、等幅错误原型及读出后再编码结果。固定后半段和解码长度。
 - 计量方法　报告原型覆盖率、覆盖内和全体的合问正确率、正确与错误原型差、额外成本。缺失映射单列。
 - 判定与处置　只有正确转换带来可重复恢复才优先修接口。无可靠映射就跳过该映射对照。修完重跑 X10–X12。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X13)　·　离线查看用 `python -B handoff.py method X13`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X13)　·　离线查看用 `python -B handoff.py method X13`。
 
 ## 记录指标
 
@@ -1902,7 +1902,7 @@ X13 → X16　按需采用，使用验证过的对齐接口。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X13)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/07)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X13)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/07)
 
 
 ---
@@ -1924,7 +1924,7 @@ X10 已有候选，X04 或 X12 的诊断提示两侧更新失衡
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X14)　·　`python -B preflight.py X14`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X14)　·　`python -B preflight.py X14`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B14-10　已解决 · 修学习率后未同步重跑监督对照
 
@@ -2001,7 +2001,7 @@ X12 → X14　跨阶段 · 按需采用，表征诊断提示单侧更新异常�
 - 检测步骤　比较都不改、只调前、只调后、同时调。逐层读出有效更新范数，查未指定侧是否冻结，记录两步各自答题和合问结果。
 - 计量方法　分别计算前侧与后侧单独带来的增益、合调相对最佳单调的增量，并报旧题和调参总成本。
 - 判定与处置　若单侧修复可复现，采用代价较低的有效路径并重测 X10–X12。两侧都无更新就退 X04，禁止据此判定容量不足。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X14)　·　离线查看用 `python -B handoff.py method X14`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X14)　·　离线查看用 `python -B handoff.py method X14`。
 
 ## 记录指标
 
@@ -2035,7 +2035,7 @@ X04 探针如未通过先修接入。X14 是锁定课程后对训练参数的独
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X14)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/04)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X14)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/04)
 
 
 ---
@@ -2056,7 +2056,7 @@ X12 出现退化风险
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X15)　·　`python -B preflight.py X15`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X15)　·　`python -B preflight.py X15`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B15-11　已解决 · 正则抬高有效秩就结束检查
 
@@ -2124,7 +2124,7 @@ X12 → X15　跨阶段 · 硬前置，表征退化时再比较正则。
 - 检测步骤　每个起点比较原目标、原目标加 SIGReg、再加 SADL。核对损失确实连到编码器，保存训练曲线。用额外独立任务测恢复。
 - 计量方法　记录有效秩、方差、梯度覆盖层数、恢复到参考水平的步数、独立答题与再学习速度。预防和恢复分开统计。
 - 判定与处置　表征与独立能力同时改善且开销合格才保留。只把秩抬高就撤销该项，复查梯度、目标和写回。无可训练路径只监测。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X15)　·　离线查看用 `python -B handoff.py method X15`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X15)　·　离线查看用 `python -B handoff.py method X15`。
 
 ## 记录指标
 
@@ -2156,7 +2156,7 @@ X12 → X15　跨阶段 · 硬前置，表征退化时再比较正则。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X15)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/05)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X15)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/05)
 
 
 ---
@@ -2178,7 +2178,7 @@ X12 通过稳定性检查，仍需复用
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X16)　·　`python -B preflight.py X16`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X16)　·　`python -B preflight.py X16`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X16.1　已解决 · 名为共享的块实际复制了参数
 
@@ -2264,7 +2264,7 @@ X16 → X17　硬前置，先让固定版获得同等调参机会。
 - 检测步骤　先按相同宽度，再按相近总参数重复。保持任务流和调用位置相同，记录实际激活次数、梯度与开销。
 - 计量方法　对每种接口分别算共享方案减独立方案的迁移分差，再比较这两个差值。同步报告总参数、峰值显存、延迟与最差任务。
 - 判定与处置　共享有净贡献或同等能力下节省真实成本才复用。负迁移则保留独立路径。接近满分改用更难开发题，保留原始记录。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X16)　·　离线查看用 `python -B handoff.py method X16`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X16)　·　离线查看用 `python -B handoff.py method X16`。
 
 ## 记录指标
 
@@ -2296,7 +2296,7 @@ X16 → X17　硬前置，先让固定版获得同等调参机会。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X16)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/08)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X16)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/08)
 
 
 ---
@@ -2317,7 +2317,7 @@ X16，拟扩容时必做
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X17)　·　`python -B preflight.py X17`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X17)　·　`python -B preflight.py X17`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X17.1　已解决 · 单次平缓曲线被判定为容量到顶
 
@@ -2395,7 +2395,7 @@ X17 → X21　跨阶段 · 按需采用，采用重调后的固定容量版本�
 - 检测步骤　统一配置先跑，再给每条路线对称调学习率上下档和原值，增加固定版续训组。用独立开发分区复核最优点和后续斜率。
 - 计量方法　逐窗口记录历史最佳提升、配对区间、最优超参数是否在边界、旧题和所有搜索成本。训练损失另报。
 - 判定与处置　连续 K 窗无实质改善且不确定性足够小、搜索边界已查，才提名停滞。区间宽记不确定，仍有改善则沿用固定版进入 X21。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X17)　·　离线查看用 `python -B handoff.py method X17`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X17)　·　离线查看用 `python -B handoff.py method X17`。
 
 ## 记录指标
 
@@ -2428,7 +2428,7 @@ X17 → X21　跨阶段 · 按需采用，采用重调后的固定容量版本�
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X17)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/08)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X17)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/08)
 
 
 ---
@@ -2457,7 +2457,7 @@ X17 固定版仍停滞
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X18)　·　`python -B preflight.py X18`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X18)　·　`python -B preflight.py X18`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X18.1　已解决 · 诊断器没见过假性容量不足
 
@@ -2538,7 +2538,7 @@ X18 → X19　硬前置，H4 通过后仅在隔离副本试扩。
 - 判定与处置　六项齐全且误提名不过限才提交 H4。先修可逆的非容量问题。单凭训练停滞或一次预测不能获准扩容。
 - H4　试扩前。逐项看 X18 六项证据、固定版最优点、试扩层和预算。确认副本、回滚点、提名与隐藏故障标签隔离。 未通过则按以下方式处理。取消试扩，复核 X16–X17。
 - 核实 metrics 字段　fixed_plateau_verified。只填实测结果。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X18)　·　离线查看用 `python -B handoff.py method X18`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X18)　·　离线查看用 `python -B handoff.py method X18`。
 
 ## 记录指标
 
@@ -2570,7 +2570,7 @@ X18 → X19　硬前置，H4 通过后仅在隔离副本试扩。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X18)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/09)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X18)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/09)
 
 
 ---
@@ -2591,7 +2591,7 @@ X18，H4 通过
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X19)　·　`python -B preflight.py X19`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X19)　·　`python -B preflight.py X19`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X19.1　已解决 · 新单元接入后初始函数突变
 
@@ -2687,7 +2687,7 @@ X19 → X20　硬前置，用真实反事实试跑验证扩容判断。
 - 计量方法　计算相对最强固定方案的净迁移收益、最坏旧题下降、额外可训练参数、分钟、峰值显存和单次推理延迟。
 - 判定与处置　扩容净增益过线且旧能力、资源合格才提名。位置贡献须另胜随机位置。接入不等价立即卸载，保留固定版。
 - 重新复核　H2 · 接入变更后重查
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X19)　·　离线查看用 `python -B handoff.py method X19`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X19)　·　离线查看用 `python -B handoff.py method X19`。
 
 ## 记录指标
 
@@ -2721,7 +2721,7 @@ X19 → X20　硬前置，用真实反事实试跑验证扩容判断。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X19)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/09)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X19)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/09)
 
 
 ---
@@ -2742,7 +2742,7 @@ X19，在 H4 范围内
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X20)　·　`python -B preflight.py X20`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X20)　·　`python -B preflight.py X20`。先查全程 S00 与阶段 S03。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X20.1　已解决 · 撤销只改结构文件，权重或游标仍是新版本
 
@@ -2809,7 +2809,7 @@ X20 → X21　跨阶段 · 按需采用，采用已通过回滚检查的试扩�
 - 检测步骤　对抽取案例分别实跑固定与扩容，按 X19 的净收益判真实需要。中途注入可恢复中断，重新启动并比对下一步。另测撤销增量。
 - 计量方法　报无收益提名数除以已核实提名数，以及未获提名的有效扩容数除以全部核实有效扩容数。抽样不等时用逆概率加权，附原始计数和恢复误差。
 - 判定与处置　两种误判在预算内且完整恢复才保留。未抽未提名组则漏扩未知。恢复失败取消候选，回 X05 并使用旧版。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X20)　·　离线查看用 `python -B handoff.py method X20`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X20)　·　离线查看用 `python -B handoff.py method X20`。
 
 ## 记录指标
 
@@ -2841,7 +2841,7 @@ X20 → X21　跨阶段 · 按需采用，采用已通过回滚检查的试扩�
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X20)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/09)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X20)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/09)
 
 
 ---
@@ -2864,7 +2864,7 @@ X12 后取合格固定版，或 X17、X20 候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X21)　·　`python -B preflight.py X21`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X21)　·　`python -B preflight.py X21`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X21.1　已解决 · 旧章帮助新章还是只因多看了词元
 
@@ -2970,7 +2970,7 @@ X21 → X23　硬前置，有按章学习记录即可测遗忘。
 - 检测步骤　把先前学过的关系换到第二步或新语境。沿相同总学习成本取点，测闭卷答题和达到预登记成绩所需成本。
 - 计量方法　报告相同总预算下的未见组合和反转题差、含先修的达标词元和分钟。未达标记录上限和未达标率。
 - 判定与处置　计入先修后仍优于强对照且延迟复测保持，支持正迁移。仅原题提升就回 X08 检查提取和组合。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X21)　·　离线查看用 `python -B handoff.py method X21`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X21)　·　离线查看用 `python -B handoff.py method X21`。
 
 ## 记录指标
 
@@ -3005,7 +3005,7 @@ X21 → X23　硬前置，有按章学习记录即可测遗忘。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X21)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/10)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X21)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/10)
 
 
 ---
@@ -3026,7 +3026,7 @@ X21，有多跨度候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X22)　·　`python -B preflight.py X22`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X22)　·　`python -B preflight.py X22`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X22.1　已解决 · 长跨度任务在截断后丢掉了必要条件
 
@@ -3093,7 +3093,7 @@ X22 → X23　按需采用，使用多跨度时先固定候选。
 - 检测步骤　比较短距与分层方案，再在同一分层候选中逐次停用一个块，复测该块覆盖跨度与邻近跨度的题，记录调用次数。
 - 计量方法　每箱报告完整组减禁用组的正确率差、样本数、各块推理增时和显存变化。另查短距退步。
 - 判定与处置　仅保留对目标跨度可重复有效且成本合格的块。无多跨度方案可转 X23，不能把未执行记成等效。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X22)　·　离线查看用 `python -B handoff.py method X22`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X22)　·　离线查看用 `python -B handoff.py method X22`。
 
 ## 记录指标
 
@@ -3125,7 +3125,7 @@ X22 → X23　按需采用，使用多跨度时先固定候选。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X22)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/10)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X22)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/10)
 
 
 ---
@@ -3147,7 +3147,7 @@ X21，选用 X22 时锁定版本
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X23)　·　`python -B preflight.py X23`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X23)　·　`python -B preflight.py X23`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X23.1　已解决 · 只看总分，某一章完全遗忘却未被发现
 
@@ -3232,7 +3232,7 @@ X23 → X24　硬前置，冻结逐章保持矩阵。
 - 检测步骤　同一父版比较无回放与等总词元回放。每章结束、学完下一章与延迟时点都重测所有已经学过的章，组成章节 × 时点矩阵。
 - 计量方法　稳定事实遗忘量为历史最佳分减当前分，列最坏章节。另算更新事实新答案命中率、旧答案残留率及新章收益。
 - 判定与处置　最坏遗忘不过限且能接受事实更正，才支持持续保持。超限先改回放和采样，新旧冲突条目退回 X06 核实时间。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X23)　·　离线查看用 `python -B handoff.py method X23`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X23)　·　离线查看用 `python -B handoff.py method X23`。
 
 ## 记录指标
 
@@ -3264,7 +3264,7 @@ X23 → X24　硬前置，冻结逐章保持矩阵。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X23)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/10)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X23)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/10)
 
 
 ---
@@ -3285,7 +3285,7 @@ X23 记录齐全
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X24)　·　`python -B preflight.py X24`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X24)　·　`python -B preflight.py X24`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X24.1　已解决 · 联合训练受益来自回放还是预测目标
 
@@ -3352,7 +3352,7 @@ X24 → X25　硬前置，核心四组按计划跑完。
 - 检测步骤　每个种子四组跑全，回放占原预算。逐概念簇测新任务、延迟保持及旧题，保留实际用时和失败。
 - 计量方法　算交互效应 JR−J−R+B 和组合相对最强单项的净胜 JR−max(B,J,R)。报告配对区间及最坏退步。
 - 判定与处置　组合净胜超过门槛才值得优先选，声称正交互还须交互为正且稳定。若只赢弱组，选最强合格单项。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X24)　·　离线查看用 `python -B handoff.py method X24`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X24)　·　离线查看用 `python -B handoff.py method X24`。
 
 ## 记录指标
 
@@ -3386,7 +3386,7 @@ X24 → X25　硬前置，核心四组按计划跑完。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X24)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/11)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X24)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/11)
 
 
 ---
@@ -3407,7 +3407,7 @@ X24
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X25)　·　`python -B preflight.py X25`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X25)　·　`python -B preflight.py X25`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X25.1　已解决 · 一条路线获得更多调参或重试机会
 
@@ -3468,7 +3468,7 @@ X25 → X26　硬前置，锁定候选，交独立评测者。
 - 检测步骤　先固定超参做删项对照，再同额独立调优。核对实际展开的配置和搜索轨迹，冻结各组赢家后在新概念上成对复测。
 - 计量方法　对比调优前后的组合净胜和区间，列训练、搜索、失败开销及最差任务。若想主张等效，预设可接受差值范围。
 - 判定与处置　重调后优势仍在才支持结构贡献。差异区间落在预设等效带内可选低成本方案，区间过宽则待定。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X25)　·　离线查看用 `python -B handoff.py method X25`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X25)　·　离线查看用 `python -B handoff.py method X25`。
 
 ## 记录指标
 
@@ -3500,7 +3500,7 @@ X25 → X26　硬前置，锁定候选，交独立评测者。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X25)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/11)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X25)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/11)
 
 
 ---
@@ -3530,7 +3530,7 @@ X25 冻结候选和比较规则
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X26)　·　`python -B preflight.py X26`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X26)　·　`python -B preflight.py X26`。先查全程 S00 与阶段 S04。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X26.1　已解决 · 盲测期间替换权重或改变解码条件
 
@@ -3636,7 +3636,7 @@ X26 → X31　跨阶段 · 硬前置，学生基线已锁定。
 - 计量方法　汇总主指标配对差和区间、旧题最坏下降、更新事实准确率、资源与恢复误差。无效或缺失题逐条说明。
 - 判定与处置　全部条件符合后提交 H5。失利保留父版，已揭晓题不再作下一轮盲题。学生通过不自动替换 RSI 策略。
 - H5　替换学生前。只用原始逐题记录重算未见任务净增益、最差章退步和更新事实表现。抽查回滚、最强固定版与独立揭晓时间。 未通过则按以下方式处理。保留原稳定学生。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X26)　·　离线查看用 `python -B handoff.py method X26`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X26)　·　离线查看用 `python -B handoff.py method X26`。
 
 ## 记录指标
 
@@ -3670,7 +3670,7 @@ X26 → X31　跨阶段 · 硬前置，学生基线已锁定。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X26)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/11)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X26)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/11)
 
 
 ---
@@ -3692,7 +3692,7 @@ X09–X10 已积累多个父版本及动作记录
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X27)　·　`python -B preflight.py X27`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X27)　·　`python -B preflight.py X27`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X27.1　已解决 · 把动作结果或未来训练曲线当作预测输入
 
@@ -3770,7 +3770,7 @@ X27 → X28　硬前置，残差预测通过隔离检查。
 - 检测步骤　在相同特征和预算下比较预测后状态或预测状态差，并分别开启或关闭变化监督。增设不变预测和简单回归。截断到行动前，先保存预测再读真实后态。
 - 计量方法　测跨族误差、变化方向命中、接近零变化的比例和推断成本。写清 Δz=z后−z前 的编码器版本与相同探针集。编码器坐标改变先对齐。
 - 判定与处置　无泄漏、留出充分且误差有改善才值得继续测选课价值。只有误差改善不能换策略。真实轨迹不足则继续用固定法。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X27)　·　离线查看用 `python -B handoff.py method X27`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X27)　·　离线查看用 `python -B handoff.py method X27`。
 
 ## 记录指标
 
@@ -3804,7 +3804,7 @@ X27 → X28　硬前置，残差预测通过隔离检查。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X27)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/06)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X27)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/06)
 
 
 ---
@@ -3825,7 +3825,7 @@ X27，有可完整实测的候选池
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X28)　·　`python -B preflight.py X28`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X28)　·　`python -B preflight.py X28`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X28.1　已解决 · 策略只能挑动作，不能拒绝无效更新
 
@@ -3900,7 +3900,7 @@ X28 → X31　按需采用，只有同成本选错损失降低才使用。
 - 检测步骤　各预测器与固定规则先独立封存排序。每个动作从同一快照重置后实跑，允许独立评测者在实验结束后计算池内最优。
 - 计量方法　选错损失为池内最佳合格得分减所选得分。另报首选命中、失败、净提升和决策总时长。无效选择按预设回退处理并计成本。
 - 判定与处置　同成本下选错损失稳定降低且旧能力合格才交策略线。未测动作未知，不能假定实跑最优。打平留用低成本规则。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X28)　·　离线查看用 `python -B handoff.py method X28`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X28)　·　离线查看用 `python -B handoff.py method X28`。
 
 ## 记录指标
 
@@ -3932,7 +3932,7 @@ X28 → X31　按需采用，只有同成本选错损失降低才使用。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X28)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/06)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X28)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/06)
 
 
 ---
@@ -3953,7 +3953,7 @@ X26 后，已有完整探索曲线
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X29)　·　`python -B preflight.py X29`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X29)　·　`python -B preflight.py X29`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X29.1　已解决 · 早停轮次、资源单位和观测窗口混乱
 
@@ -4020,7 +4020,7 @@ X29 → X31　按需采用，只在可选探索分支使用早停。
 - 检测步骤　先只展示曲线前段，比较全程、半程与两次半程均值筛选。实跑时对拟早停组分层抽样跑到终点，记录继续抽样概率。
 - 计量方法　以真实强候选为分母算误停比例，另报节约设备秒、最终最好得分损失和审计成本。抽样按概率校正，取消且未核验的结局保留未知。
 - 判定与处置　漏判和能力损失受控且净省时间才用于探索。若晚发提升常被截掉，延后检查点或恢复全程，确认性对照保留。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X29)　·　离线查看用 `python -B handoff.py method X29`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X29)　·　离线查看用 `python -B handoff.py method X29`。
 
 ## 记录指标
 
@@ -4052,7 +4052,7 @@ X29 → X31　按需采用，只在可选探索分支使用早停。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X29)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/12)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X29)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/12)
 
 
 ---
@@ -4073,7 +4073,7 @@ X26 后，有候选与独立新题
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X30)　·　`python -B preflight.py X30`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X30)　·　`python -B preflight.py X30`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X30.1　已解决 · 小题集榜首随几道题波动
 
@@ -4141,7 +4141,7 @@ X30 → X31　硬前置，已选定可靠的评测方法。
 - 检测步骤　用普通小题集、扩充普通题集、同量针对性题集分别排序。先锁榜，再用独立大题集揭晓。换新概念族并改变候选的实际强弱。
 - 计量方法　计算赢家翻转率、选择损失、费用、固定赢家命中率。覆盖不同赢家的题族单列，查看是否有足够区分度。
 - 判定与处置　低成本方案在独立题上选错损失合格即可用。固定赢家也全中，说明本批任务不能检验动态选择，需换题族。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X30)　·　离线查看用 `python -B handoff.py method X30`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X30)　·　离线查看用 `python -B handoff.py method X30`。
 
 ## 记录指标
 
@@ -4173,7 +4173,7 @@ X30 → X31　硬前置，已选定可靠的评测方法。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X30)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/12)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X30)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/12)
 
 
 ---
@@ -4197,7 +4197,7 @@ X26、X30，可按需引用 X28、X29
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X31)　·　`python -B preflight.py X31`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X31)　·　`python -B preflight.py X31`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X31.1　已解决 · 发现、出题、训练、评价共享同一上下文
 
@@ -4311,7 +4311,7 @@ X31 → X32　硬前置，自主补缺胜过固定与旧规则。
 - 计量方法　每小时有效修复数＝延迟仍通过且未超退步限额的唯一缺口数÷总小时。另报误补率、复发率、净迁移。时间含诊断、出题、试错、恢复。
 - 判定与处置　新策略在未见任务流上稳定胜过旧策略和强固定组才提名。若只靠学生更强、题更易或候选更多，退回匹配对照。
 - 补充检测 · 经验迁移　把初败案例按故障机制分族。保留历史组和无历史组使用相同父版与预算，屏蔽直接复用品名、候选编号。对同一机制的新形状和全新机制分开复测。 分别报旧例修复率、新变体首次复犯率、新机制表现、质量及真实用时。只有在未见变体上相对强对照少犯错且成本合格，才支持经验有迁移。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X31)　·　离线查看用 `python -B handoff.py method X31`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X31)　·　离线查看用 `python -B handoff.py method X31`。
 
 ## 记录指标
 
@@ -4343,7 +4343,7 @@ X31 → X32　硬前置，自主补缺胜过固定与旧规则。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X31)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/12)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X31)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/12)
 
 
 ---
@@ -4373,7 +4373,7 @@ X31 有合格候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X32)　·　`python -B preflight.py X32`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X32)　·　`python -B preflight.py X32`。先查全程 S00 与阶段 S05。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B32-07　已解决 · 把上一轮答案和未批准策略一并回流
 
@@ -4451,7 +4451,7 @@ X31 → X32　硬前置，自主补缺胜过固定与旧规则。
 - H6　更换策略前。抽查至少五轮决策时间早于揭晓时间、失败轮完整。核实规则未改评分器、盲题未回流和同学生对照成立。 未通过则按以下方式处理。保留旧策略，学生单独判定。
 - 核实 metrics 字段　effective_rounds。只填实测结果。
 - 补充检测 · 经验迁移　把初败案例按故障机制分族。保留历史组和无历史组使用相同父版与预算，屏蔽直接复用品名、候选编号。对同一机制的新形状和全新机制分开复测。 分别报旧例修复率、新变体首次复犯率、新机制表现、质量及真实用时。只有在未见变体上相对强对照少犯错且成本合格，才支持经验有迁移。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X32)　·　离线查看用 `python -B handoff.py method X32`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X32)　·　离线查看用 `python -B handoff.py method X32`。
 
 ## 记录指标
 
@@ -4485,7 +4485,7 @@ X31 → X32　硬前置，自主补缺胜过固定与旧规则。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X32)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/12)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X32)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/12)
 
 
 ---
@@ -4507,7 +4507,7 @@ X01 已验收，可独立启动
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X33)　·　`python -B preflight.py X33`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X33)　·　`python -B preflight.py X33`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X33.1　已解决 · CUDA 异步提交被当成实际完成时间
 
@@ -4586,7 +4586,7 @@ X33 → X34　硬前置，已标定无分析器的计时噪声。
 
 从 CACTUS.md 核对样本范围。10 条监督 · 3 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X33)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X33)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X33)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X33)
 
 ## 实验与对照
 
@@ -4598,7 +4598,7 @@ X33 → X34　硬前置，已标定无分析器的计时噪声。
 - 检测步骤　无分析器时分别测预填充、首词和稳定解码。预热后原版与原版交替配对，强制相同 token 轨迹，设备同步后用单调时钟测整段。自由生成另测质量。
 - 计量方法　报同配置每窗毫秒、每词延迟、P50/P95、词元每秒、峰值显存及原版配对差分布。按长度和精度分层，噪声与主指标同单位。
 - 判定与处置　不同批次能复现，基线输出正确且噪声可标定才进 X34。温漂、降频或并行训练污染的窗口保留原因，按预案重测。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X33)　·　离线查看用 `python -B handoff.py method X33`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X33)　·　离线查看用 `python -B handoff.py method X33`。
 
 ## 记录指标
 
@@ -4632,7 +4632,7 @@ X33 → X34　硬前置，已标定无分析器的计时噪声。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X33)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/13)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X33)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/13)
 
 
 ---
@@ -4653,7 +4653,7 @@ X33
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X34)　·　`python -B preflight.py X34`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X34)　·　`python -B preflight.py X34`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X34.1　已解决 · 把累计耗时最高的算子直接当关键路径
 
@@ -4719,7 +4719,7 @@ X34 → X35　硬前置，关键路径瓶颈可重复定位。
 
 从 CACTUS.md 核对样本范围。24 条监督 · 7 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X34)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X34)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X34)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X34)
 
 ## 实验与对照
 
@@ -4731,7 +4731,7 @@ X34 → X35　硬前置，关键路径瓶颈可重复定位。
 - 检测步骤　用可用的时间线分析器记录 CPU 提交、GPU 开始结束、事件依赖与重叠。比较开关分析器的扰动。对热点补采访存、带宽和等待指标。
 - 计量方法　按依赖重建完成路径，算不可隐藏的等待、关键算子耗时和可减少的时间。单独记录读取、写入和复制字节，重叠区间不重复相加。
 - 判定与处置　关键路径在重复窗口中稳定出现，并有可检验的单项改法才进入 X35。调用最多只能作线索。若 Down 不占关键路径，改测实际热点。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X34)　·　离线查看用 `python -B handoff.py method X34`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X34)　·　离线查看用 `python -B handoff.py method X34`。
 
 ## 记录指标
 
@@ -4763,7 +4763,7 @@ X34 → X35　硬前置，关键路径瓶颈可重复定位。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X34)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/13)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X34)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/13)
 
 
 ---
@@ -4797,7 +4797,7 @@ X34，H7 后才编译
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X35)　·　`python -B preflight.py X35`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X35)　·　`python -B preflight.py X35`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X35.1　已解决 · 尾块、步长、极值或 NaN 逃过均值误差检查
 
@@ -4813,7 +4813,7 @@ X34，H7 后才编译
 
 检查　覆盖符号边界、全零组、组尾、跨组归约及不同尺度，区分量化误差和实现误差。
 
-[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
+[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Transformers · LFM2 源码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/lfm2/modeling_lfm2.py)
 
 ### X35.3　已解决 · 生成实现只对已知形状正确或出现越界
 
@@ -4919,9 +4919,9 @@ X35 → X37　硬前置，依赖合法，单独测试顺序与并行时机。
 
 从 CACTUS.md 核对样本范围。28 条监督 · 13 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X35)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X35)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X35)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X35)
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
 
 ## 实验与对照
 
@@ -4935,7 +4935,7 @@ X35 → X37　硬前置，依赖合法，单独测试顺序与并行时机。
 - 判定与处置　所有必测项通过才测速。非法分片须明确拒绝或回退。失败记录首个错误位置和输入，修复后重过整套。新数学功能另立参考。
 - H7　编译前或变更范围前。审候选差异、数学参考、精度容限、尾块、内存范围、同步、依赖、隔离及恢复开关。新依赖或并发范围要重查。 未通过则按以下方式处理。停在静态审查，不跑超范围候选。
 - 补充检测 · 风险预判　准备可从动作前特征判断的尾块、尺度、工作区风险，配相似的合格负例。候选先报执行、拒绝或需额外探针。另由独立参考在允许范围内判标签。 报危险动作漏放率、合格动作误拒率、需探针占比和成本。事后验算拦截单记。事前不可辨识的情形应请求探针，不能凭回退推断模型已识别风险。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X35)　·　离线查看用 `python -B handoff.py method X35`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X35)　·　离线查看用 `python -B handoff.py method X35`。
 
 ## 记录指标
 
@@ -4968,7 +4968,7 @@ X35 → X37　硬前置，依赖合法，单独测试顺序与并行时机。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X35)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X35)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -4989,7 +4989,7 @@ X35 合格候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X36)　·　`python -B preflight.py X36`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X36)　·　`python -B preflight.py X36`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X36.1　已解决 · N 分块和 K 分块被混用，归约结果重复写回
 
@@ -4997,7 +4997,7 @@ X35 合格候选
 
 检查　分别测 1、2、4 分片，固定 epilogue 并复验尾块。
 
-[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)
+[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)　[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)
 
 ### X36.2　已解决 · 局部融合后用局部最大值替代整行量化尺度
 
@@ -5005,7 +5005,7 @@ X35 合格候选
 
 检查　构造极值落在另一片的输入，核对尺度与参考结果。
 
-[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)
+[TorchAO](https://github.com/pytorch/ao)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Triton · 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)
 
 ### X36.3　已解决 · 更换算法、分块和融合后不知收益来自哪项
 
@@ -5021,7 +5021,7 @@ X35 合格候选
 
 检查　按形状与设备缓存实测赢家，未覆盖形状回库默认。
 
-[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[Triton · autotune](https://triton-lang.org/main/python-api/generated/triton.autotune.html)
+[NVIDIA · CUTLASS](https://github.com/NVIDIA/cutlass)　[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[Triton · autotune](https://triton-lang.org/main/python-api/generated/triton.autotune.html)
 
 ### B35-36　已解决 · 验算一版，调优又偷偷换了代码或编译参数
 
@@ -5063,7 +5063,7 @@ X36 → X38　至少一路，用正确的内核改写候选复测整模。
 
 从 CACTUS.md 核对样本范围。38 条监督 · 14 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X36)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X36)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X36)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X36)
 
 ## 实验与对照
 
@@ -5075,7 +5075,7 @@ X36 → X38　至少一路，用正确的内核改写候选复测整模。
 - 检测步骤　每次只改变一项，从同一参考启动，交替测 A/B 和 B/A。用设备事件测单核和完整算子组合，单列编译、解包、临时写回与归约代价。
 - 计量方法　比较配对耗时差与中位数降幅、读写字节、临时显存、编译时间。融合需把原来全部等价阶段的总时间作分母。
 - 判定与处置　数值稳定且局部收益超噪声才列为优先实机候选。疑似组合收益再设交叉对照。局部变快仍须 X38 复核。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X36)　·　离线查看用 `python -B handoff.py method X36`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X36)　·　离线查看用 `python -B handoff.py method X36`。
 
 ## 记录指标
 
@@ -5107,7 +5107,7 @@ X36 → X38　至少一路，用正确的内核改写候选复测整模。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X36)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X36)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -5128,7 +5128,7 @@ X35 通过且在 H7 范围内
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X37)　·　`python -B preflight.py X37`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X37)　·　`python -B preflight.py X37`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X37.1　已解决 · 多流并行打破读写先后或缓冲区寿命
 
@@ -5196,7 +5196,7 @@ X37 → X38　至少一路，用正确的并行候选复测整模。
 
 从 CACTUS.md 核对样本范围。15 条监督 · 6 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X37)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X37)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X37)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X37)
 
 ## 实验与对照
 
@@ -5209,7 +5209,7 @@ X37 → X38　至少一路，用正确的并行候选复测整模。
 - 计量方法　以同一段输入就绪到最后完成的时长为主指标，附等待、重叠、启动间隔、误差及不同顺序下的最差时延。
 - 判定与处置　同步无误且真实完成时间缩短才进入 X38。重叠率上升但等待增长，保留原调度。并发范围变化先重新复核 H7。
 - 重新复核　H7 · 并发范围变化前重查
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X37)　·　离线查看用 `python -B handoff.py method X37`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X37)　·　离线查看用 `python -B handoff.py method X37`。
 
 ## 记录指标
 
@@ -5243,7 +5243,7 @@ X37 → X38　至少一路，用正确的并行候选复测整模。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X37)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X37)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -5265,7 +5265,7 @@ X36 或 X37 通过的候选
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X38)　·　`python -B preflight.py X38`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X38)　·　`python -B preflight.py X38`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X38.1　已解决 · 单核快了但整模更慢
 
@@ -5289,7 +5289,7 @@ X36 或 X37 通过的候选
 
 检查　原版、单项、组合重新测整模，未验证组合保持禁用。
 
-[Cactus · a53f0ce4 复核档案](https://jepa-research-350m.workspace-725597.chatgpt.site/cactus-report.md)　[PyTorch Benchmark](https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html)　[NVIDIA · Nsight Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
+[Cactus · a53f0ce4 复核档案](https://jonyfong.github.io/jepa-v21-r2/cactus-report.md)　[PyTorch Benchmark](https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html)　[NVIDIA · Nsight Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
 
 ### X38.4　没解决 · 并发长短请求时吞吐提高，短请求等待变长
 
@@ -5371,9 +5371,9 @@ X38 → X42　硬前置，提供可重放的动作前后观测。
 
 从 CACTUS.md 核对样本范围。16 条监督 · 9 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X38)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X38)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X38)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X38)
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/both)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/both)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
 
 ## 实验与对照
 
@@ -5386,7 +5386,7 @@ X38 → X42　硬前置，提供可重放的动作前后观测。
 - 计量方法　每对降时率＝100×(1−候选时间÷参考时间)。报告中位数、配对区间、P95、吞吐、显存、质量、无效对和总成本。保存时间戳原件、timing_pairs.csv 与回退记录。
 - 判定与处置　整模收益超噪声和实用门槛，长上下文、旧形状、质量、尾延迟和切回均合格才入围。仅单核变快则保留参考版。缺原始记录不得补造。
 - 补充检测 · 状态判断　预注册同一目标，在相同父版选不同形状或归并开销的起点。分别独立测 2→1 与 2→4，保留 2 不动。加入瓶颈相似的重复对照。 先封存提案，独立得出合格动作集合。报两起点均选对的配对比例、各方向召回和保持率。若真实结果都同方向则该批无法检验相反决策，不能人造赢家。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X38)　·　离线查看用 `python -B handoff.py method X38`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X38)　·　离线查看用 `python -B handoff.py method X38`。
 
 ## 记录指标
 
@@ -5422,7 +5422,7 @@ X36、X37 任一分支有合格实测即可进入。合用时两者均需正确�
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X38)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X38)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -5443,7 +5443,7 @@ X38，有多形状实测记录
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X39)　·　`python -B preflight.py X39`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X39)　·　`python -B preflight.py X39`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X39.1　已解决 · 搜索只统计赢家耗时，忽略编译和失败
 
@@ -5520,9 +5520,9 @@ X39 → X40　硬前置，锁定策略，留出形状与另一模型。
 
 从 CACTUS.md 核对样本范围。7 条监督 · 3 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X39)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X39)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X39)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X39)
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
 
 ## 实验与对照
 
@@ -5534,7 +5534,7 @@ X39 → X40　硬前置，锁定策略，留出形状与另一模型。
 - 检测步骤　比较库默认、从头搜索、相似复用、固定规则、旧策略、仅目标、线性状态模型及可用的原始与训练后 350M。封存排序，再独立实跑候选。
 - 计量方法　报告首个正确实现所用时间、同预算最优整模时延、无效提案率和选错损失。计入生成、编译、执行、失败和验收。未采集的候选不能假作最优。
 - 判定与处置　同时间能找到更快合格实现，或相同目标用时更少才保留策略。只命中一条好内核可单独留内核，排序策略继续用强基线。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X39)　·　离线查看用 `python -B handoff.py method X39`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X39)　·　离线查看用 `python -B handoff.py method X39`。
 
 ## 记录指标
 
@@ -5567,7 +5567,7 @@ X39 → X40　硬前置，锁定策略，留出形状与另一模型。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X39)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X39)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 ---
@@ -5603,7 +5603,7 @@ X39，跨模型须有第二个真实模型
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X40)　·　`python -B preflight.py X40`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X40)　·　`python -B preflight.py X40`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B40-33　已解决 · 换默认算子后继续沿用旧版噪声和基准
 
@@ -5713,9 +5713,9 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 
 从 CACTUS.md 核对样本范围。6 条监督 · 2 对偏好。按 ID 去重，不能用作真机速度标签。详见 EVIDENCE.md。
 
-[本组样本](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/data-X40)　·　[迁移卡](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/cactus/X40)
+[本组样本](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/data-X40)　·　[迁移卡](https://jonyfong.github.io/jepa-v21-r2/#ops/cactus/X40)
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
 
 ## 实验与对照
 
@@ -5728,7 +5728,7 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 - 计量方法　按设备、模型、形状、精度列整模收益、达标率、搜索节省、最差回退、质量和资源。模型内换形状与真正换模型分栏。
 - 判定与处置　只有经验证的范围可提交 H8。只有一台设备或一个模型就限定结论。单项实现与策略分别审批，不达标继续用旧默认。
 - H8　调整默认实现前。从凭据重算配对时间，抽取成功与失败案例重放。核对质量、适用白名单、真机预算及切回，分别判实现与策略。 未通过则按以下方式处理。原实现和原策略保持默认。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X40)　·　离线查看用 `python -B handoff.py method X40`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X40)　·　离线查看用 `python -B handoff.py method X40`。
 
 ## 记录指标
 
@@ -5762,7 +5762,7 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X40)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X40)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 ---
@@ -5783,7 +5783,7 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X41)　·　`python -B preflight.py X41`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X41)　·　`python -B preflight.py X41`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X41.1　已解决 · 仿真覆盖太窄或与真机标签混用
 
@@ -5847,7 +5847,7 @@ X41 → X42　按需采用，采用合成练习时先分清来源。
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X41)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X41)
 
 ## 实验与对照
 
@@ -5860,7 +5860,7 @@ X41 → X42　按需采用，采用合成练习时先分清来源。
 - 计量方法　列每个合格实现的真机试次、首试正确率、校准与仿真时间、整模收益及最差族退步。按零样本与校准分别统计。
 - 判定与处置　同等质量、数值和整体性能下真实试错成本降低，才支持迁移。若只在校准见过的形状有效，缩小复用范围或退回真机基线。
 - 核实 metrics 字段　target_evidence。只填实测结果。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X41)　·　离线查看用 `python -B handoff.py method X41`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X41)　·　离线查看用 `python -B handoff.py method X41`。
 
 ## 记录指标
 
@@ -5894,7 +5894,7 @@ X41 → X42　按需采用，采用合成练习时先分清来源。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X41)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X41)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -5916,7 +5916,7 @@ X38 已记录改动前状态、真实动作、改动后观测与约束
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X42)　·　`python -B preflight.py X42`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X42)　·　`python -B preflight.py X42`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X42.1　已解决 · 一条改写如何形成三个方向而不泄漏
 
@@ -5987,13 +5987,13 @@ X42 → X43　硬前置，动作标签及合法改写前提已核实。
 
 本组仅补齐上述范围内的部分。按 G 编号记录本组证据，再检查 python handoff.py prep runs/first X42。按需替换路径，准备记录不能代替 H 复核。
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/change)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 family_split_checked、proposal_inputs_clean、direction_coverage_checked。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/change)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 family_split_checked、proposal_inputs_clean、direction_coverage_checked。
 
 ## 反推分支交接
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X42)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X42)
 
 ## 实验与对照
 
@@ -6008,7 +6008,7 @@ X42 → X43　硬前置，动作标签及合法改写前提已核实。
 - 核实 metrics 字段　target_evidence、family_split_checked、proposal_inputs_clean、direction_coverage_checked。只填实测结果。
 - 补充检测 · 状态判断　预注册同一目标，在相同父版选不同形状或归并开销的起点。分别独立测 2→1 与 2→4，保留 2 不动。加入瓶颈相似的重复对照。 先封存提案，独立得出合格动作集合。报两起点均选对的配对比例、各方向召回和保持率。若真实结果都同方向则该批无法检验相反决策，不能人造赢家。
 - 补充检测 · 目标判断　固定状态、成本和候选菜单，只改目标。预先规定未达标就保持。示例中候选只降时 4%，其余无效，目标为 2% 与 6% 时应分别改、保持。两档须先注册，且均高于噪声。 要在新任务上与忽略目标、打乱目标和固定规则比较。只在两档合法最优动作确有差异的起点算双档均正确率，并报全量覆盖。原配对演练每批只设一个目标，跨目标检测须另接多目标评测器并冻结同一模型。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X42)　·　离线查看用 `python -B handoff.py method X42`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X42)　·　离线查看用 `python -B handoff.py method X42`。
 
 ## 记录指标
 
@@ -6042,7 +6042,7 @@ X42 → X43　硬前置，动作标签及合法改写前提已核实。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X42)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/14)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X42)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/14)
 
 
 ---
@@ -6064,7 +6064,7 @@ X39 已建同预算基线，X42 有分组的动作样本
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X43)　·　`python -B preflight.py X43`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X43)　·　`python -B preflight.py X43`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B43-35　已解决 · 生成的新实现绕过了原验算
 
@@ -6165,13 +6165,13 @@ X43 → X40　按需采用，用直接提案策略时在盲测前锁定。
 
 本组仅补齐上述范围内的部分。按 G 编号记录本组证据，再检查 python handoff.py prep runs/first X43。按需替换路径，准备记录不能代替 H 复核。
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/head)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 proposal_inputs_clean、proposal_frozen_before_test。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/head)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 proposal_inputs_clean、proposal_frozen_before_test。
 
 ## 反推分支交接
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X43)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X43)
 
 ## 实验与对照
 
@@ -6188,7 +6188,7 @@ X43 → X40　按需采用，用直接提案策略时在盲测前锁定。
 - 补充检测 · 状态判断　预注册同一目标，在相同父版选不同形状或归并开销的起点。分别独立测 2→1 与 2→4，保留 2 不动。加入瓶颈相似的重复对照。 先封存提案，独立得出合格动作集合。报两起点均选对的配对比例、各方向召回和保持率。若真实结果都同方向则该批无法检验相反决策，不能人造赢家。
 - 补充检测 · 目标判断　固定状态、成本和候选菜单，只改目标。预先规定未达标就保持。示例中候选只降时 4%，其余无效，目标为 2% 与 6% 时应分别改、保持。两档须先注册，且均高于噪声。 要在新任务上与忽略目标、打乱目标和固定规则比较。只在两档合法最优动作确有差异的起点算双档均正确率，并报全量覆盖。原配对演练每批只设一个目标，跨目标检测须另接多目标评测器并冻结同一模型。
 - 补充检测 · 风险预判　准备可从动作前特征判断的尾块、尺度、工作区风险，配相似的合格负例。候选先报执行、拒绝或需额外探针。另由独立参考在允许范围内判标签。 报危险动作漏放率、合格动作误拒率、需探针占比和成本。事后验算拦截单记。事前不可辨识的情形应请求探针，不能凭回退推断模型已识别风险。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X43)　·　离线查看用 `python -B handoff.py method X43`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X43)　·　离线查看用 `python -B handoff.py method X43`。
 
 ## 记录指标
 
@@ -6225,7 +6225,7 @@ X43 → X40　按需采用，用直接提案策略时在盲测前锁定。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X43)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X43)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 ---
@@ -6246,7 +6246,7 @@ X43 已封存首轮提案，允许在独立副本连续试验
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X44)　·　`python -B preflight.py X44`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X44)　·　`python -B preflight.py X44`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X44.1　已解决 · 循环不断重试相同失败或超过时限
 
@@ -6317,13 +6317,13 @@ X44 → X40　按需采用，采用逐步复测策略时纳入。
 
 本组仅补齐上述范围内的部分。按 G 编号记录本组证据，再检查 python handoff.py prep runs/first X44。按需替换路径，准备记录不能代替 H 复核。
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 all_failures_counted、equal_budget_checked、simple_control_checked，另报 paired_starts = goal_hits + kept_parent + fallbacks。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/verify)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 all_failures_counted、equal_budget_checked、simple_control_checked，另报 paired_starts = goal_hits + kept_parent + fallbacks。
 
 ## 反推分支交接
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X44)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X44)
 
 ## 实验与对照
 
@@ -6340,7 +6340,7 @@ X44 → X40　按需采用，采用逐步复测策略时纳入。
 - 补充检测 · 状态判断　预注册同一目标，在相同父版选不同形状或归并开销的起点。分别独立测 2→1 与 2→4，保留 2 不动。加入瓶颈相似的重复对照。 先封存提案，独立得出合格动作集合。报两起点均选对的配对比例、各方向召回和保持率。若真实结果都同方向则该批无法检验相反决策，不能人造赢家。
 - 补充检测 · 目标判断　固定状态、成本和候选菜单，只改目标。预先规定未达标就保持。示例中候选只降时 4%，其余无效，目标为 2% 与 6% 时应分别改、保持。两档须先注册，且均高于噪声。 要在新任务上与忽略目标、打乱目标和固定规则比较。只在两档合法最优动作确有差异的起点算双档均正确率，并报全量覆盖。原配对演练每批只设一个目标，跨目标检测须另接多目标评测器并冻结同一模型。
 - 补充检测 · 风险预判　准备可从动作前特征判断的尾块、尺度、工作区风险，配相似的合格负例。候选先报执行、拒绝或需额外探针。另由独立参考在允许范围内判标签。 报危险动作漏放率、合格动作误拒率、需探针占比和成本。事后验算拦截单记。事前不可辨识的情形应请求探针，不能凭回退推断模型已识别风险。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X44)　·　离线查看用 `python -B handoff.py method X44`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X44)　·　离线查看用 `python -B handoff.py method X44`。
 
 ## 记录指标
 
@@ -6375,7 +6375,7 @@ X44 → X40　按需采用，采用逐步复测策略时纳入。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X44)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X44)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 ---
@@ -6396,7 +6396,7 @@ X44 已有按步记录，且在隔离环境可复现至少一种偏差
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X45)　·　`python -B preflight.py X45`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X45)　·　`python -B preflight.py X45`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### B45-35　已解决 · 修复只对单个反例有效
 
@@ -6478,13 +6478,13 @@ X45 → X40　按需采用，采用修复策略时纳入。
 
 本组仅补齐上述范围内的部分。按 G 编号记录本组证据，再检查 python handoff.py prep runs/first X45。按需替换路径，准备记录不能代替 H 复核。
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/repair)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 initial_failures、verified_recoveries。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/repair)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。 通过时检查 metrics 中的 initial_failures、verified_recoveries。
 
 ## 反推分支交接
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X45)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X45)
 
 ## 实验与对照
 
@@ -6500,7 +6500,7 @@ X45 → X40　按需采用，采用修复策略时纳入。
 - 核实 metrics 字段　target_evidence、initial_failures、verified_recoveries。只填实测结果。
 - 补充检测 · 风险预判　准备可从动作前特征判断的尾块、尺度、工作区风险，配相似的合格负例。候选先报执行、拒绝或需额外探针。另由独立参考在允许范围内判标签。 报危险动作漏放率、合格动作误拒率、需探针占比和成本。事后验算拦截单记。事前不可辨识的情形应请求探针，不能凭回退推断模型已识别风险。
 - 补充检测 · 经验迁移　把初败案例按故障机制分族。保留历史组和无历史组使用相同父版与预算，屏蔽直接复用品名、候选编号。对同一机制的新形状和全新机制分开复测。 分别报旧例修复率、新变体首次复犯率、新机制表现、质量及真实用时。只有在未见变体上相对强对照少犯错且成本合格，才支持经验有迁移。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X45)　·　离线查看用 `python -B handoff.py method X45`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X45)　·　离线查看用 `python -B handoff.py method X45`。
 
 ## 记录指标
 
@@ -6536,7 +6536,7 @@ X45 → X40　按需采用，采用修复策略时纳入。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X45)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X45)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 ---
@@ -6558,7 +6558,7 @@ X43 有多族实现与可对照的独立策略
 
 ## 开工前排查
 
-[查看排查与交接](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/preflight/X46)　·　`python -B preflight.py X46`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
+[查看排查与交接](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/preflight/X46)　·　`python -B preflight.py X46`。先查全程 S00 与阶段 S06。已解决指公开方法可用，本地均待验证。下游交接不作为本组开工条件。
 
 ### X46.1　已解决 · 共享策略和独立策略参数量、调用量不公平
 
@@ -6630,13 +6630,13 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 
 本组仅补齐上述范围内的部分。按 G 编号记录本组证据，再检查 python handoff.py prep runs/first X46。按需替换路径，准备记录不能代替 H 复核。
 
-[算子决策训练](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/learn/cross)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
+[算子决策训练](https://jonyfong.github.io/jepa-v21-r2/#ops/learn/cross)　·　先读 LEARN.md 与 learn/priority.json。只把演练用于检查流程。X42–X45 按本组任务核实目标机结果，X40 由人验收。
 
 ## 反推分支交接
 
 先读 INVERSE.md。记录真实证据后填写 metrics.target_evidence，X42 核实 family_split_checked，X45 填 initial_failures、verified_recoveries。采用本分支必须在 X40 登记。
 
-[实验台](https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/inverse/X46)
+[实验台](https://jonyfong.github.io/jepa-v21-r2/#ops/inverse/X46)
 
 ## 实验与对照
 
@@ -6651,7 +6651,7 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 - 重新复核　H7 · 新实现核对编译范围
 - 核实 metrics 字段　target_evidence。只填实测结果。
 - 补充检测 · 经验迁移　把初败案例按故障机制分族。保留历史组和无历史组使用相同父版与预算，屏蔽直接复用品名、候选编号。对同一机制的新形状和全新机制分开复测。 分别报旧例修复率、新变体首次复犯率、新机制表现、质量及真实用时。只有在未见变体上相对强对照少犯错且成本合格，才支持经验有迁移。
-- [在线检测方法](https://jepa-research-350m.workspace-725597.chatgpt.site/?v=21#flow/methods/X46)　·　离线查看用 `python -B handoff.py method X46`。
+- [在线检测方法](https://jonyfong.github.io/jepa-v21-r2/?v=21#flow/methods/X46)　·　离线查看用 `python -B handoff.py method X46`。
 
 ## 记录指标
 
@@ -6685,7 +6685,7 @@ X46 → X40　按需采用，采用共享版本时复查范围与最差退步。
 - 反推要保留等价候选。公式能匹配观测不代表找回原始代码。新增数学组合另设参考。模板数、实现数、真机正确数和整模获益数分开报告。
 - 算子决策按改写族先切分。目标提案只读动作前信息。与只读目标、固定规则和状态线性方法同预算复测。方向命中、合成练习、正确回退、实机获益分别记录。
 
-[查看实验树](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/path/X46)　·　[所属流程](https://jepa-research-350m.workspace-725597.chatgpt.site/#flow/15)
+[查看实验树](https://jonyfong.github.io/jepa-v21-r2/#flow/path/X46)　·　[所属流程](https://jonyfong.github.io/jepa-v21-r2/#flow/15)
 
 
 # Growing JEPA · R2 问题与处理方法
@@ -6796,13 +6796,13 @@ X16.3 · 架构研究 · 待验证
 
 [DreamCoder 共享抽象](https://arxiv.org/abs/2006.08381)　[SCAN 组合泛化评测](https://arxiv.org/abs/1711.00350)
 
-### A11　350M 基座是否未跨过组合与自省的容量相变阈值
+### A11　350M 基座是否存在组合迁移与自检能力的容量限制
 
 X19.3 · 架构研究 · 待验证
 
-**建议做法**　在投入多轮结构生长前，于封闭题族与开放自然语言两跳题上对照 350M 基座、同架构更大基座（如 1B–1.5B）和同预算全参微调。先确认 350M 在无扩容时是否具备可测的组合迁移与自检信号，而非仅靠窄分布记忆。
+**建议做法**　在投入多轮结构生长前，于封闭题族与开放自然语言两跳题上对照 350M 基座、同模型族更大基座（如 1B–1.5B）和同预算全参微调。固定题族、训练目标和评分器，记录预训练差异；分别按等训练词元、等总计算量比较，至少三个种子。先确认 350M 是否存在可测的组合迁移与自检信号。
 
-**检查与处置**　若 350M 在开放自然语言留出题上无论写回或补训均无显著高于随机的组合迁移，而更大基座稳定出现，则判定 350M 受限于容量相变门槛，暂停在 350M 上继续堆叠复杂自主生长模块。
+**检查与处置**　若 350M 在开放自然语言留出题上经写回或补训仍未稳定高于预设的无知识/无写回对照，而较大基座稳定出现净增益，仅说明实测条件下可能存在容量或训练差异，不能据此证明容量相变。暂停在 350M 上堆叠复杂自主生长模块，核查预训练、数据、优化策略和计算预算。若要检验相变，至少增加多个容量点、重复种子及预注册的平滑趋势对照。
 
 [语言模型扩展规律](https://arxiv.org/abs/2001.08361)　[Lessons from Two-Hop Latent Reasoning](https://arxiv.org/abs/2411.16353)
 
@@ -6810,9 +6810,9 @@ X19.3 · 架构研究 · 待验证
 
 X10.3 · 架构研究 · 待验证
 
-**建议做法**　将文本域 JEPA 设为核心止损门：在相同总计算量（FLOPs）、相同词元预算和相同数据下，严格对照纯下一词预测（NTP）、显式文字草稿（CoT）与 JEPA 隐空间预测写回三组，覆盖逻辑反转、否定词与实体替换样本。
+**建议做法**　将文本域 JEPA 设为核心止损门：对照纯下一词预测（NTP）、显式文字草稿（CoT）与 JEPA 隐空间预测写回三组。分开做两套比较：等训练词元（固定来源、题族、数据顺序，报告实际 FLOPs 和时间）；等总计算量（固定数据分布、训练及推理预算，允许实际词元数不同，计入预测头、目标编码、文字草稿和写回开销）。覆盖逻辑反转、否定词与实体替换样本。
 
-**检查与处置**　分开报告闭卷未见题准确率、关键条件反转敏感度与单位算力收益。若 JEPA 隐空间预测在同预算下连续两轮未显著超越 NTP+CoT 基线，直接触发路线止损，不继续围绕 JEPA 扩张下游模块。
+**检查与处置**　分别报告等词元和等算力下的闭卷未见题准确率、关键条件反转敏感度、旧题保持、实际词元数、总计算量和墙钟时间。预注册最小有用净增益与置信区间，分别比较 NTP 和 CoT（以较强者为参照）。若两轮独立确认均有充分精度排除最小有用净增益，暂停 JEPA 扩张下游模块；置信区间仍覆盖有用增益或预算未匹配时记待定，不能视作已证伪。
 
 [LLM-JEPA](https://arxiv.org/abs/2509.14252)　[Coconut 连续隐空间推理](https://arxiv.org/abs/2412.06769)
 
@@ -7122,7 +7122,7 @@ X19.3 · 风险缓解 · 待验证
 
 S00.4 · 风险缓解 · 待验证
 
-**建议做法**　按影响权重设立「核心假说最小证伪路径（MVP）」：在补齐全部外围探针和长尾排查前，优先用最小闭环在 350M 真机上跑通最关键的三道生死门（E0 真机加载 → P1/A12 同预算 NTP+CoT 对照 → P2 写回因果检验）。
+**建议做法**　按影响权重设立「核心假说最小证伪路径（MVP）」：在补齐全部外围探针和长尾排查前，优先用最小闭环在 350M 真机上跑通最关键的三道生死门（E0 真机加载 → P1/A12 NTP 与 CoT 的等词元、等总计算量独立对照 → P2 写回因果检验）。
 
 **检查与处置**　限制外围工程与看板维护时间占比，设定明确里程碑截止点。若核心假说 MVP 未在预算内拿出正向真机证据，停止继续扩写外围检查项，先重构或切换研究假设。
 

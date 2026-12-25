@@ -1,7 +1,7 @@
 'use strict';
 const wfPlan={
  "version": "JEPA-WF-3.6",
- "site": "https://jepa-research-350m.workspace-725597.chatgpt.site",
+ "site": "https://jonyfong.github.io/jepa-v21-r2/",
  "created": "2026-12-24",
  "model": "LFM2.5-350M-Base + Growing JEPA",
  "rules": [
@@ -102,7 +102,7 @@ const wfPlan={
     "P6"
    ],
    "start": "先建立运行记录，完成条件按本轮范围核对。每轮使用新的 run_id。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#training"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#training"
   },
   {
    "id": "01",
@@ -183,7 +183,7 @@ const wfPlan={
     "E0"
    ],
    "start": "00 建好运行目录后执行。H1 前只做只读盘点。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/E0"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/E0"
   },
   {
    "id": "02",
@@ -270,7 +270,7 @@ const wfPlan={
     "P0"
    ],
    "start": "01 有真实基座前向和 H1 复核记录。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/P0"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/P0"
   },
   {
    "id": "03",
@@ -354,7 +354,7 @@ const wfPlan={
     "P6"
    ],
    "start": "02 的接入与回滚已复核。生成题单时无需提前训练。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#growth/llm/diagnose"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#growth/llm/diagnose"
   },
   {
    "id": "04",
@@ -436,7 +436,7 @@ const wfPlan={
     "P1"
    ],
    "start": "03 的题单与 07 前测可用。07 后测不阻塞首次短训。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#loop/reuse/course"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#loop/reuse/course"
   },
   {
    "id": "05",
@@ -509,7 +509,7 @@ const wfPlan={
     "P1"
    ],
    "start": "04 生成训练记录后复核稳定性。训练时可同步采集探针，完整结论使用同预算记录。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#training/capacity"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#training/capacity"
   },
   {
    "id": "06",
@@ -577,7 +577,7 @@ const wfPlan={
     "P1"
    ],
    "start": "04 留下多个父版本和可独立划分的真实试训记录。若不足，跳过拟合，沿用固定规则。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/res/evidence"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/res/evidence"
   },
   {
    "id": "07",
@@ -659,7 +659,7 @@ const wfPlan={
     "P2"
    ],
    "start": "先于 04 完成步骤 1 至 3，记录 pre_only。获得 04 候选后再执行步骤 4 至 5，保留原前测结果。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/role/diagnose"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/role/diagnose"
   },
   {
    "id": "08",
@@ -733,7 +733,7 @@ const wfPlan={
     "P3"
    ],
    "start": "04、05 和 07 后测齐全。仍有调用或容量疑点时做对照，已有方案足够可直接转 10。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/role/share"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/role/share"
   },
   {
    "id": "09",
@@ -823,7 +823,7 @@ const wfPlan={
     "P3"
    ],
    "start": "08 完成且最佳固定容量方案仍停滞。证据不全则不启动试扩。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/res/gap"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/res/gap"
   },
   {
    "id": "10",
@@ -902,7 +902,7 @@ const wfPlan={
     "P4"
    ],
    "start": "04、05 和 07 后测记录齐全。若取自 08 或 09，附上对应流程的结果与版本指纹。禁止混装候选。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/P4"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/P4"
   },
   {
    "id": "11",
@@ -991,7 +991,7 @@ const wfPlan={
     "P5"
    ],
    "start": "10 的保持结果和最强对照已冻结。仅对本轮实际启用的部件宣称整合效果。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#loop/test"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#loop/test"
   },
   {
    "id": "12",
@@ -1081,7 +1081,7 @@ const wfPlan={
     "P6"
    ],
    "start": "11 已确认学生版本。06 有合格记录则附加，否则只比较固定与既有策略。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#lab/role/select"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#lab/role/select"
   },
   {
    "id": "13",
@@ -1156,7 +1156,7 @@ const wfPlan={
     "算子"
    ],
    "start": "01 环境有效。有真实目标设备和负载，可独立于模型训练线启动。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/opTrace"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#ops/opTrace"
   },
   {
    "id": "14",
@@ -1248,7 +1248,7 @@ const wfPlan={
     "算子"
    ],
    "start": "13 已确认目标瓶颈。只在复查范围内试运行候选。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/opBuild"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#ops/opBuild"
   },
   {
    "id": "15",
@@ -1344,7 +1344,7 @@ const wfPlan={
     "算子"
    ],
    "start": "14 交付完整正确性与计时记录。跨模型结论需另一个真实模型。",
-   "routeURL": "https://jepa-research-350m.workspace-725597.chatgpt.site/#ops/opPolicy"
+   "routeURL": "https://jonyfong.github.io/jepa-v21-r2/#ops/opPolicy"
   }
  ]
 };
